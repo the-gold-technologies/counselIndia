@@ -90,7 +90,15 @@ export default function PersonalityTestRunner({ leadId, initialUser }: Personali
 
       // 2. Update the lead entry in the Admin if leadId exists
       if (leadId) {
-        await updatePersonalityTestResult(leadId, result?.name || "Completed", selectedAnswers);
+        const upd = await updatePersonalityTestResult(
+          leadId,
+          result?.name || "Completed",
+          selectedAnswers
+        );
+        if (upd?.success === false) {
+          setErrorMessage(upd.error || "We couldn't save your test result. Please try again.");
+          return;
+        }
       }
 
       setIsSubmitted(true);

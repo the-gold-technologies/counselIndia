@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { submitLead } from "@/services/leadService";
+import FormSubmitError from "@/components/common/FormSubmitError";
 
 interface FormData {
   name: string;
@@ -26,6 +27,7 @@ export default function GrievanceFormSection() {
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const validate = () => {
     const newErrors: Partial<FormData> = {};
@@ -88,7 +90,8 @@ export default function GrievanceFormSection() {
     if (!validate()) return;
 
     setIsSubmitting(true);
-    await submitLead({
+    setSubmitError("");
+    const res = await submitLead({
       category: "contact-us",
       name: formData.name.trim(),
       mobile: formData.mobile.trim(),
@@ -106,6 +109,10 @@ export default function GrievanceFormSection() {
       },
     });
     setIsSubmitting(false);
+    if (!res.success) {
+      setSubmitError(res.error || "Could not submit your grievance. Please try again.");
+      return;
+    }
     setIsSubmitted(true);
   };
 
@@ -364,6 +371,8 @@ export default function GrievanceFormSection() {
                       <div className="text-danger mt-1 small">{errors.question}</div>
                     )}
                   </div>
+
+                  <FormSubmitError message={submitError} />
 
                   {/* Submit Button */}
                   <div className="countdown-register__btn">

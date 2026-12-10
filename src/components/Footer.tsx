@@ -77,12 +77,16 @@ export default function Footer() {
       return;
     }
 
-    await submitLead({
+    const res = await submitLead({
       category: "subscription",
       email: trimmed,
       source: "Footer Newsletter",
       medium: "Website Footer",
     });
+    if (!res.success) {
+      setNewsletterError(res.error || "Could not subscribe right now. Please try again.");
+      return;
+    }
     setNewsletterSubscribed(true);
     setTimeout(() => {
       setNewsletterSubscribed(false);

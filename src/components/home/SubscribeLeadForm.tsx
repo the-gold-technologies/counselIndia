@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { submitLead } from "@/services/leadService";
+import FormSubmitError from "@/components/common/FormSubmitError";
 
 export default function SubscribeLeadForm() {
   const [formData, setFormData] = useState({
@@ -13,6 +14,7 @@ export default function SubscribeLeadForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -39,7 +41,8 @@ export default function SubscribeLeadForm() {
     if (!validate()) return;
 
     setLoading(true);
-    await submitLead({
+    setSubmitError("");
+    const res = await submitLead({
       category: "subscription",
       name: formData.fullName.trim(),
       email: formData.email.trim(),
@@ -49,6 +52,12 @@ export default function SubscribeLeadForm() {
       medium: "Website Home",
     });
     setLoading(false);
+    if (!res.success) {
+      setSubmitError(
+        res.error || "Something went wrong while submitting your details. Please try again."
+      );
+      return;
+    }
     setSubmitted(true);
   };
 
@@ -192,6 +201,8 @@ export default function SubscribeLeadForm() {
                       <option value="Personal Counselling">Personal 1-on-1 Counselling</option>
                     </select>
                   </div>
+
+                  <FormSubmitError message={submitError} />
 
                   <button
                     type="submit"

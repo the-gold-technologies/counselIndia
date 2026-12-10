@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { submitLead } from "@/services/leadService";
+import FormSubmitError from "@/components/common/FormSubmitError";
 
 interface EnquiryFormData {
   name: string;
@@ -20,6 +21,7 @@ export default function SupportContent() {
     message: "",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [errors, setErrors] = useState<Partial<EnquiryFormData>>({});
 
   const validate = () => {
@@ -52,7 +54,8 @@ export default function SupportContent() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    await submitLead({
+    setSubmitError("");
+    const res = await submitLead({
       category: "ask-question",
       name: formData.name.trim(),
       email: formData.email.trim(),
@@ -62,6 +65,12 @@ export default function SupportContent() {
       medium: "Website Support Modal",
       source: "Support Page",
     });
+    if (!res.success) {
+      setSubmitError(
+        res.error || "Something went wrong while submitting your details. Please try again."
+      );
+      return;
+    }
     setIsSubmitted(true);
   };
 
@@ -335,6 +344,7 @@ export default function SupportContent() {
 
                         {/* Submit */}
                         <div className="col-md-12">
+                          <FormSubmitError message={submitError} />
                           <div className="modal-form mt-2 pt-1 pb-1">
                             <button
                               type="submit"

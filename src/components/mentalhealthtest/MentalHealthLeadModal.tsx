@@ -70,10 +70,16 @@ export default function MentalHealthLeadModal({ test, isOpen, onClose, onStart }
           result: "In Progress",
         },
       });
+      if (!res.success) {
+        setErrorMessage(
+          res.error || "Something went wrong while submitting your details. Please try again."
+        );
+        return;
+      }
       const leadId = res.data?.id || res.data?.sNo ? String(res.data.id || res.data.sNo) : "";
       onStart({ name, email, mobile, leadId });
     } catch {
-      onStart({ name, email, mobile });
+      setErrorMessage("Something went wrong while submitting your details. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

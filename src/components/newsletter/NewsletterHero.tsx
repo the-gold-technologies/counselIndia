@@ -39,7 +39,7 @@ export default function NewsletterHero() {
 
     setIsSubmitting(true);
     try {
-      await submitLead({
+      const res = await submitLead({
         category: "subscription",
         name,
         email,
@@ -47,6 +47,10 @@ export default function NewsletterHero() {
         medium: "Website Newsletter Hero",
         source: "Newsletter Hero Section",
       });
+      if (!res.success) {
+        setErrorMessage(res.error || "Something went wrong while submitting your details. Please try again.");
+        return;
+      }
       setIsSuccess(true);
       setFormData({ fullName: "", email: "", phoneNo: "" });
       setTimeout(() => {

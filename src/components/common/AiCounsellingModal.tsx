@@ -33,13 +33,20 @@ export default function AiCounsellingModal({ isOpen, onClose }: AiModalProps) {
     }
 
     setIsSubmitting(true);
-    await submitLead({
+    const res = await submitLead({
       category: "app-data",
       name: nameTrimmed,
       mobile: mobileTrimmed,
       medium: "Website AI Counselling Modal",
       source: "AI Counsellor",
     });
+    if (!res.success) {
+      setIsSubmitting(false);
+      setErrorMessage(
+        res.error || "Something went wrong while submitting your details. Please try again."
+      );
+      return;
+    }
 
     // Matching PHP AJAX submit and redirect
     setTimeout(() => {

@@ -226,7 +226,7 @@ export default function ReferAndEarnView() {
 
     try {
       // 1. Submit referrer record to refer-enquiry
-      await submitLead({
+      const referrerRes = await submitLead({
         category: "refer-enquiry",
         name: trimmedName,
         email: trimmedEmail,
@@ -252,9 +252,13 @@ export default function ReferAndEarnView() {
           courseRefer: formData.course_refer,
         },
       });
+      if (!referrerRes.success) {
+        setErrorMessage(referrerRes.error || "Something went wrong while submitting your referral. Please try again.");
+        return;
+      }
 
       // 2. Submit referred candidate to leadform-data (Lead Information Data)
-      await submitLead({
+      const referredRes = await submitLead({
         category: "leadform-data",
         name: trimmedPersonName,
         email: trimmedPersonEmail,
@@ -273,6 +277,10 @@ export default function ReferAndEarnView() {
           leadName: trimmedPersonName,
         },
       });
+      if (!referredRes.success) {
+        setErrorMessage(referredRes.error || "Something went wrong while submitting your referral. Please try again.");
+        return;
+      }
 
       setIsSuccess(true);
     } catch (err) {

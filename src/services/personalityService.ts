@@ -1,5 +1,11 @@
 import { fetchFromAdmin } from "./apiClient";
-import { submitLead } from "./leadService";
+import { getStoredCandidate, MESSAGES, pushToMeritto, submitLead } from "./leadService";
+
+function stripEmpty<T extends Record<string, unknown>>(obj: T): Partial<T> {
+  return Object.fromEntries(
+    Object.entries(obj).filter(([, v]) => v !== undefined && v !== null && v !== "")
+  ) as Partial<T>;
+}
 
 export interface PersonalityTestInfo {
   id: string;
@@ -172,6 +178,27 @@ export async function updatePersonalityTestResult(
     courseName?: string;
   }
 ): Promise<{ success: boolean; data?: any; error?: string }> {
+  // Also push the final result to the same Meritto lead (matched by mobile).
+  const candidate = { ...getStoredCandidate(), ...stripEmpty(additionalData || {}) };
+  pushToMeritto({
+    category: "personality-test",
+    name: candidate.name,
+    email: candidate.email,
+    mobile: candidate.mobile,
+    countryCode: getStoredCandidate().countryCode,
+    state: additionalData?.state,
+    courseName: additionalData?.courseName,
+    content:
+      additionalData?.score !== undefined
+        ? `Score: ${additionalData.score} | Result: ${resultName}`
+        : `Result: ${resultName}`,
+    medium: "Website Personality Test",
+    source: additionalData?.courseName
+      ? `Test Result: ${additionalData.courseName}`
+      : "Personality Test Result",
+    extraData: { result: resultName, gender: additionalData?.gender },
+  });
+
   try {
     const adminUrl = process.env.NEXT_PUBLIC_ADMIN_API_URL || "";
     const res = await fetch(`${adminUrl}/api/personality-test/entries`, {
@@ -187,11 +214,21 @@ export async function updatePersonalityTestResult(
         ...(additionalData || {}),
       }),
     });
-    const json = await res.json();
-    return json;
+    const json = await res.json().catch(() => null);
+    if (!res.ok || json?.success === false) {
+      console.error(`[PersonalityService] CMS rejected result update HTTP ${res.status}:`, json);
+      return {
+        success: false,
+        error: res.status >= 500 ? MESSAGES.server : res.status === 429 ? MESSAGES.rateLimit : MESSAGES.generic,
+      };
+    }
+    return { success: true, ...(json || {}) };
   } catch (error: any) {
     console.error("[PersonalityService] Failed to update lead result:", error);
-    return { success: false, error: error?.message || "Failed to update lead result" };
+    return {
+      success: false,
+      error: navigator.onLine === false ? MESSAGES.offline : MESSAGES.network,
+    };
   }
 }
 

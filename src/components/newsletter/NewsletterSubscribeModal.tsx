@@ -56,7 +56,7 @@ export default function NewsletterSubscribeModal({ isOpen, onClose }: Props) {
     setIsSubmitting(true);
 
     try {
-      await submitLead({
+      const res = await submitLead({
         category: "subscription",
         name: trimmedName,
         email: trimmedEmail,
@@ -64,6 +64,10 @@ export default function NewsletterSubscribeModal({ isOpen, onClose }: Props) {
         source: "Newsletter Subscription Modal",
         medium: "Website Newsletter",
       });
+      if (!res.success) {
+        setErrorMessage(res.error || "Something went wrong while submitting your details. Please try again.");
+        return;
+      }
 
       setIsSuccess(true);
       setTimeout(() => {

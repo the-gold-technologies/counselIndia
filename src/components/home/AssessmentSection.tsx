@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { submitLead } from "@/services/leadService";
+import FormSubmitError from "@/components/common/FormSubmitError";
 
 interface TestQuestion {
   id: number;
@@ -154,17 +155,29 @@ export default function AssessmentSection() {
     return Object.keys(errors).length === 0;
   };
 
-  const handleLeadSubmit = (e: React.FormEvent) => {
+  const [isLeadSubmitting, setIsLeadSubmitting] = useState(false);
+
+  const handleLeadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isLeadSubmitting) return;
     if (validateLeadForm()) {
-      submitLead({
+      setIsLeadSubmitting(true);
+      const res = await submitLead({
         category: "landing-page",
         name: formData.name.trim(),
         email: formData.email.trim(),
         mobile: formData.mobile.trim(),
         medium: "Website Assessment Modal",
         source: `Assessment: ${activeTest?.title || "Self-Assessment"}`,
-      }).catch(console.error);
+      });
+      setIsLeadSubmitting(false);
+      if (!res.success) {
+        setFormErrors({
+          submit:
+            res.error || "Something went wrong while submitting your details. Please try again.",
+        });
+        return;
+      }
 
       closeTest();
       const testPath =
@@ -540,6 +553,8 @@ export default function AssessmentSection() {
                     .<span style={{ color: "#ef4444" }}>*</span>
                   </label>
                 </div>
+
+                <FormSubmitError message={formErrors.submit} />
 
                 {/* 5. Left-Aligned Green Submit Button */}
                 <div style={{ display: "flex", justifyContent: "flex-start" }}>

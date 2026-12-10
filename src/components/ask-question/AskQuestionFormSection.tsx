@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { submitLead } from "@/services/leadService";
+import FormSubmitError from "@/components/common/FormSubmitError";
 
 interface FormData {
   question: string;
@@ -127,6 +128,7 @@ export default function AskQuestionFormSection() {
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const availableCities = formData.state ? MAJOR_CITIES[formData.state] || ["Other"] : [];
 
@@ -203,9 +205,10 @@ export default function AskQuestionFormSection() {
     if (!validate()) return;
 
     setIsSubmitting(true);
+    setSubmitError("");
     const finalState = formData.state === "other" ? customState : formData.state;
     const finalCity = formData.city === "other" ? customCity : formData.city;
-    await submitLead({
+    const res = await submitLead({
       category: "ask-question",
       name: formData.name.trim(),
       email: formData.email.trim(),
@@ -219,6 +222,10 @@ export default function AskQuestionFormSection() {
       source: "Ask Question Form",
     });
     setIsSubmitting(false);
+    if (!res.success) {
+      setSubmitError(res.error || "Could not submit your question. Please try again.");
+      return;
+    }
     setIsSubmitted(true);
   };
 
@@ -582,6 +589,8 @@ export default function AskQuestionFormSection() {
                       <div className="text-danger mt-1 small">{errors.agreeTerms}</div>
                     )}
                   </div>
+
+                  <FormSubmitError message={submitError} />
 
                   {/* Submit Button */}
                   <div className="countdown-register__btn">

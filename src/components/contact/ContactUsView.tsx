@@ -181,7 +181,7 @@ export default function ContactUsView() {
     }
 
     setErrorMsg("");
-    await submitLead({
+    const res = await submitLead({
       category: "contact-us",
       name: formData.name.trim(),
       email: formData.email.trim(),
@@ -194,6 +194,12 @@ export default function ContactUsView() {
       medium: "Website Contact Us",
       source: "Contact Us Page",
     });
+    if (!res.success) {
+      setErrorMsg(
+        res.error || "Something went wrong while submitting your details. Please try again."
+      );
+      return;
+    }
     setSubmitted(true);
   };
 

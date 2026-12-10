@@ -51,7 +51,7 @@ export default function CiBusinessForm() {
       return;
     }
 
-    await submitLead({
+    const res = await submitLead({
       category: "ci-business",
       name: nameTrimmed,
       email: emailTrimmed,
@@ -70,6 +70,12 @@ export default function CiBusinessForm() {
         purpose: formData.purpose,
       },
     });
+    if (!res.success) {
+      setErrorMessage(
+        res.error || "Something went wrong while submitting your details. Please try again."
+      );
+      return;
+    }
     setSubmitted(true);
   };
 

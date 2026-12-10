@@ -196,7 +196,7 @@ export default function MentorRegistrationForm() {
     }
 
     setIsSubmitting(true);
-    await submitLead({
+    const res = await submitLead({
       category: "course-registration",
       name: nameTrimmed,
       email: emailTrimmed,
@@ -219,6 +219,10 @@ export default function MentorRegistrationForm() {
       },
     });
     setIsSubmitting(false);
+    if (!res.success) {
+      setErrorMessage(res.error || "Something went wrong while submitting your details. Please try again.");
+      return;
+    }
     setIsSuccess(true);
     window.scrollTo({ top: 100, behavior: "smooth" });
   };

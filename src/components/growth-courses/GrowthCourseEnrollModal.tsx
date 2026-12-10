@@ -47,7 +47,7 @@ export default function GrowthCourseEnrollModal({ course, isOpen, onClose }: Pro
     }
 
     try {
-      await submitLead({
+      const res = await submitLead({
         category: "courses-enquiry",
         name: trimmedName,
         email: trimmedEmail,
@@ -57,8 +57,16 @@ export default function GrowthCourseEnrollModal({ course, isOpen, onClose }: Pro
         medium: "Website Growth Courses",
         source: `Growth Course Enrollment (${formData.state || "India"})`,
       });
+      if (!res.success) {
+        setErrorMessage(
+          res.error || "Something went wrong while submitting your details. Please try again."
+        );
+        return;
+      }
     } catch (err) {
       console.error("Course lead submission error:", err);
+      setErrorMessage("Something went wrong while submitting your details. Please try again.");
+      return;
     }
     setIsSubmitted(true);
     setTimeout(() => {

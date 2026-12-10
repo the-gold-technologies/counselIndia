@@ -128,7 +128,7 @@ export default function EbookDownloadModal({ ebook, isOpen, onClose }: ModalProp
 
     setIsSubmitting(true);
     try {
-      await submitLead({
+      const res = await submitLead({
         category: "ebook",
         name: formData.name.trim(),
         email: formData.email.trim(),
@@ -148,6 +148,12 @@ export default function EbookDownloadModal({ ebook, isOpen, onClose }: ModalProp
           courseType: ebook.category,
         },
       });
+      if (!res.success) {
+        setErrorMessage(
+          res.error || "Something went wrong while submitting your details. Please try again."
+        );
+        return;
+      }
 
       // Automatically trigger real PDF download
       const downloadEndpoint = `/api/download-ebook?name=${encodeURIComponent(ebook.name)}${ebook.downloadUrl ? `&url=${encodeURIComponent(ebook.downloadUrl)}` : ""}`;

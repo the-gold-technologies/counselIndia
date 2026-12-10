@@ -225,6 +225,12 @@ export default function EligibilityForm({ onSuccess }: EligibilityFormProps) {
       },
     });
     setIsSubmitting(false);
+    if (!res.success) {
+      setErrorMessage(
+        res.error || "Something went wrong while submitting your details. Please try again."
+      );
+      return;
+    }
     const leadId = res.data?.id || res.data?.sNo ? String(res.data.id || res.data.sNo) : "";
     if (onSuccess) {
       onSuccess({

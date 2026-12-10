@@ -17,12 +17,16 @@ export default function NewsletterBanner() {
       return;
     }
 
-    await submitLead({
+    const res = await submitLead({
       category: "subscription",
       email: trimmed,
       medium: "Website Newsletter Banner",
       source: "Newsletter Page Banner",
     });
+    if (!res.success) {
+      setErrorMsg(res.error || "Could not subscribe right now. Please try again.");
+      return;
+    }
     setIsSubscribed(true);
     setTimeout(() => {
       setIsSubscribed(false);

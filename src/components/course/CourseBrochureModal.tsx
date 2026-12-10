@@ -175,7 +175,7 @@ export default function CourseBrochureModal({
     const activeCourseType = courseCategory || "Master's Program";
 
     try {
-      await submitLead({
+      const res = await submitLead({
         category: "courses-enquiry",
         name: trimmedName,
         email: trimmedEmail,
@@ -194,6 +194,12 @@ export default function CourseBrochureModal({
           brochureUrl: brochureUrl || "",
         },
       });
+      if (!res.success) {
+        setErrorMsg(
+          res.error || "Something went wrong while submitting your details. Please try again."
+        );
+        return;
+      }
 
       // Automatically trigger real PDF download
       const cleanFilename = activeCourseName

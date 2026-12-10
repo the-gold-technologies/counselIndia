@@ -80,7 +80,7 @@ export default function AutoCampaignPopup() {
     }
 
     setIsSubmitting(true);
-    await submitLead({
+    const res = await submitLead({
       category: "exit-intent",
       name: trimmedName,
       email: trimmedEmail,
@@ -89,6 +89,12 @@ export default function AutoCampaignPopup() {
       source: "Auto Campaign Popup",
     });
     setIsSubmitting(false);
+    if (!res.success) {
+      setErrorMessage(
+        res.error || "Something went wrong while submitting your details. Please try again."
+      );
+      return;
+    }
     setIsSubmitted(true);
     setTimeout(() => {
       handleClose();

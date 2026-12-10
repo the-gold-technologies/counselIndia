@@ -169,7 +169,7 @@ export default function MentalTestView({ testNumber, initialUser }: MentalTestVi
     try {
       if (activeId) {
         // Update the existing lead that was created by the modal
-        await updatePersonalityTestResult(String(activeId), finalScore, formattedAnswers, {
+        const upd = await updatePersonalityTestResult(String(activeId), finalScore, formattedAnswers, {
           name: candidateName.trim(),
           email: candidateEmail.trim(),
           mobile: candidateMobile.trim(),
@@ -178,6 +178,10 @@ export default function MentalTestView({ testNumber, initialUser }: MentalTestVi
           marks: finalScore,
           courseName: config.title,
         });
+        if (upd?.success === false) {
+          setErrorMessage(upd.error || "We couldn't save your test result. Please try again.");
+          return;
+        }
       } else {
         // Only if no lead was created previously, create one with complete details
         const res = await submitLead({
@@ -201,12 +205,18 @@ export default function MentalTestView({ testNumber, initialUser }: MentalTestVi
             answers,
           },
         });
+        if (!res.success) {
+          setErrorMessage(res.error || "We couldn't save your test result. Please try again.");
+          return;
+        }
         if (res.data?.id || res.data?.sNo) {
           setLeadId(String(res.data.id || res.data.sNo));
         }
       }
     } catch (err) {
       console.error("Failed to save test submission lead:", err);
+      setErrorMessage("We couldn't save your test result. Please check your connection and try again.");
+      return;
     }
 
     // Redirect to the success page requested by user

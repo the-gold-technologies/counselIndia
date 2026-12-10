@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { buildMerittoFields, cleanText } from "./fieldMap";
 
 /**
  * Server-side proxy that pushes website leads to Meritto (NoPaperForms).
@@ -52,6 +53,24 @@ function parseFieldMap(): Record<string, string | string[]> {
   }
 }
 
+/**
+ * Work out which fields Meritto rejected. Errors come either keyed by field
+ * ({"error_list":{"field_gender":"..."}}) or as a common message
+ * ({"error_list":{"common":"Invalid field_last_activity_date"}}).
+ */
+function findRejectedFields(json: unknown, body: Record<string, unknown>): string[] {
+  const errorList = ((json as { data?: { error_list?: Record<string, string> } })?.data
+    ?.error_list ?? {}) as Record<string, string>;
+  const keys = new Set<string>();
+  for (const [key, message] of Object.entries(errorList)) {
+    if (key in body) keys.add(key);
+    for (const bodyKey of Object.keys(body)) {
+      if (String(message).includes(bodyKey) && bodyKey.length > 4) keys.add(bodyKey);
+    }
+  }
+  return [...keys];
+}
+
 export async function POST(request: Request) {
   const accessKey = process.env.MERITTO_ACCESS_KEY;
   const secretKey = process.env.MERITTO_SECRET_KEY;
@@ -83,8 +102,17 @@ export async function POST(request: Request) {
       { status: 422 }
     );
   }
+  // Meritto rejects invalid Indian numbers; skip them up front with a clear reason.
+  if (dialCode === "+91" && !/^[6-9]\d{9}$/.test(mobile)) {
+    console.warn(`[Meritto] Skipped lead: invalid Indian mobile "${mobile}"`);
+    return NextResponse.json(
+      { success: false, skipped: true, error: `Invalid Indian mobile number: ${mobile}` },
+      { status: 422 }
+    );
+  }
 
-  const name = String(lead.name || "").trim() || (email ? email.split("@")[0] : "Website Lead");
+  const name =
+    cleanText(lead.name) || cleanText(email ? email.split("@")[0] : "") || "Website Lead";
 
   const coreBody: Record<string, unknown> = { name };
   if (email) coreBody.email = email;
@@ -98,7 +126,9 @@ export async function POST(request: Request) {
     coreBody.search_criteria = mobile ? "mobile" : "email";
   }
 
-  const body: Record<string, unknown> = { ...coreBody };
+  // Per-form mapping lives in ./fieldMap.ts. MERITTO_FIELD_MAP (optional env)
+  // can add extra direct mappings without a code change.
+  const body: Record<string, unknown> = { ...coreBody, ...buildMerittoFields(lead) };
   for (const [ourKey, merittoKeys] of Object.entries(parseFieldMap())) {
     const value = lead[ourKey];
     if (value === undefined || value === null || value === "") continue;
@@ -107,18 +137,10 @@ export async function POST(request: Request) {
     }
   }
 
-  // Ad/campaign attribution: UTM values (captured by UtmTracker) win over the
-  // form's own source/medium labels for Meritto's source / medium / campaign.
-  const utm = (lead.extraData as { utmData?: Record<string, string> } | undefined)?.utmData;
-  if (utm?.utm_source) body.source = utm.utm_source;
-  if (utm?.utm_medium) body.medium = utm.utm_medium;
-  if (utm?.utm_campaign) body.campaign = utm.utm_campaign;
-  if (utm?.utm_content) body.field_ad_name = utm.utm_content; // Meta/Google: ad name
-  if (utm?.utm_term) body.field_adset_name = utm.utm_term; // ad set / keyword
+  const coreKeys = new Set(Object.keys(coreBody));
+  const droppedFields: string[] = [];
 
-  const hasExtraFields = Object.keys(body).length > Object.keys(coreBody).length;
-
-  const send = async (payload: Record<string, unknown>) => {
+  const post = async (payload: Record<string, unknown>) => {
     const res = await fetch(url, {
       method: "POST",
       headers: {
@@ -132,40 +154,73 @@ export async function POST(request: Request) {
     return { res, json: await res.json().catch(() => null) };
   };
 
+  // Meritto rate-limits (429 "Too many requests"); back off and retry.
+  const send = async (payload: Record<string, unknown>) => {
+    let result = await post(payload);
+    for (const waitMs of [2000, 5000]) {
+      if (result.res.status !== 429) break;
+      console.warn(`[Meritto] Rate limited, retrying in ${waitMs}ms`);
+      await new Promise((r) => setTimeout(r, waitMs));
+      result = await post(payload);
+    }
+    return result;
+  };
+
   try {
     let { res, json } = await send(body);
 
-    // Mapped extra fields (e.g. a dropdown value Meritto doesn't recognise) can
-    // cause a 400. Don't lose the lead — retry with only name/email/mobile.
-    if (res.status === 400 && hasExtraFields) {
-      console.warn("[Meritto] Extra fields rejected, retrying core fields:", JSON.stringify(json));
+    // Meritto rejects the whole request if one field is invalid (e.g. a dropdown
+    // value not in its master list). Drop only the offending field(s) and retry,
+    // so the lead and all other fields still get saved.
+    for (let attempt = 0; attempt < 5 && res.status === 400; attempt++) {
+      const bad = findRejectedFields(json, body).filter((k) => !coreKeys.has(k) || k === "email");
+      if (bad.length === 0) break;
+      for (const k of bad) {
+        delete body[k];
+        droppedFields.push(k);
+      }
+      console.warn(
+        "[Meritto] Dropped rejected field(s), retrying:",
+        bad.join(","),
+        JSON.stringify(json)
+      );
+      ({ res, json } = await send(body));
+    }
+
+    // Unknown 400 cause: last resort, send only name/email/mobile.
+    if (res.status === 400 && Object.keys(body).length > coreKeys.size) {
+      console.warn("[Meritto] Retrying with core fields only:", JSON.stringify(json));
+      for (const k of Object.keys(body)) if (!coreKeys.has(k)) droppedFields.push(k);
       ({ res, json } = await send(coreBody));
     }
 
     if (!res.ok || !json?.status) {
       console.error("[Meritto] Lead push failed:", res.status, JSON.stringify(json));
+      // 4xx from Meritto = the submitted data was rejected (validation), not an outage.
+      const status = res.status === 429 ? 503 : res.status >= 400 && res.status < 500 ? 422 : 502;
       return NextResponse.json(
         {
           success: false,
           error: json?.message || "Meritto rejected the lead",
           details: json?.data,
         },
-        { status: 502 }
+        { status }
       );
     }
 
     const leadId = json.data?.lead_id;
     const sentFields = Object.keys(body).filter((k) => k !== "search_criteria");
     console.info(
-      `[Meritto] ${json.message || "Lead saved"} lead_id=${leadId ?? "-"} endpoint=${url
-        .split("/")
-        .pop()} fields=${sentFields.join(",")}`
+      `[Meritto] ${json.message || "Lead saved"} lead_id=${leadId ?? "-"} form=${
+        lead.category ?? "-"
+      } fields=${sentFields.join(",")}${droppedFields.length ? ` dropped=${droppedFields.join(",")}` : ""}`
     );
 
     return NextResponse.json({
       success: true,
       leadId,
       message: json.message, // "Lead has been created successfully." or "...updated..."
+      ...(droppedFields.length ? { droppedFields } : {}),
       ...(process.env.NODE_ENV !== "production" ? { sent: body } : {}),
     });
   } catch (error) {

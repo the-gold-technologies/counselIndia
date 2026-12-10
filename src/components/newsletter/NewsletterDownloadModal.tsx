@@ -114,7 +114,7 @@ export default function NewsletterDownloadModal({ newsletter, isOpen, onClose }:
     const nName = newsletter?.name || newsletter?.monthTitle || "Counsel India Newsletter";
 
     try {
-      await submitLead({
+      const res = await submitLead({
         category: "newsletter",
         name: formData.name.trim(),
         email: formData.email.trim(),
@@ -131,6 +131,10 @@ export default function NewsletterDownloadModal({ newsletter, isOpen, onClose }:
           monthTitle: newsletter?.monthTitle,
         },
       });
+      if (!res.success) {
+        setErrorMessage(res.error || "Something went wrong while submitting your details. Please try again.");
+        return;
+      }
 
       setIsSuccess(true);
 

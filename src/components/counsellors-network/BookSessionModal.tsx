@@ -236,7 +236,7 @@ export default function BookSessionModal({ counselor, isOpen, onClose }: ModalPr
     const cityName = formData.city || "";
     const countryCode = selectedCountry?.phonecode || "+91";
 
-    await submitLead({
+    const res = await submitLead({
       category: "book-session",
       name: trimmedName,
       email: trimmedEmail,
@@ -256,6 +256,12 @@ export default function BookSessionModal({ counselor, isOpen, onClose }: ModalPr
         city: cityName,
       },
     });
+    if (!res.success) {
+      setErrorMessage(
+        res.error || "Something went wrong while submitting your details. Please try again."
+      );
+      return;
+    }
     setIsSubmitted(true);
   };
 
