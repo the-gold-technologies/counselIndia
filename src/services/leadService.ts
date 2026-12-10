@@ -44,6 +44,24 @@ export interface LeadSubmissionPayload {
   extraData?: Record<string, any>;
 }
 
+function pushToMeritto(payload: LeadSubmissionPayload) {
+  if (typeof window === "undefined") return;
+  if (!payload.mobile) return; // Mobile is a required field in our Meritto account
+
+  fetch("/api/meritto-lead", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    keepalive: true, // survive redirects/navigation right after submit
+  })
+    .then(async (res) => {
+      const data = await res.json().catch(() => null);
+      if (!res.ok) console.warn("[LeadService] Meritto push failed:", data);
+      else if (process.env.NODE_ENV !== "production") console.info("[LeadService] Meritto:", data);
+    })
+    .catch((err) => console.warn("[LeadService] Meritto push error:", err));
+}
+
 export async function submitLead(
   payload: LeadSubmissionPayload
 ): Promise<{ success: boolean; data?: any; message?: string; error?: string }> {
@@ -60,6 +78,10 @@ export async function submitLead(
     ...payload,
     extraData: enrichedExtraData,
   };
+
+  // 2. Push the same lead to Meritto in parallel. Fire-and-forget: a Meritto
+  //    failure must never block or fail the form (CMS remains source of truth).
+  pushToMeritto(finalPayload);
 
   try {
     const res = await fetch(`${adminUrl}/api/leads`, {
