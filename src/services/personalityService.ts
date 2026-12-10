@@ -219,7 +219,12 @@ export async function updatePersonalityTestResult(
       console.error(`[PersonalityService] CMS rejected result update HTTP ${res.status}:`, json);
       return {
         success: false,
-        error: res.status >= 500 ? MESSAGES.server : res.status === 429 ? MESSAGES.rateLimit : MESSAGES.generic,
+        error:
+          res.status >= 500
+            ? MESSAGES.server
+            : res.status === 429
+              ? MESSAGES.rateLimit
+              : MESSAGES.generic,
       };
     }
     return { success: true, ...(json || {}) };

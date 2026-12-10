@@ -48,7 +48,9 @@ export default function NewsletterHero() {
         source: "Newsletter Hero Section",
       });
       if (!res.success) {
-        setErrorMessage(res.error || "Something went wrong while submitting your details. Please try again.");
+        setErrorMessage(
+          res.error || "Something went wrong while submitting your details. Please try again."
+        );
         return;
       }
       setIsSuccess(true);

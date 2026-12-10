@@ -253,7 +253,10 @@ export default function ReferAndEarnView() {
         },
       });
       if (!referrerRes.success) {
-        setErrorMessage(referrerRes.error || "Something went wrong while submitting your referral. Please try again.");
+        setErrorMessage(
+          referrerRes.error ||
+            "Something went wrong while submitting your referral. Please try again."
+        );
         return;
       }
 
@@ -278,7 +281,10 @@ export default function ReferAndEarnView() {
         },
       });
       if (!referredRes.success) {
-        setErrorMessage(referredRes.error || "Something went wrong while submitting your referral. Please try again.");
+        setErrorMessage(
+          referredRes.error ||
+            "Something went wrong while submitting your referral. Please try again."
+        );
         return;
       }
 

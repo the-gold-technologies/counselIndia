@@ -220,7 +220,9 @@ export default function MentorRegistrationForm() {
     });
     setIsSubmitting(false);
     if (!res.success) {
-      setErrorMessage(res.error || "Something went wrong while submitting your details. Please try again.");
+      setErrorMessage(
+        res.error || "Something went wrong while submitting your details. Please try again."
+      );
       return;
     }
     setIsSuccess(true);

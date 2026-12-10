@@ -65,7 +65,9 @@ export default function NewsletterSubscribeModal({ isOpen, onClose }: Props) {
         medium: "Website Newsletter",
       });
       if (!res.success) {
-        setErrorMessage(res.error || "Something went wrong while submitting your details. Please try again.");
+        setErrorMessage(
+          res.error || "Something went wrong while submitting your details. Please try again."
+        );
         return;
       }
 
