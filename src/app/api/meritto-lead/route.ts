@@ -40,7 +40,8 @@ function normalizeMobile(mobile: string | undefined, dialCode: string): string {
   return digits;
 }
 
-function parseFieldMap(): Record<string, string> {
+// Values may be a single Meritto key or a list (one form value -> several Meritto fields).
+function parseFieldMap(): Record<string, string | string[]> {
   const raw = process.env.MERITTO_FIELD_MAP;
   if (!raw) return {};
   try {
@@ -98,9 +99,12 @@ export async function POST(request: Request) {
   }
 
   const body: Record<string, unknown> = { ...coreBody };
-  for (const [ourKey, merittoKey] of Object.entries(parseFieldMap())) {
+  for (const [ourKey, merittoKeys] of Object.entries(parseFieldMap())) {
     const value = lead[ourKey];
-    if (value !== undefined && value !== null && value !== "") body[merittoKey] = value;
+    if (value === undefined || value === null || value === "") continue;
+    for (const merittoKey of Array.isArray(merittoKeys) ? merittoKeys : [merittoKeys]) {
+      body[merittoKey] = value;
+    }
   }
 
   // Ad/campaign attribution: UTM values (captured by UtmTracker) win over the
@@ -109,6 +113,8 @@ export async function POST(request: Request) {
   if (utm?.utm_source) body.source = utm.utm_source;
   if (utm?.utm_medium) body.medium = utm.utm_medium;
   if (utm?.utm_campaign) body.campaign = utm.utm_campaign;
+  if (utm?.utm_content) body.field_ad_name = utm.utm_content; // Meta/Google: ad name
+  if (utm?.utm_term) body.field_adset_name = utm.utm_term; // ad set / keyword
 
   const hasExtraFields = Object.keys(body).length > Object.keys(coreBody).length;
 
@@ -139,7 +145,11 @@ export async function POST(request: Request) {
     if (!res.ok || !json?.status) {
       console.error("[Meritto] Lead push failed:", res.status, JSON.stringify(json));
       return NextResponse.json(
-        { success: false, error: json?.message || "Meritto rejected the lead", details: json?.data },
+        {
+          success: false,
+          error: json?.message || "Meritto rejected the lead",
+          details: json?.data,
+        },
         { status: 502 }
       );
     }
