@@ -631,7 +631,7 @@ export default function CourseBrochureModal({
               >
                 By submitting this form, I agree to Counsel India’s{" "}
                 <a
-                  href="/terms-and-conditions"
+                  href="/terms-condition"
                   style={{ color: "#07a64b", textDecoration: "none" }}
                   target="_blank"
                   rel="noreferrer"

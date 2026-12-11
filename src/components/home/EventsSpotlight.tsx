@@ -63,7 +63,7 @@ export default function EventsSpotlight() {
       date: "7th October, 2023",
       location: "Noida",
       image: "https://prod-s3.counselindia.com/mainevent/1517186301coverimage_1695818225.jpg",
-      link: "/events",
+      link: "/event",
     },
     {
       id: 8,
@@ -72,7 +72,7 @@ export default function EventsSpotlight() {
       location: "Delhi",
       image:
         "https://prod-s3.counselindia.com/mainevent/master-workshop-on-step-by-step-process-to-become-counsellor-and-earn-at-least-7-lpacoverimage_1675841298.jpeg",
-      link: "/events",
+      link: "/event",
     },
     {
       id: 9,
@@ -81,7 +81,7 @@ export default function EventsSpotlight() {
       location: "C-106, Sector 2, Noida (UP)",
       image:
         "https://prod-s3.counselindia.com/mainevent/counselor-se-charcha-episode-2coverimage_1678526494.jpeg",
-      link: "/events",
+      link: "/event",
     },
     {
       id: 10,
@@ -148,7 +148,7 @@ export default function EventsSpotlight() {
 
             <div className="section-btn mt-4">
               <Link
-                href="/events"
+                href="/event"
                 className="btn btn-light btn-hover-primary"
                 style={{
                   display: "inline-flex",

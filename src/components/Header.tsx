@@ -642,7 +642,7 @@ export default function Header() {
                         </Link>
                       </li>
                       <li>
-                        <Link href="/newsletter">
+                        <Link href="/newsLetter">
                           <span>Newsletter</span>
                         </Link>
                       </li>
@@ -725,7 +725,7 @@ export default function Header() {
                         </Link>
                       </li>
                       <li>
-                        <Link href="/events">
+                        <Link href="/event">
                           <span>Events</span>
                         </Link>
                       </li>
@@ -1043,7 +1043,7 @@ export default function Header() {
                           </li>
                           <li className="py-1">
                             <Link
-                              href="/newsletter"
+                              href="/newsLetter"
                               onClick={closeMobileMenu}
                               className="text-decoration-none font-size-14 d-block py-1 fw-medium"
                               style={{ color: "#242a37" }}
@@ -1197,7 +1197,7 @@ export default function Header() {
                           </li>
                           <li className="py-1">
                             <Link
-                              href="/events"
+                              href="/event"
                               onClick={closeMobileMenu}
                               className="text-decoration-none font-size-14 d-block py-1 fw-medium"
                               style={{ color: "#242a37" }}

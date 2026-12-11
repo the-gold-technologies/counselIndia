@@ -645,7 +645,7 @@ export default function BookSessionModal({ counselor, isOpen, onClose }: ModalPr
                 >
                   By submitting this form, I agree to Counsel India&apos;s{" "}
                   <a
-                    href="/terms-and-conditions"
+                    href="/terms-condition"
                     style={{
                       color: "#07a64b",
                       fontWeight: 600,

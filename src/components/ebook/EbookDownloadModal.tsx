@@ -473,7 +473,7 @@ export default function EbookDownloadModal({ ebook, isOpen, onClose }: ModalProp
               >
                 By submitting this form, I agree to Counsel India&apos;s{" "}
                 <a
-                  href="/terms-and-conditions"
+                  href="/terms-condition"
                   target="_blank"
                   style={{
                     color: "#00a651",

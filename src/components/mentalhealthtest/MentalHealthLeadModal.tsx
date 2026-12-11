@@ -272,7 +272,7 @@ export default function MentalHealthLeadModal({ test, isOpen, onClose, onStart }
             >
               By submitting this form, I agree to Counsel India&apos;s{" "}
               <a
-                href="/terms-and-conditions"
+                href="/terms-condition"
                 target="_blank"
                 style={{ color: "#00a651", textDecoration: "none", fontWeight: 500 }}
               >

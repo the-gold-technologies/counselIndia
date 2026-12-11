@@ -373,7 +373,7 @@ export default function CiBusinessForm() {
                     >
                       By submitting this form, I agree to Counsel India’s{" "}
                       <Link
-                        href="/terms-and-conditions"
+                        href="/terms-condition"
                         style={{ color: "#07a64b", fontWeight: 500 }}
                         className="text-decoration-none"
                       >

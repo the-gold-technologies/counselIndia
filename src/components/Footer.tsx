@@ -194,7 +194,7 @@ export default function Footer() {
                     </li>
                     <li>
                       <Link
-                        href="/events"
+                        href="/event"
                         className="text-white hover-text-primary text-decoration-none"
                       >
                         Events
@@ -264,7 +264,7 @@ export default function Footer() {
                     </li>
                     <li>
                       <Link
-                        href="/newsletter"
+                        href="/newsLetter"
                         className="text-white hover-text-primary text-decoration-none"
                       >
                         Newsletter
@@ -298,7 +298,7 @@ export default function Footer() {
                     </li>
                     <li>
                       <Link
-                        href="/faqs"
+                        href="/faq"
                         className="text-white hover-text-primary text-decoration-none"
                       >
                         FAQs
@@ -320,7 +320,7 @@ export default function Footer() {
                   >
                     <li>
                       <Link
-                        href="/terms-and-conditions"
+                        href="/terms-condition"
                         className="text-white hover-text-primary text-decoration-none"
                       >
                         Terms &amp; Conditions
@@ -521,7 +521,7 @@ export default function Footer() {
                     Subscribe to our Newsletter
                   </h6>
                   <Link
-                    href="/newsletter"
+                    href="/newsLetter"
                     className="text-white-50 font-size-12 hover-text-white text-decoration-none"
                   >
                     View Newsletter Page &rarr;

@@ -536,7 +536,7 @@ export default function AssessmentSection() {
                   >
                     By submitting this form, I agree to Counsel India&apos;s{" "}
                     <Link
-                      href="/terms-and-conditions"
+                      href="/terms-condition"
                       target="_blank"
                       style={{ color: "#07a64b", textDecoration: "none", fontWeight: 500 }}
                     >

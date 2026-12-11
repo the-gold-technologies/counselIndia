@@ -11,14 +11,14 @@ const fallbackMetadata: Metadata = {
     title: "Terms & Conditions | Counsel India",
     description:
       "Review the Terms and Conditions governing your access and use of the Counsel India website, services, programs, and certifications.",
-    url: "https://counselindia.com/terms-and-conditions",
+    url: "https://counselindia.com/terms-condition",
     type: "website",
   },
 };
 
 // SEO from Admin → Page SEO; the values above are used when nothing is saved there.
 export function generateMetadata(): Promise<Metadata> {
-  return pageMetadata("/terms-and-conditions", fallbackMetadata);
+  return pageMetadata("/terms-condition", fallbackMetadata);
 }
 
 export default async function TermsAndConditionsPage() {

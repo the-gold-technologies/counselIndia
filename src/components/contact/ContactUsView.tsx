@@ -753,7 +753,7 @@ export default function ContactUsView() {
                       <span>
                         By submitting this form, I agree to Counsel India&apos;s{" "}
                         <a
-                          href="/terms-and-conditions"
+                          href="/terms-condition"
                           target="_blank"
                           rel="noopener noreferrer"
                           style={{

@@ -10,14 +10,14 @@ const fallbackMetadata: Metadata = {
     title: "Frequently Asked Questions | Counsel India",
     description:
       "Find answers to frequently asked questions about Counsel India psychology courses, certifications, refund policies, and career support.",
-    url: "https://counselindia.com/faqs",
+    url: "https://counselindia.com/faq",
     type: "website",
   },
 };
 
 // SEO from Admin → Page SEO; the values above are used when nothing is saved there.
 export function generateMetadata(): Promise<Metadata> {
-  return pageMetadata("/faqs", fallbackMetadata);
+  return pageMetadata("/faq", fallbackMetadata);
 }
 
 export default function FaqsPage() {

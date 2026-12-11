@@ -573,7 +573,7 @@ export default function AskQuestionFormSection() {
                       >
                         By submitting this form, I agree to Counsel India&apos;s{" "}
                         <Link
-                          href="/terms-and-conditions"
+                          href="/terms-condition"
                           style={{ color: "#07a64b" }}
                           target="_blank"
                         >

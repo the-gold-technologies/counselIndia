@@ -757,7 +757,7 @@ export default function BlogDetailContent({ blog, relatedBlogs, categories }: De
                       >
                         By submitting this form, I agree to Counsel India&apos;s{" "}
                         <Link
-                          href="/terms-and-conditions"
+                          href="/terms-condition"
                           style={{ color: "#00a651", textDecoration: "none", fontWeight: 600 }}
                         >
                           Terms &amp; Conditions

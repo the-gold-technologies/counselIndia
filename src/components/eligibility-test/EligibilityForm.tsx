@@ -677,7 +677,7 @@ export default function EligibilityForm({ onSuccess }: EligibilityFormProps) {
                         >
                           By submitting this form, I agree to Counsel India's{" "}
                           <Link
-                            href="/terms-and-conditions"
+                            href="/terms-condition"
                             style={{ color: "#07a64b", textDecoration: "none" }}
                             target="_blank"
                           >

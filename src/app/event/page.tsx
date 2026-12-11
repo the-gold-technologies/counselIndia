@@ -11,7 +11,7 @@ const fallbackMetadata: Metadata = {
 
 // SEO from Admin → Page SEO; the values above are used when nothing is saved there.
 export function generateMetadata(): Promise<Metadata> {
-  return pageMetadata("/events", fallbackMetadata);
+  return pageMetadata("/event", fallbackMetadata);
 }
 
 export default function EventsPage() {

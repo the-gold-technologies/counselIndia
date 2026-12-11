@@ -280,7 +280,7 @@ export default function MentalTestView({ testNumber, initialUser }: MentalTestVi
           {
             title: "Stress & Anxiety Management Workshop",
             duration: "Live Cohort",
-            link: "/events",
+            link: "/event",
           },
         ],
       };
