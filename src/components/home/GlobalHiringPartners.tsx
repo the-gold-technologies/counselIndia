@@ -141,7 +141,7 @@ export default function GlobalHiringPartners() {
   const marqueePartners = [...hiringPartners, ...hiringPartners, ...hiringPartners];
 
   return (
-    <div className="partners-seaction section-padding-02 bg-white py-5">
+    <div id="hiring-partners" className="partners-seaction section-padding-02 bg-white py-5">
       <div className="container custom-container">
         <div className="row mb-4">
           <div className="col-sm-12">

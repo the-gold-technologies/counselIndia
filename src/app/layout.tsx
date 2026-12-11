@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import FloatingContactButtons from "@/components/FloatingContactButtons";
 import AutoCampaignPopup from "@/components/common/AutoCampaignPopup";
+import HideOnLandingPages from "@/components/common/HideOnLandingPages";
 import Script from "next/script";
 import { getSiteSettings } from "@/services/settingsService";
 import { defaultMetadata } from "@/services/pageSeoService";
@@ -61,13 +62,19 @@ export default async function RootLayout({
         <link rel="stylesheet" href="/assets/css/user.min.css" />
       </head>
       <body>
-        <Header />
+        <HideOnLandingPages>
+          <Header />
+        </HideOnLandingPages>
         {children}
-        <Footer />
-        <MobileBottomNav />
-        <FloatingContactButtons />
+        <HideOnLandingPages>
+          <Footer />
+          <MobileBottomNav />
+          <FloatingContactButtons />
+        </HideOnLandingPages>
         <UtmTracker />
-        <AutoCampaignPopup />
+        <HideOnLandingPages>
+          <AutoCampaignPopup />
+        </HideOnLandingPages>
 
         <Script src="https://code.jquery.com/jquery-3.6.0.min.js" strategy="beforeInteractive" />
         <Script src="/assets/js/plugins/swiper-bundle.min.js" strategy="lazyOnload" />

@@ -6,6 +6,7 @@ import CourseHeroOverview from "@/components/course-detail/CourseHeroOverview";
 import CourseModulesSection from "@/components/course-detail/CourseModulesSection";
 import CourseCertificateSection from "@/components/course-detail/CourseCertificateSection";
 import CourseTestimonials from "@/components/course-detail/CourseTestimonials";
+import { pageMetadata } from "@/services/pageSeoService";
 
 interface PageProps {
   params: Promise<{
@@ -29,12 +30,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  return {
+  // SEO from Admin → Page SEO (/course-detail/<slug>), else the course's own title & description
+  return pageMetadata(`/course-detail/${slug}`, {
     title: `${course.title} | Growth Courses | Counsel India`,
     description:
       course.description ||
       `Enroll in ${course.title}. Earn a Certificate of Completion from Counsel India with practical, self-paced modules.`,
-  };
+  });
 }
 
 export default async function CourseDetailPage({ params }: PageProps) {
