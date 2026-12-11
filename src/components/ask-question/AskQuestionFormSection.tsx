@@ -572,11 +572,7 @@ export default function AskQuestionFormSection() {
                         style={{ fontSize: "13px" }}
                       >
                         By submitting this form, I agree to Counsel India&apos;s{" "}
-                        <Link
-                          href="/terms-condition"
-                          style={{ color: "#07a64b" }}
-                          target="_blank"
-                        >
+                        <Link href="/terms-condition" style={{ color: "#07a64b" }} target="_blank">
                           Terms &amp; Conditions
                         </Link>{" "}
                         and{" "}

@@ -88,13 +88,19 @@ export async function getBlogs(): Promise<BlogItem[]> {
 
 /** A single published blog by its web address (slug), or null if not found. */
 export async function getBlogBySlug(slug: string): Promise<BlogItem | null> {
-  try {
-    const clean = decodeURIComponent(slug).trim();
-    const res = await fetchFromAdmin<DbBlog>(`/api/blogs/${encodeURIComponent(clean)}`);
-    return res?.data ? mapBlog(res.data) : null;
-  } catch {
-    return null;
+  const clean = decodeURIComponent(slug).trim();
+  // Old links sometimes differ from the stored slug only in letter case ("…-jobs-You-can-…");
+  // a redirect can't fix those because redirect sources match case-insensitively.
+  const candidates = [...new Set([clean, clean.toLowerCase()])];
+  for (const candidate of candidates) {
+    try {
+      const res = await fetchFromAdmin<DbBlog>(`/api/blogs/${encodeURIComponent(candidate)}`);
+      if (res?.data) return mapBlog(res.data);
+    } catch {
+      // try the next candidate
+    }
   }
+  return null;
 }
 
 /** Category list with post counts, built from the blogs themselves (most posts first). */

@@ -8,6 +8,10 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+function compact(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
 /**
  * Transforms a database counselor record into the CounselorItem interface
  */
@@ -101,6 +105,17 @@ export async function getVerifiedCounselors(search?: string): Promise<CounselorI
 export async function getCounselorByIdOrSlug(idOrSlug: string): Promise<CounselorItem | null> {
   try {
     const normalizedTarget = idOrSlug.toLowerCase().trim();
+    // The old site dropped punctuation from names ("Dr.Niharika Ghosh" → "drniharika-ghosh"),
+    // so names are also compared with every non-alphanumeric character removed.
+    const compactTarget = compact(normalizedTarget);
+    const nameInTarget = (name: string) => {
+      const nameSlug = slugify(name || "");
+      const nameCompact = compact(name || "");
+      return (
+        (!!nameSlug && normalizedTarget.includes(nameSlug)) ||
+        (!!nameCompact && compactTarget.includes(nameCompact))
+      );
+    };
 
     // Helper to verify if candidate counselor actually matches the requested idOrSlug
     const isCounselorMatch = (
@@ -118,10 +133,7 @@ export async function getCounselorByIdOrSlug(idOrSlug: string): Promise<Counselo
       }
       // If slug contains the counselor's slugified name
       const nameSlug = slugify(counselorName || "");
-      if (
-        nameSlug &&
-        (normalizedTarget.includes(nameSlug) || nameSlug.includes(normalizedTarget))
-      ) {
+      if (nameInTarget(counselorName) || (nameSlug && nameSlug.includes(normalizedTarget))) {
         return true;
       }
       return false;
@@ -169,10 +181,7 @@ export async function getCounselorByIdOrSlug(idOrSlug: string): Promise<Counselo
 
     const matched =
       all.find((c) => c.slug.toLowerCase() === normalizedTarget) ||
-      all.find((c) => {
-        const nameSlug = slugify(c.name);
-        return nameSlug && normalizedTarget.includes(nameSlug);
-      }) ||
+      all.find((c) => nameInTarget(c.name)) ||
       all.find((c) => String(c.id) === lookupId && isCounselorMatch(c.name, String(c.id))) ||
       all.find((c) => String(c.id) === idOrSlug);
 
