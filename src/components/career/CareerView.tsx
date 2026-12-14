@@ -22,7 +22,7 @@ export default function CareerView() {
       {/* Tutor Course Top Info Start */}
       <div className="tutor-course-top-info" style={{ width: "100%", backgroundColor: "#ffffff" }}>
         <img
-          src="/assets/images/career_banner.png"
+          src="/career/career-banner.png"
           alt="Get Your Dream Job Here"
           style={{
             width: "100%",

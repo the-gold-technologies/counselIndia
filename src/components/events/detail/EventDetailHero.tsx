@@ -24,7 +24,7 @@ export default function EventDetailHero({ banner, name }: EventDetailHeroProps) 
           }}
           onError={(e) => {
             (e.target as HTMLImageElement).src =
-              "https://prod-s3.counselindia.com/mainevent/Boot Camp Post (4375 x 1563 px)_1735211360.jpg";
+              "/events/boot-camp-post-4375-x-1563-px-1735211360.jpg";
           }}
         />
       </div>

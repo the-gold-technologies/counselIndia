@@ -127,16 +127,11 @@ export default function HeroSection() {
                       rel="noopener noreferrer"
                       className="ios_img_but mr-2"
                     >
-                      <img
-                        src="/assets/images/ios.png"
-                        alt="Psychology App iOS"
-                        width="170"
-                        height="52"
-                      />
+                      <img src="/home/ios.png" alt="Psychology App iOS" width="170" height="52" />
                     </a>
                     <a href={settings.googlePlayAppLink} target="_blank" rel="noreferrer">
                       <img
-                        src="/assets/images/android.png"
+                        src="/home/android.png"
                         alt="Psychology App Android"
                         width="170"
                         height="52"
@@ -170,7 +165,7 @@ export default function HeroSection() {
                   <>
                     <img
                       id="coverImage2"
-                      src="https://prod-s3.counselindia.com/mastergalaxyimages/WhatsApp%20Image%202024-09-30%20at%2010.35.24_1727673131.jpeg"
+                      src="/home/whatsapp-image-2024-09-30-at-10-35-24-1727673131.jpeg"
                       alt="Psychology mentor Image"
                       className="cover-image"
                       style={{
@@ -273,7 +268,7 @@ export default function HeroSection() {
                     borderRadius: "15px",
                   }}
                 >
-                  <source src="/assets/videos/sunnyci.mp4" type="video/mp4" />
+                  <source src="/home/sunnyci.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </div>

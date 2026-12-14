@@ -197,7 +197,7 @@ export default function Header() {
                   height="54"
                   alt={settings.title}
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = "/assets/images/dark-logo.png";
+                    (e.target as HTMLImageElement).src = "/common/dark-logo.png";
                   }}
                   style={{
                     maxHeight: "54px",
@@ -862,7 +862,7 @@ export default function Header() {
                       src={logoSrc}
                       alt={settings.title}
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/assets/images/dark-logo.png";
+                        (e.target as HTMLImageElement).src = "/common/dark-logo.png";
                       }}
                       style={{ width: "150px", height: "auto", display: "block" }}
                     />

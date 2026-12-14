@@ -23,7 +23,7 @@ const TESTS: TestConfig[] = [
     id: "test1",
     slug: "emotional-well-being",
     title: "Emotional Well-Being Test",
-    image: "https://prod-s3.counselindia.com/mastergalaxyimages/second-cover_converted.webp",
+    image: "/home/second-cover-converted.webp",
     questions: [
       { id: 1, question: "How often do you feel overwhelmed by your daily responsibilities?" },
       { id: 2, question: "Do you find it easy to recover from minor setbacks or disappointments?" },
@@ -36,7 +36,7 @@ const TESTS: TestConfig[] = [
     id: "test2",
     slug: "quality-of-life",
     title: "Quality of Life Test",
-    image: "https://prod-s3.counselindia.com/mastergalaxyimages/cover22_1730113051.png",
+    image: "/common/cover22-1730113051.png",
     questions: [
       {
         id: 1,
@@ -55,7 +55,7 @@ const TESTS: TestConfig[] = [
     id: "test3",
     slug: "general-health",
     title: "General Health Test",
-    image: "https://prod-s3.counselindia.com/mastergalaxyimages/coverr_converted.webp",
+    image: "/home/coverr-converted.webp",
     questions: [
       { id: 1, question: "Have you felt tired or had low energy over the past two weeks?" },
       { id: 2, question: "How regularly do you experience undisturbed and restorative sleep?" },

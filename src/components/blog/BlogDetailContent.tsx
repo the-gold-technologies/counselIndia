@@ -112,7 +112,7 @@ export default function BlogDetailContent({ blog, relatedBlogs, categories }: De
                   }}
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/assets/images/blog/skills.jpg";
+                    e.currentTarget.src = "/common/skills.jpg";
                   }}
                 />
                 {/* Black TAG pill badge on bottom left of image matching screenshot */}
@@ -148,7 +148,7 @@ export default function BlogDetailContent({ blog, relatedBlogs, categories }: De
               >
                 <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                   <img
-                    src="/assets/images/favicon.png"
+                    src="/blog/favicon.png"
                     alt="Counsel India"
                     style={{ width: "16px", height: "16px", objectFit: "contain" }}
                     onError={(e) => {

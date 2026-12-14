@@ -45,7 +45,7 @@ export default function CourseCertificateSection() {
                 }}
               >
                 <img
-                  src="https://prod-s3.counselindia.com/mastergalaxyimages/Short%20Course%20Sample%20Certificates%20_1726905700.jpg"
+                  src="/common/short-course-sample-certificates-1726905700.jpg"
                   alt="Counsel India Certificate of Completion"
                   width={660}
                   height={462}

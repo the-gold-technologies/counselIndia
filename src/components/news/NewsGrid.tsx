@@ -43,7 +43,7 @@ export default function NewsGrid() {
                       }}
                       onError={(e) => {
                         (e.target as HTMLImageElement).src =
-                          "https://prod-s3.counselindia.com/images/home-university-image-campus-life.jpg";
+                          "/common/home-university-image-campus-life.jpg";
                       }}
                     />
                   </a>

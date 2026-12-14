@@ -5,19 +5,19 @@ export default function MembershipPrivileges() {
   const swiperContainerRef = useRef<HTMLDivElement | null>(null);
 
   const privilegeSlides = [
-    "https://prod-s3.counselindia.com/mastergalaxyimages/test11_1726041030.png",
-    "https://prod-s3.counselindia.com/mastergalaxyimages/test3232_1726041040.png",
-    "https://prod-s3.counselindia.com/mastergalaxyimages/test12323_1726041049.png",
-    "https://prod-s3.counselindia.com/mastergalaxyimages/test7824_1726041060.png",
-    "https://prod-s3.counselindia.com/mastergalaxyimages/test567_1726041072.png",
-    "https://prod-s3.counselindia.com/mastergalaxyimages/test2112_1726041083.png",
+    "/membership/test11-1726041030.png",
+    "/membership/test3232-1726041040.png",
+    "/membership/test12323-1726041049.png",
+    "/membership/test7824-1726041060.png",
+    "/membership/test567-1726041072.png",
+    "/membership/test2112-1726041083.png",
     // Duplicated for seamless loop mode
-    "https://prod-s3.counselindia.com/mastergalaxyimages/test11_1726041030.png",
-    "https://prod-s3.counselindia.com/mastergalaxyimages/test3232_1726041040.png",
-    "https://prod-s3.counselindia.com/mastergalaxyimages/test12323_1726041049.png",
-    "https://prod-s3.counselindia.com/mastergalaxyimages/test7824_1726041060.png",
-    "https://prod-s3.counselindia.com/mastergalaxyimages/test567_1726041072.png",
-    "https://prod-s3.counselindia.com/mastergalaxyimages/test2112_1726041083.png",
+    "/membership/test11-1726041030.png",
+    "/membership/test3232-1726041040.png",
+    "/membership/test12323-1726041049.png",
+    "/membership/test7824-1726041060.png",
+    "/membership/test567-1726041072.png",
+    "/membership/test2112-1726041083.png",
   ];
 
   useEffect(() => {

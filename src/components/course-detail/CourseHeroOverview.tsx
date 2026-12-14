@@ -74,13 +74,13 @@ export default function CourseHeroOverview({ course }: Props) {
               {/* Official Dark Logo */}
               <div className="mb-4">
                 <img
-                  src="/assets/images/dark-logo.png"
+                  src="/common/dark-logo.png"
                   alt="Counsel India"
                   width={210}
                   height={55}
                   style={{ height: "auto", maxWidth: "100%", display: "inline-block" }}
                   onError={(e) => {
-                    e.currentTarget.src = "/assets/images/index/logo_img.png";
+                    e.currentTarget.src = "/common/logo-img.png";
                   }}
                 />
               </div>

@@ -6,22 +6,22 @@ export default function PartnershipsNetwork() {
 
   const partners = {
     corporate: [
-      { name: "Apollo Hospitals", logo: "/assets/images/counsel1.jpg" },
-      { name: "Max Healthcare", logo: "/assets/images/counsel2.jpg" },
-      { name: "Fortis Mental Health", logo: "/assets/images/counsel3.jpg" },
-      { name: "Cognizant Wellness", logo: "/assets/images/counsel5.jpg" },
+      { name: "Apollo Hospitals", logo: "/home/counsel1.jpg" },
+      { name: "Max Healthcare", logo: "/home/counsel2.jpg" },
+      { name: "Fortis Mental Health", logo: "/home/counsel3.jpg" },
+      { name: "Cognizant Wellness", logo: "/home/counsel5.jpg" },
     ],
     mous: [
-      { name: "Manav Rachna University", logo: "/assets/images/MSU_Revised-Logo.png" },
-      { name: "Delhi University Affiliates", logo: "/assets/images/mpsc.png" },
-      { name: "Amity Behavioral Dept", logo: "/assets/images/counsel1.jpg" },
-      { name: "Symbiosis Institute", logo: "/assets/images/counsel2.jpg" },
+      { name: "Manav Rachna University", logo: "/home/msu-revised-logo.png" },
+      { name: "Delhi University Affiliates", logo: "/home/mpsc.png" },
+      { name: "Amity Behavioral Dept", logo: "/home/counsel1.jpg" },
+      { name: "Symbiosis Institute", logo: "/home/counsel2.jpg" },
     ],
     hiring: [
-      { name: "MindPeers", logo: "/assets/images/counsel3.jpg" },
-      { name: "Wysa Mental Health", logo: "/assets/images/counsel5.jpg" },
-      { name: "1to1Help", logo: "/assets/images/MSU_Revised-Logo.png" },
-      { name: "YourDOST", logo: "/assets/images/mpsc.png" },
+      { name: "MindPeers", logo: "/home/counsel3.jpg" },
+      { name: "Wysa Mental Health", logo: "/home/counsel5.jpg" },
+      { name: "1to1Help", logo: "/home/msu-revised-logo.png" },
+      { name: "YourDOST", logo: "/home/mpsc.png" },
     ],
   };
 

@@ -6,8 +6,7 @@ export default function SuccessHero() {
     <div
       className="hero-section position-relative d-flex align-items-center justify-content-center text-center overflow-hidden w-100"
       style={{
-        backgroundImage:
-          "url('https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/images/hero-bg.svg')",
+        backgroundImage: "url('/success-stories/hero-bg.svg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

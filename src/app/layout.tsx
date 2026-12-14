@@ -13,14 +13,14 @@ import { defaultMetadata } from "@/services/pageSeoService";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const favicon = settings.favicon || "/favicon.png";
+  const favicon = settings.favicon || "/common/favicon.png";
   // Site-wide defaults from Admin → Page SEO; each page overrides them with its own SEO.
   return defaultMetadata({
     title: "Counsel India - Online Psychology Courses & Therapy",
     description:
       "Counsel India is the best place for Online psychology & psychology therapist. Get an internship in psychology from a top psychologist in India and a career as a psychologist in India.",
     icons: {
-      icon: [{ url: favicon }, { url: "/favicon.png", type: "image/png" }],
+      icon: [{ url: favicon }, { url: "/common/favicon.png", type: "image/png" }],
       shortcut: favicon,
       apple: favicon,
     },
@@ -33,33 +33,33 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const settings = await getSiteSettings();
-  const favicon = settings.favicon || "/favicon.png";
+  const favicon = settings.favicon || "/common/favicon.png";
   return (
     <html lang="en" className="no-js">
       <head>
         <link rel="icon" href={favicon} />
         <link rel="shortcut icon" href={favicon} />
         <link rel="apple-touch-icon" href={favicon} />
-        <link rel="stylesheet" href="/assets/css/vendor/fontawesome-all.min.css" />
-        <link rel="stylesheet" href="/assets/css/vendor/edumall-icon.css" />
-        <link rel="stylesheet" href="/assets/css/vendor/bootstrap.min.css" />
+        <link rel="stylesheet" href="/common/css/vendor/fontawesome-all.min.css" />
+        <link rel="stylesheet" href="/common/css/vendor/edumall-icon.css" />
+        <link rel="stylesheet" href="/common/css/vendor/bootstrap.min.css" />
 
-        <link rel="stylesheet" href="/assets/css/plugins/aos.css" />
-        <link rel="stylesheet" href="/assets/css/plugins/swiper-bundle.min.css" />
-        <link rel="stylesheet" href="/assets/css/plugins/perfect-scrollbar.css" />
-        <link rel="stylesheet" href="/assets/css/plugins/jquery.powertip.min.css" />
-        <link rel="stylesheet" href="/assets/css/plugins/glightbox.min.css" />
-        <link rel="stylesheet" href="/assets/css/plugins/flatpickr.min.css" />
-        <link rel="stylesheet" href="/assets/css/plugins/ion.rangeSlider.min.css" />
-        <link rel="stylesheet" href="/assets/css/plugins/select2.min.css" />
+        <link rel="stylesheet" href="/common/css/plugins/aos.css" />
+        <link rel="stylesheet" href="/common/css/plugins/swiper-bundle.min.css" />
+        <link rel="stylesheet" href="/common/css/plugins/perfect-scrollbar.css" />
+        <link rel="stylesheet" href="/common/css/plugins/jquery.powertip.min.css" />
+        <link rel="stylesheet" href="/common/css/plugins/glightbox.min.css" />
+        <link rel="stylesheet" href="/common/css/plugins/flatpickr.min.css" />
+        <link rel="stylesheet" href="/common/css/plugins/ion.rangeSlider.min.css" />
+        <link rel="stylesheet" href="/common/css/plugins/select2.min.css" />
         <link
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/16.0.8/css/intlTelInput.css"
         />
 
-        <link rel="stylesheet" href="/assets/css/style.css" />
-        <link rel="stylesheet" href="/assets/css/style2.css" />
-        <link rel="stylesheet" href="/assets/css/user.min.css" />
+        <link rel="stylesheet" href="/common/css/style.css" />
+        <link rel="stylesheet" href="/common/css/style2.css" />
+        <link rel="stylesheet" href="/common/css/user.min.css" />
       </head>
       <body>
         <HideOnLandingPages>
@@ -77,20 +77,20 @@ export default async function RootLayout({
         </HideOnLandingPages>
 
         <Script src="https://code.jquery.com/jquery-3.6.0.min.js" strategy="beforeInteractive" />
-        <Script src="/assets/js/plugins/swiper-bundle.min.js" strategy="lazyOnload" />
-        <Script src="/assets/js/plugins/aos.js" strategy="lazyOnload" />
-        <Script src="/assets/js/plugins/glightbox.min.js" strategy="lazyOnload" />
-        <Script src="/assets/js/plugins/perfect-scrollbar.min.js" strategy="lazyOnload" />
-        <Script src="/assets/js/plugins/jquery.powertip.min.js" strategy="lazyOnload" />
-        <Script src="/assets/js/plugins/flatpickr.js" strategy="lazyOnload" />
-        <Script src="/assets/js/plugins/parallax.js" strategy="lazyOnload" />
-        <Script src="/assets/js/plugins/masonry.pkgd.min.js" strategy="lazyOnload" />
-        <Script src="/assets/js/plugins/nice-select.min.js" strategy="lazyOnload" />
-        <Script src="/assets/js/plugins/imagesloaded.pkgd.min.js" strategy="lazyOnload" />
-        <Script src="/assets/js/plugins/jquery.sticky-kit.min.js" strategy="lazyOnload" />
-        <Script src="/assets/js/plugins/select2.min.js" strategy="lazyOnload" />
-        <Script src="/assets/js/plugins/range-slider.js" strategy="lazyOnload" />
-        <Script src="/assets/js/main.js" strategy="lazyOnload" />
+        <Script src="/common/swiper-bundle-min.js" strategy="lazyOnload" />
+        <Script src="/common/aos.js" strategy="lazyOnload" />
+        <Script src="/common/glightbox-min.js" strategy="lazyOnload" />
+        <Script src="/common/perfect-scrollbar-min.js" strategy="lazyOnload" />
+        <Script src="/common/jquery-powertip-min.js" strategy="lazyOnload" />
+        <Script src="/common/flatpickr.js" strategy="lazyOnload" />
+        <Script src="/common/parallax.js" strategy="lazyOnload" />
+        <Script src="/common/masonry-pkgd-min.js" strategy="lazyOnload" />
+        <Script src="/common/nice-select-min.js" strategy="lazyOnload" />
+        <Script src="/common/imagesloaded-pkgd-min.js" strategy="lazyOnload" />
+        <Script src="/common/jquery-sticky-kit-min.js" strategy="lazyOnload" />
+        <Script src="/common/select2-min.js" strategy="lazyOnload" />
+        <Script src="/common/range-slider.js" strategy="lazyOnload" />
+        <Script src="/common/main.js" strategy="lazyOnload" />
       </body>
     </html>
   );

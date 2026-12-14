@@ -9,8 +9,7 @@ export default function SuccessStatsBar() {
         style={{
           height: "248px",
           width: "100%",
-          backgroundImage:
-            "url('https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/images/stats.svg')",
+          backgroundImage: "url('/common/stats.svg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

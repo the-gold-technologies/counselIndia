@@ -12,7 +12,7 @@ export default function MentalHealthBanner() {
       }}
     >
       <img
-        src="https://prod-s3.counselindia.com/mastergalaxyimages/mentaltestbanner_1729595813.png"
+        src="/mental-health-test/mentaltestbanner-1729595813.png"
         alt="Mental Health Banner"
         style={{ width: "100%", height: "500px", objectFit: "cover", display: "block" }}
         onError={(e) => {

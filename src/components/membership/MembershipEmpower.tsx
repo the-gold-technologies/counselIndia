@@ -111,7 +111,7 @@ export default function MembershipEmpower() {
           </div>
 
           <img
-            src="https://prod-s3.counselindia.com/mastergalaxyimages/Untitled%20design-9_1725874373.png"
+            src="/membership/untitled-design-9-1725874373.png"
             alt="Community illustration"
             style={{ width: "100%", height: "auto", display: "block" }}
           />

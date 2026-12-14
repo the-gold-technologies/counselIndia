@@ -7,7 +7,7 @@ export default function MembershipCertificate() {
       <style>{`
         .campus-wrapper.bg-imgg {
           margin-top: 5%;
-          background-image: url('https://prod-s3.counselindia.com/mastergalaxyimages/Untitled%20design-12_1726055378.png');
+          background-image: url('/membership/untitled-design-12-1726055378.png');
           background-size: cover;
           background-position: center;
           background-repeat: no-repeat;
@@ -32,7 +32,7 @@ export default function MembershipCertificate() {
               <div className="campus-image" style={{ marginRight: "2%" }}>
                 <div className="campus-image__image" data-aos="fade-up" data-aos-duration="1000">
                   <img
-                    src="https://prod-s3.counselindia.com/mastergalaxyimages/WhatsApp%20Image%202024-09-12%20at%2015.08.40_1726134061.jpeg"
+                    src="/membership/whatsapp-image-2024-09-12-at-15-08-40-1726134061.jpeg"
                     alt="Campus"
                     width="570"
                     height="399"

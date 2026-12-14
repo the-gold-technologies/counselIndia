@@ -4,32 +4,32 @@ import React from "react";
 const PARTNERS = [
   {
     name: "Accenture",
-    logo: "https://prod-s3.counselindia.com/bootcamp/Accenture_logo_PNG1-removebg-preview.png",
+    logo: "/ci-business/accenture-logo-png1-removebg-preview.png",
     height: 34,
   },
   {
     name: "Britannia",
-    logo: "https://prod-s3.counselindia.com/bootcamp/britannia-industries6604-removebg-preview.png",
+    logo: "/ci-business/britannia-industries6604-removebg-preview.png",
     height: 40,
   },
   {
     name: "Google",
-    logo: "https://prod-s3.counselindia.com/bootcamp/Current-Google-logo-2015-2023-600x203-removebg-preview.png",
+    logo: "/ci-business/current-google-logo-2015-2023-600x203-removebg-preview.png",
     height: 48,
   },
   {
     name: "Deloitte",
-    logo: "https://prod-s3.counselindia.com/bootcamp/Deloitte-Logo-2003-removebg-preview.png",
+    logo: "/ci-business/deloitte-logo-2003-removebg-preview.png",
     height: 32,
   },
   {
     name: "Hitachi",
-    logo: "https://prod-s3.counselindia.com/bootcamp/Hitachi-logo-removebg-preview.png",
+    logo: "/ci-business/hitachi-logo-removebg-preview.png",
     height: 30,
   },
   {
     name: "Pepperfry",
-    logo: "https://prod-s3.counselindia.com/bootcamp/images__4_-removebg-preview.png",
+    logo: "/ci-business/images-4-removebg-preview.png",
     height: 38,
   },
 ];
@@ -103,7 +103,7 @@ export default function CiBusinessPartners() {
           left: 50%;
           transform: translateX(-50%);
           z-index: -1;
-          background-image: url("/assets/images/headline-curve-02.svg");
+          background-image: url("/common/headline-curve-02.svg");
           background-repeat: no-repeat;
           background-size: contain;
           background-position: center;

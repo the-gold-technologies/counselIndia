@@ -154,7 +154,7 @@ export default function NewsletterSubscribeModal({ isOpen, onClose }: Props) {
           }}
         >
           <img
-            src="/assets/images/dark-logo.png"
+            src="/common/dark-logo.png"
             alt="Counsel India - Counselling Simplified"
             style={{
               height: "46px",

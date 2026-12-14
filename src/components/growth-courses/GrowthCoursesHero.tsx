@@ -11,7 +11,7 @@ export default function GrowthCoursesHero() {
             <div className="campus-image" style={{ marginRight: "2%" }}>
               <div className="campus-image__image text-center text-md-end">
                 <img
-                  src="https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/mastergalaxyimages/blue.webp"
+                  src="/growth-courses/blue.webp"
                   alt="Campus"
                   width={1050}
                   height={775}

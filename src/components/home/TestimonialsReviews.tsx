@@ -10,7 +10,7 @@ export default function TestimonialsReviews() {
         "After my first session with Mrs. Priyanka Bhattacharjee I was very happy that I chose her. She was very easy to talk to and made me feel comfortable. I trusted her with everything I said and never felt pressured while with her. She taught me the most valuable piece of information – that I am in control of my life, everything is my decision and my choice. I left every session amazed with the results.",
       name: "Nandini Lahoty",
       role: "Course Participant",
-      image: "https://prod-s3.counselindia.com/images/8519_Nandini-Lahoty.jpg",
+      image: "/common/8519-nandini-lahoty.jpg",
     },
     {
       id: 2,
@@ -19,7 +19,7 @@ export default function TestimonialsReviews() {
         "I’ve seen half a dozen of counseling organizations over the years and few of them I have takes services too. Counsel India method is conversational and delicate — they work by asking the right questions at the right time, and by demystifying mental illness. They are there to supplement your internal dialogue, and to guide everyone along the path to live freely. As long as I am in Delhi, if I need a counsellor again, I know where to approach.",
       name: "Faiz Kazi",
       role: "Course Participant",
-      image: "https://prod-s3.counselindia.com/images/7305_Faiz-Kazi.jpg",
+      image: "/common/7305-faiz-kazi.jpg",
     },
     {
       id: 3,
@@ -28,7 +28,7 @@ export default function TestimonialsReviews() {
         "My experience of the appointment with Mrs. Aanchal Harjai was characterized by a relaxing and conversational atmosphere in which the salient points of my condition and their potential treatment were discussed and plans for the future considered. I feel very positive now that with the support of a Counsel India I will be able to address certain mental health issues and refocus on my future. Thanks!",
       name: "Nidhi Priya",
       role: "Course Participant",
-      image: "https://prod-s3.counselindia.com/images/4340_Nidhi-Priya.jpg",
+      image: "/common/4340-nidhi-priya.jpg",
     },
     {
       id: 4,
@@ -37,7 +37,7 @@ export default function TestimonialsReviews() {
         "I thoroughly enjoyed my sessions with Mr. Bobby Thakur. He is the most considerate and patient person I could imagine. His passionate opposition against black and white thinking and labeling was a huge eye opener for me. It made for a most welcoming atmosphere in his sessions and gradually led to an inner reconciliation with my anxiety and sleep issues. His many practical suggestions extremely helpful and played an important role in my day to day anxiety management.",
       name: "Priya Aher",
       role: "Course Participant",
-      image: "https://prod-s3.counselindia.com/images/2924_client1.jpg",
+      image: "/common/2924-client1.jpg",
     },
   ];
 
@@ -141,7 +141,7 @@ export default function TestimonialsReviews() {
       <div className="testimonial-section__shape-03"></div>
       <img
         className="testimonial-section__shape-04"
-        src="/assets/images/shape/edumall-shape-01.png"
+        src="/home/edumall-shape-01.png"
         alt="Psychology Background Shape"
         width="179"
         height="178"

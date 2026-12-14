@@ -59,7 +59,7 @@ export default function MembershipStories() {
 
         <img
           className="bottom-image"
-          src="https://prod-s3.counselindia.com/mastergalaxyimages/test112233_1726050926.png"
+          src="/membership/test112233-1726050926.png"
           alt="Community member highlights"
           loading="lazy"
           decoding="async"

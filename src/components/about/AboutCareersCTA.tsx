@@ -14,7 +14,7 @@ export default function AboutCareersCTA() {
         >
           <img
             className="banner-big-box__arrow"
-            src="https://prod-s3.counselindia.com/images/curve-arrow.png"
+            src="/about/curve-arrow.png"
             alt="arrow"
             width={50}
             height={45}

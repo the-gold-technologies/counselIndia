@@ -24,7 +24,7 @@ export default function MembershipGuide() {
           <div className="col-md-5">
             <div className="download-image text-center text-md-end">
               <img
-                src="https://prod-s3.counselindia.com/mastergalaxyimages/Red%20Gradient%20Profile%20Photo%20Instagram%20Post-2_1726033527.png"
+                src="/membership/red-gradient-profile-photo-instagram-post-2-1726033527.png"
                 alt="Download"
                 width="423"
                 height="442"
@@ -37,7 +37,7 @@ export default function MembershipGuide() {
             <div className="download-content-02 text-center text-md-start">
               <img
                 className="download-content-02__shape"
-                src="https://prod-s3.counselindia.com/images/shape/home-online-art-shape.png"
+                src="/membership/home-online-art-shape.png"
                 alt="shape"
                 width="68"
                 height="80"
@@ -85,7 +85,7 @@ export default function MembershipGuide() {
               {/* Arrow image — inside download-content-02, after the ul */}
               <img
                 className="download-content-02__arrow"
-                src="https://prod-s3.counselindia.com/images/secondary-arrow.png"
+                src="/membership/secondary-arrow.png"
                 alt="Arrow"
               />
             </div>

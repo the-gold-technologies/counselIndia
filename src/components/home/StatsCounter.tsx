@@ -4,27 +4,27 @@ import React, { useEffect } from "react";
 export default function StatsCounter() {
   const stats = [
     {
-      icon: "/assets/images/3.svg",
+      icon: "/common/3.svg",
       count: "10000",
       text: "Certified Counsellors Produced",
     },
     {
-      icon: "/assets/images/7.svg",
+      icon: "/common/7.svg",
       count: "250000",
       text: "Happy Learners & Still Counting",
     },
     {
-      icon: "/assets/images/2.svg",
+      icon: "/common/2.svg",
       count: "22",
       text: "Countries where our participants come from",
     },
     {
-      icon: "/assets/images/6.svg",
+      icon: "/common/6.svg",
       count: "5000",
       text: "Network of Psychologists & Counsellors",
     },
     {
-      icon: "/assets/images/1.svg",
+      icon: "/common/1.svg",
       count: "20",
       text: "Awards & Accreditations",
     },

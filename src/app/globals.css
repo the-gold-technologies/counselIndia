@@ -107,8 +107,8 @@ mark {
   max-width: 75px !important;
   height: 7px !important;
   background-color: #07a64b !important;
-  -webkit-mask-image: url(/assets/images/headline-curve-02.svg) !important;
-  mask-image: url(/assets/images/headline-curve-02.svg) !important;
+  -webkit-mask-image: url(/common/headline-curve-02.svg) !important;
+  mask-image: url(/common/headline-curve-02.svg) !important;
   -webkit-mask-size: 100% 100% !important;
   mask-size: 100% 100% !important;
   -webkit-mask-repeat: no-repeat !important;
@@ -145,8 +145,8 @@ mark::after,
 .section-title__title-02 mark::after,
 .section-title__title-03 mark::after,
 .mark-title mark::after {
-  -webkit-mask-image: url(/assets/images/headline-curve-02.svg) !important;
-  mask-image: url(/assets/images/headline-curve-02.svg) !important;
+  -webkit-mask-image: url(/common/headline-curve-02.svg) !important;
+  mask-image: url(/common/headline-curve-02.svg) !important;
 }
 
 /* Background Animated / Wave Shapes */

@@ -87,7 +87,7 @@ export function ThankYouCallback({
           <div className="row align-items-center">
             <div className="col-lg-5">
               <div className="thank" data-aos="fade-up" data-aos-duration="1000">
-                <img src="/assets/images/contact.png" alt="Thank you" />
+                <img src="/common/contact.png" alt="Thank you" />
               </div>
             </div>
             <div className="col-lg-1"></div>

@@ -10,19 +10,19 @@ import { getActiveCourses } from "@/services/courseService";
 // Accreditation / membership badges shown in the footer (same logos as the live site footer)
 const FOOTER_BADGES = [
   {
-    src: "https://prod-s3.counselindia.com/footerlogo/gallery_foot2_1695194837.webp",
+    src: "/common/gallery-foot2-1695194837.webp",
     alt: "World Federation for Mental Health (WFMH)",
   },
   {
-    src: "https://prod-s3.counselindia.com/footerlogo/gallery_foot3_1695194847.webp",
+    src: "/common/gallery-foot3-1695194847.webp",
     alt: "ISO 9001:2015 Certified Company",
   },
   {
-    src: "https://prod-s3.counselindia.com/footerlogo/gallery_foot5_1695194868.webp",
+    src: "/common/gallery-foot5-1695194868.webp",
     alt: "National Career Service",
   },
   {
-    src: "https://prod-s3.counselindia.com/footerlogo/gallery_foot7_1695194890.webp",
+    src: "/common/gallery-foot7-1695194890.webp",
     alt: "International Association of Therapists (IAOTH)",
   },
 ];
@@ -385,7 +385,7 @@ export default function Footer() {
                   <div className="footer-widget__logo mb-3">
                     <Link href="/" className="d-inline-block">
                       <img
-                        src="/assets/images/logo-light.png"
+                        src="/common/logo-light.png"
                         alt="Counsel India"
                         width={148}
                         height={54}

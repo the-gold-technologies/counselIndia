@@ -5,27 +5,27 @@ import Image from "next/image";
 export default function AllCoursesCounters() {
   const stats = [
     {
-      icon: "/images/3.svg",
+      icon: "/all-courses-list/3.svg",
       count: "10000+",
       text: "Certified Counsellors Produced",
     },
     {
-      icon: "/images/7.svg",
+      icon: "/all-courses-list/7.svg",
       count: "250000+",
       text: "Happy Learners & Still Counting",
     },
     {
-      icon: "/images/2.svg",
+      icon: "/all-courses-list/2.svg",
       count: "22+",
       text: "Countries where our participants come from",
     },
     {
-      icon: "/images/6.svg",
+      icon: "/all-courses-list/6.svg",
       count: "5000+",
       text: "Network of Psychologists & Counsellors",
     },
     {
-      icon: "/images/1.svg",
+      icon: "/all-courses-list/1.svg",
       count: "20+",
       text: "Awards & Accreditations",
     },

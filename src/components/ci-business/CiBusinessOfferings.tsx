@@ -5,12 +5,12 @@ const OFFERINGS = [
   {
     title: "Webinar",
     desc: "Online interactive sessions addressing common workplace stressors",
-    image: "https://prod-s3.counselindia.com/bootcamp/workshopbusiness.jpg",
+    image: "/ci-business/workshopbusiness.jpg",
   },
   {
     title: "Seminar & Workshops",
     desc: "Offline sessions on various topics covering work life balance, stress management, self-motivation, and more.",
-    image: "https://prod-s3.counselindia.com/bootcamp/webinarbusiness.jpg",
+    image: "/ci-business/webinarbusiness.jpg",
   },
   {
     title: "1 on 1 Counselling Session",
@@ -21,7 +21,7 @@ const OFFERINGS = [
   {
     title: "Psychometric Assessment",
     desc: "Evaluating your organization’s mental and emotional health through targeted assessments designed by top psychologists and providing tailored solutions.",
-    image: "https://prod-s3.counselindia.com/bootcamp/testbusiness.jpg",
+    image: "/ci-business/testbusiness.jpg",
   },
 ];
 
@@ -125,7 +125,7 @@ export default function CiBusinessOfferings() {
               }}
             >
               <img
-                src="https://prod-s3.counselindia.com/images/academics/vision.jpg"
+                src="/common/vision.jpg"
                 alt="Vision"
                 className="w-100 h-100"
                 style={{ objectFit: "cover" }}
@@ -178,7 +178,7 @@ export default function CiBusinessOfferings() {
               }}
             >
               <img
-                src="https://prod-s3.counselindia.com/images/academics/mission.jpg"
+                src="/common/mission.jpg"
                 alt="Mission"
                 className="w-100 h-100"
                 style={{ objectFit: "cover" }}
@@ -241,7 +241,7 @@ export default function CiBusinessOfferings() {
           left: 50%;
           transform: translateX(-50%);
           z-index: -1;
-          background-image: url("/assets/images/headline-curve-02.svg");
+          background-image: url("/common/headline-curve-02.svg");
           background-repeat: no-repeat;
           background-size: contain;
           background-position: center;

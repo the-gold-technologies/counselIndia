@@ -6,14 +6,14 @@ export default function LatestNewsAndUpdates() {
   const newsList = [
     {
       id: 1,
-      image: "https://prod-s3.counselindia.com/news/Untitled%20design%20(25)_1719390395.png",
+      image: "/home/untitled-design-25-1719390395.png",
       date: "24 Jun 2024",
       title: "Examining Ways to Promote a Healthy and Safe Work Environment for Employees",
       link: "https://businessnewsthisweek.com/news/examining-ways-to-promote-a-healthy-and-safe-work-environment-for-employees/",
     },
     {
       id: 2,
-      image: "https://prod-s3.counselindia.com/news/Untitled%20design%20(4)_1752639280.png",
+      image: "/home/untitled-design-4-1752639280.png",
       date: "15 Jul 2025",
       title:
         "Counsel India empowers 10,000+ professionals, aims to become India's largest psychology learning platform",
@@ -21,7 +21,7 @@ export default function LatestNewsAndUpdates() {
     },
     {
       id: 3,
-      image: "https://prod-s3.counselindia.com/news/Untitled%20design%20(11)_1728455491.png",
+      image: "/home/untitled-design-11-1728455491.png",
       date: "08 Oct 2024",
       title:
         "Counsel India Partners with Galgotias University to Launch UGC-Approved Psychology Programs",
@@ -29,14 +29,14 @@ export default function LatestNewsAndUpdates() {
     },
     {
       id: 4,
-      image: "https://prod-s3.counselindia.com/news/Untitled%20design_1720768645_1725625604.png",
+      image: "/home/untitled-design-1720768645-1725625604.png",
       date: "05 Sep 2024",
       title: "Is Counsel India a scam?",
       link: "https://www.passionateinmarketing.com/is-counsel-india-a-scam/",
     },
     {
       id: 5,
-      image: "https://prod-s3.counselindia.com/news/passionate%20(1)_1720767393.png",
+      image: "/home/passionate-1-1720767393.png",
       date: "11 Jul 2024",
       title:
         "The Path to Becoming a Counsellor: Examining Career Options in Different Specialisations",
@@ -44,15 +44,14 @@ export default function LatestNewsAndUpdates() {
     },
     {
       id: 6,
-      image:
-        "https://prod-s3.counselindia.com/news/WhatsApp%20Image%202024-07-12%20at%2012.00.55_1720766201.jpeg",
+      image: "/home/whatsapp-image-2024-07-12-at-12-00-55-1720766201.jpeg",
       date: "10 Jul 2024",
       title: "News from the world of education - July 4, 2024",
       link: "https://www.thehindu.com/education/news-from-the-world-of-education-july-4-2024/article68366397.ece",
     },
     {
       id: 7,
-      image: "https://prod-s3.counselindia.com/news/Untitled%20design%20(27)_1719390817.png",
+      image: "/home/untitled-design-27-1719390817.png",
       date: "13 Jun 2024",
       title: "Examining Ways to Promote a Healthy and Safe Work Environment for Employees",
       link: "https://taasir.com/2024/06/examining-ways-to-promote-a-healthy-and-safe-work-environment-for-employees/?lang=English#google_vignette",

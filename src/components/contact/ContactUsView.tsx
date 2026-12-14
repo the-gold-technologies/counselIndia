@@ -253,7 +253,7 @@ export default function ContactUsView() {
       {/* Hero Panoramic Image */}
       <div className="hero-img-contact-us" style={{ width: "100%", lineHeight: 0 }}>
         <img
-          src="https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/media/CI_Full_team.png"
+          src="/contact/ci-full-team.png"
           alt="Counsel India Team"
           style={{ width: "100%", height: "auto", display: "block" }}
         />
@@ -354,7 +354,7 @@ export default function ContactUsView() {
                   }}
                 >
                   <img
-                    src="https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/mastergalaxyimages/office_gate.webp?auto=compress&cs=tinysrgb&h=750&w=1260"
+                    src="/contact/office-gate.webp"
                     alt="Counsel India Noida Head Office"
                     style={{
                       width: "100%",
@@ -418,8 +418,7 @@ export default function ContactUsView() {
                         width: "155px",
                         height: "46px",
                         borderRadius: "10px",
-                        backgroundImage:
-                          "url('https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/images/Button_1.svg')",
+                        backgroundImage: "url('/contact/button-1.svg')",
                         backgroundSize: "100% 100%",
                         backgroundPosition: "center",
                         backgroundRepeat: "no-repeat",

@@ -48,7 +48,7 @@ export default function BlogCard({ blog }: CardProps) {
             }}
             onError={(e) => {
               e.currentTarget.onerror = null;
-              e.currentTarget.src = "/assets/images/blog/skills.jpg";
+              e.currentTarget.src = "/common/skills.jpg";
             }}
           />
         </Link>

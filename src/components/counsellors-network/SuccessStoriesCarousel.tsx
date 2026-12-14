@@ -16,7 +16,7 @@ const SUCCESS_STORIES: StoryItem[] = [
       "I am working as a counselling psychologist. this course was helpful for me as it accelerated my growth in career as a psychologist. The trainers at Counsel India are very knowledgeable, professional and helpful. They shape the course according to the trainee.",
     name: "Ankita Rai",
     location: "Hyderabad",
-    image: "/assets/images/avatar/ankita.jpg",
+    image: "/counsellors-network/ankita.jpg",
   },
   {
     title: "Great quality!",
@@ -24,7 +24,7 @@ const SUCCESS_STORIES: StoryItem[] = [
       "I attended counsel India's CLEP, it was worth every penny. Very informative and quick workable solutions provided for budding entrepreneurs. Thank you Counsel India.",
     name: "Hitesh Rawat",
     location: "Dehradun",
-    image: "/assets/images/avatar/hitesh.jpg",
+    image: "/counsellors-network/hitesh.jpg",
   },
   {
     title: "Great quality!",
@@ -32,7 +32,7 @@ const SUCCESS_STORIES: StoryItem[] = [
       "I was searching for such a program and got to know about the Counsellors Entrepreneurship Program offered by Counsel India. At first I was very hesitated and scared if the program would be useful or not. But after the program had been completed I was very much amazed by the level of deep understandings and learnings I got to learn.",
     name: "Komal Saxena",
     location: "Noida",
-    image: "/assets/images/avatar/komal.jpg",
+    image: "/counsellors-network/komal.jpg",
   },
   {
     title: "Great quality!",
@@ -40,7 +40,7 @@ const SUCCESS_STORIES: StoryItem[] = [
       "Counsel India is one of the finest organizations of India for the field of psychology. I specifically recommend it the the newbies of psychology field who want a promising career in psychology. Not only Counsel India helps with the mastery of psychology it also opens the door for further opportunities involving jobs. I specifically loved the study material that was provided to me after each class that is very helpful till date. In future I'd again prefer to Counsel India to accelerate my knowledge for the subject I dearly love.",
     name: "Sujata",
     location: "Delhi",
-    image: "/assets/images/avatar/sujata.jpg",
+    image: "/counsellors-network/sujata.jpg",
   },
   {
     title: "Great quality!",
@@ -48,7 +48,7 @@ const SUCCESS_STORIES: StoryItem[] = [
       "Counselling psychology is one such course that requires more of practical knowledge. Inspite of COVID situation, the team managed well through online platform , coming from a psychology background got my basics even more stronger from this internship experience .Mentor services is truly exceptional , Thank you Sonali. Training from Himanshi Ma'am was very great. Had a wonderful experience overall, Thank you team .Along with this it would be beneficial if technical services such as assignment updates and sessions briefings are provided conveniently.",
     name: "Shivani saha",
     location: "Jammu",
-    image: "/assets/images/avatar/shivaniii.jpg",
+    image: "/counsellors-network/shivaniii.jpg",
   },
   {
     title: "Great quality!",
@@ -56,7 +56,7 @@ const SUCCESS_STORIES: StoryItem[] = [
       "I used to get always confused about how to start career in counselling and here counselling india taught me the best thing in it. The trainers at Counsel India are very knowledgeable, professional and helpful. They shape the course according to the trainee.",
     name: "Jidnyasa",
     location: "South Africa",
-    image: "/assets/images/avatar/jidnyasa.jpg",
+    image: "/counsellors-network/jidnyasa.jpg",
   },
 ];
 
@@ -239,7 +239,7 @@ export default function SuccessStoriesCarousel() {
                       }}
                       onError={(e) => {
                         e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/assets/images/avatar-placeholder.jpg";
+                        e.currentTarget.src = "/counsellors-network/avatar-placeholder.jpg";
                       }}
                     />
                     <div>

@@ -7,37 +7,37 @@ export default function SuccessStories() {
       name: "Arpita Chatterjee",
       role: "Clinical Psychologist & Counselor",
       image: "https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/alumni/1.jpg",
-      fallback: "/assets/images/8519_Nandini-Lahoty.jpg",
+      fallback: "/home/8519-nandini-lahoty.jpg",
     },
     {
       name: "BC Nigam",
       role: "Senior Consultant Psychologist",
       image: "https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/alumni/2.jpg",
-      fallback: "/assets/images/7305_Faiz-Kazi.jpg",
+      fallback: "/home/7305-faiz-kazi.jpg",
     },
     {
       name: "Brinda Chugh",
       role: "Child & Adolescent Specialist",
       image: "https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/alumni/3.jpg",
-      fallback: "/assets/images/4340_Nidhi-Priya.jpg",
+      fallback: "/home/4340-nidhi-priya.jpg",
     },
     {
       name: "Jainendra Prasad",
       role: "Corporate Wellness Mentor",
       image: "https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/alumni/4.jpg",
-      fallback: "/assets/images/8798_31_Medhavi-Sood_11zon.webp",
+      fallback: "/home/8798-31-medhavi-sood-11zon.webp",
     },
     {
       name: "Pousali Das",
       role: "Expressive Art Therapist",
       image: "https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/alumni/5.jpg",
-      fallback: "/assets/images/7040_5805_Ms.Monica_11zon.webp",
+      fallback: "/home/7040-5805-ms-monica-11zon.webp",
     },
     {
       name: "Shikha Sharma",
       role: "Psychotherapist & Educator",
       image: "https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/alumni/6.jpg",
-      fallback: "/assets/images/Trainer1.png",
+      fallback: "/home/trainer1.png",
     },
   ];
 

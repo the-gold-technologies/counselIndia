@@ -237,7 +237,7 @@ export default function AutoCampaignPopup() {
               }}
             >
               <img
-                src="https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/mastergalaxyimages/Purple+-+Green_1750920106.webp"
+                src="/common/purple-green-1750920106.webp"
                 alt="Mental Health Campaigns"
                 style={{
                   height: "412px",

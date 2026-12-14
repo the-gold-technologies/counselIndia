@@ -20,12 +20,7 @@ export default function CounselIndiaImpact() {
             {/* Feature Image Start */}
             <div className="feature-image">
               <div className="feature-image__image">
-                <img
-                  src="/assets/images/impact.svg"
-                  alt="Psychology Impact"
-                  width="372"
-                  height="366"
-                />
+                <img src="/home/impact.svg" alt="Psychology Impact" width="372" height="366" />
               </div>
             </div>
             {/* Feature Image End */}

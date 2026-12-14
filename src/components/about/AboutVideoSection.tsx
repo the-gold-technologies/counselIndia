@@ -31,7 +31,7 @@ export default function AboutVideoSection() {
       <div
         className="about-video-section"
         style={{
-          backgroundImage: "url(https://prod-s3.counselindia.com/images/about-us-hero-bg.jpg)",
+          backgroundImage: "url(/about/about-us-hero-bg.jpg)",
         }}
       >
         <div className="container custom-container">

@@ -26,7 +26,7 @@ export default function MembershipHero() {
                   </a>
                   <img
                     className="download-content-02__arrow"
-                    src="/assets/images/secondary-arrow.png"
+                    src="/common/secondary-arrow.png"
                     alt="Arrow"
                   />
                 </div>
@@ -39,7 +39,7 @@ export default function MembershipHero() {
 
       <style jsx>{`
         .membership-hero-section {
-          background-image: url("https://prod-s3.counselindia.com/mastergalaxyimages/WhatsApp%20Image%202024-09-10%20at%2014.56.31_1725969793.jpeg");
+          background-image: url("/membership/whatsapp-image-2024-09-10-at-14-56-31-1725969793.jpeg");
           background-size: cover;
           background-position: center;
           max-width: 100%;
@@ -99,7 +99,7 @@ export default function MembershipHero() {
         /* Media query for mobile view */
         @media (max-width: 768px) {
           .membership-hero-section {
-            background-image: url("https://prod-s3.counselindia.com/mastergalaxyimages/2_1725521806.png") !important;
+            background-image: url("/membership/2-1725521806.png") !important;
             background-size: cover !important;
             background-position: center !important;
             height: 480px;

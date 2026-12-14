@@ -3,24 +3,24 @@ import React from "react";
 
 export default function SignedMous() {
   const mouList = [
-    { id: 1, image: "/assets/images/mou-signed/1.png", alt: "Galgotias University MOU" },
-    { id: 2, image: "/assets/images/mou-signed/2.png", alt: "KRMU Gurugram MOU" },
-    { id: 3, image: "/assets/images/mou-signed/3.png", alt: "O.P. Jindal Global University MOU" },
+    { id: 1, image: "/home/1.png", alt: "Galgotias University MOU" },
+    { id: 2, image: "/home/2.png", alt: "KRMU Gurugram MOU" },
+    { id: 3, image: "/home/3.png", alt: "O.P. Jindal Global University MOU" },
     {
       id: 4,
-      image: "/assets/images/mou-signed/4.png",
+      image: "/home/4.png",
       alt: "Institutional Signed Association MOU",
     },
     {
       id: 5,
-      image: "/assets/images/mou-signed/5.png",
+      image: "/home/5.png",
       alt: "Counsel India Memorandum of Understanding",
     },
-    { id: 6, image: "/assets/images/mou-signed/6.png", alt: "O.P. Jindal Global University MOU" },
-    { id: 7, image: "/assets/images/mou-signed/7.png", alt: "KRMU Gurugram Association MOU" },
+    { id: 6, image: "/home/6.png", alt: "O.P. Jindal Global University MOU" },
+    { id: 7, image: "/home/7.png", alt: "KRMU Gurugram Association MOU" },
     {
       id: 8,
-      image: "/assets/images/mou-signed/8.png",
+      image: "/home/8.png",
       alt: "University Institutional Association MOU",
     },
   ];

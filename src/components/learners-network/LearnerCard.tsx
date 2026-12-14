@@ -32,7 +32,7 @@ export default function LearnerCard({ learner, onOpenSkills }: LearnerCardProps)
           style={{
             height: "125px",
             width: "100%",
-            backgroundImage: "url('/assets/images/pc-bg.png')",
+            backgroundImage: "url('/common/pc-bg.png')",
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundColor: "#d5ebd8",
@@ -121,7 +121,7 @@ export default function LearnerCard({ learner, onOpenSkills }: LearnerCardProps)
             }}
           >
             <img
-              src={learner.image || "https://prod-s3.counselindia.com/images/profileimage.jpg"}
+              src={learner.image || "/learners-network/profileimage.jpg"}
               alt={learner.name}
               style={{
                 width: "100%",
@@ -130,7 +130,7 @@ export default function LearnerCard({ learner, onOpenSkills }: LearnerCardProps)
                 display: "block",
               }}
               onError={(e) => {
-                e.currentTarget.src = "https://prod-s3.counselindia.com/images/profileimage.jpg";
+                e.currentTarget.src = "/learners-network/profileimage.jpg";
               }}
             />
           </div>

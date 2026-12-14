@@ -57,8 +57,7 @@ export default function EventSpeakers({ speakers }: EventSpeakersProps) {
                       display: "block",
                     }}
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src =
-                        "https://prod-s3.counselindia.com/speaker/3irS8Nk3ZZ.png";
+                      (e.target as HTMLImageElement).src = "/events/3irs8nk3zz.jpg";
                     }}
                   />
                 </div>

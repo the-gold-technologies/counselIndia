@@ -163,7 +163,7 @@ export default function CounsellorDetailsPage({ params }: PageProps) {
                     }}
                     onError={(e) => {
                       e.currentTarget.onerror = null;
-                      e.currentTarget.src = "/assets/images/avatar-placeholder.jpg";
+                      e.currentTarget.src = "/counsellors-network/avatar-placeholder.jpg";
                     }}
                   />
                 </div>

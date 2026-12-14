@@ -49,7 +49,7 @@ export default function EbookCard({ ebook, onDownload }: CardProps) {
           }}
           onError={(e) => {
             e.currentTarget.onerror = null;
-            e.currentTarget.src = "/assets/images/blog/skills.jpg";
+            e.currentTarget.src = "/common/skills.jpg";
           }}
         />
       </div>

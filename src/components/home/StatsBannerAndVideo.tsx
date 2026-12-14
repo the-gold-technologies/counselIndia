@@ -7,42 +7,42 @@ export default function StatsBannerAndVideo() {
   const videoItems = [
     {
       id: 1,
-      image: "https://prod-s3.counselindia.com/mastergalaxyimages/12345678_1728475516.png",
+      image: "/home/12345678-1728475516.png",
       videoUrl: "https://www.youtube.com/embed/sR6ZHd2nar8?autoplay=1&si=8kPi9XCt0ToNh-MO",
     },
     {
       id: 2,
-      image: "https://prod-s3.counselindia.com/mastergalaxyimages/utyfv86fugytf_1728475536.png",
+      image: "/home/utyfv86fugytf-1728475536.png",
       videoUrl: "https://www.youtube.com/embed/h3RPQVRnux4?autoplay=1&si=1w8gouQhY6A8wiI5",
     },
     {
       id: 3,
-      image: "https://prod-s3.counselindia.com/mastergalaxyimages/8g7g86gf_1728475548.png",
+      image: "/home/8g7g86gf-1728475548.png",
       videoUrl: "https://www.youtube.com/embed/wTgBtaYRhDE?autoplay=1&si=YlL2rHLeazFeOsYl",
     },
     {
       id: 4,
-      image: "https://prod-s3.counselindia.com/mastergalaxyimages/uf65vr7_1728475585.png",
+      image: "/home/uf65vr7-1728475585.png",
       videoUrl: "https://www.youtube.com/embed/Xd2Cj8T0YRo?autoplay=1&si=UbZrihxA5S1CpIpo",
     },
     {
       id: 5,
-      image: "https://prod-s3.counselindia.com/mastergalaxyimages/86o7tfytcv_1728475571.png",
+      image: "/home/86o7tfytcv-1728475571.png",
       videoUrl: "https://www.youtube.com/embed/JO-3s5Wud1o?autoplay=1&si=cte3_yKnRGZrF0FF",
     },
     {
       id: 6,
-      image: "https://prod-s3.counselindia.com/mastergalaxyimages/86r5v7t_1728475596.png",
+      image: "/home/86r5v7t-1728475596.png",
       videoUrl: "https://www.youtube.com/embed/92tlg6pzPZo?autoplay=1&si=RZzr0V4tGhKUBmUt",
     },
     {
       id: 7,
-      image: "https://prod-s3.counselindia.com/mastergalaxyimages/7f76f6_1728475558.png",
+      image: "/home/7f76f6-1728475558.png",
       videoUrl: "https://www.youtube.com/embed/gMmBOis8Alw?autoplay=1&si=4RcBWDEH_koitT0T",
     },
     {
       id: 8,
-      image: "https://prod-s3.counselindia.com/mastergalaxyimages/987654_1728475526.png",
+      image: "/home/987654-1728475526.png",
       videoUrl: "https://www.youtube.com/embed/gAaWN_CoOt4?autoplay=1&si=Rj8a6t1d_lOr0FDl",
     },
   ];
@@ -80,7 +80,7 @@ export default function StatsBannerAndVideo() {
           width: 100%;
           height: 248px;
           margin-top: 40px;
-          background-image: url("https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/images/stats.svg");
+          background-image: url("/common/stats.svg");
           background-size: cover;
           background-position: center;
         }

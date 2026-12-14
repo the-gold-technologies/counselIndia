@@ -19,8 +19,7 @@ const FALLBACK_PROGRAMS: CourseItem[] = [
     id: 1,
     name: "Counselling Master Course- Advanced",
     slug: "counselling-master-course-advanced",
-    cover_image:
-      "https://prod-s3.counselindia.com/courses/cover_image/Counselling Master Course- Advance 5_1713526936.jpg",
+    cover_image: "/mental-health-test/counselling-master-course-advance-5-1713526936.jpg",
     rating: 5,
     list_duration: "12 months",
     enrolment: "45 Seats Left",
@@ -35,8 +34,7 @@ const FALLBACK_PROGRAMS: CourseItem[] = [
     id: 2,
     name: "Counselling Master Course - Intermediate",
     slug: "counselling-master-course-intermediate",
-    cover_image:
-      "https://prod-s3.counselindia.com/courses/cover_image/Counseling Master Course - Intermediate_1713527056.jpg",
+    cover_image: "/mental-health-test/counseling-master-course-intermediate-1713527056.jpg",
     rating: 5,
     list_duration: "6 months",
     enrolment: "22 Seats Left",
@@ -51,8 +49,7 @@ const FALLBACK_PROGRAMS: CourseItem[] = [
     id: 3,
     name: "Counselling Master Course- Foundation",
     slug: "counselling-master-course-foundation",
-    cover_image:
-      "https://prod-s3.counselindia.com/courses/cover_image/Counselling Master Course- Foundation_1713527162.jpg",
+    cover_image: "/mental-health-test/counselling-master-course-foundation-1713527162.jpg",
     rating: 5,
     list_duration: "3 months",
     enrolment: "28 Seats Left",
@@ -67,8 +64,7 @@ const FALLBACK_PROGRAMS: CourseItem[] = [
     id: 4,
     name: "Therapy Master Course",
     slug: "therapy-master-course",
-    cover_image:
-      "https://prod-s3.counselindia.com/courses/cover_image/Therapy Master Course_1714374157.jpg",
+    cover_image: "/mental-health-test/therapy-master-course-1714374157.jpg",
     rating: 5,
     list_duration: "6 months",
     enrolment: "25 Seats Left",
@@ -400,7 +396,7 @@ export default function MentalTestSuccessView({
             <div className="col-lg-5 col-md-5 d-flex justify-content-center align-items-end">
               <div style={{ width: "100%", maxWidth: "460px", textAlign: "center" }}>
                 <img
-                  src="https://prod-s3.counselindia.com/mastergalaxyimages/Purple%20People%20World%20Smile%20Day%20Poster%20(Potrait)_1729936783.png"
+                  src="/mental-health-test/purple-people-world-smile-day-poster-potrait-1729936783.png"
                   alt="Assessment Insights"
                   style={{
                     maxWidth: "100%",
@@ -495,7 +491,7 @@ export default function MentalTestSuccessView({
                       <img
                         src={
                           prog.cover_image ||
-                          "https://prod-s3.counselindia.com/courses/cover_image/Counselling Master Course- Advance 5_1713526936.jpg"
+                          "/mental-health-test/counselling-master-course-advance-5-1713526936.jpg"
                         }
                         alt={prog.name}
                         style={{

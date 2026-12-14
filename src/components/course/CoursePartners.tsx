@@ -7,19 +7,19 @@ interface Props {
 
 export default function CoursePartners({ logos }: Props) {
   const defaultPartners = [
-    { name: "Accenture", logo: "/assets/images/partners-logo/partner13.jpg" },
-    { name: "Amity University", logo: "/assets/images/partners-logo/partner12.jpg" },
-    { name: "Teach For India", logo: "/assets/images/partners-logo/partner11.jpg" },
-    { name: "Chandigarh University", logo: "/assets/images/partners-logo/partner10.jpg" },
-    { name: "Shivaji Hospital", logo: "/assets/images/partners-logo/partner9.jpg" },
-    { name: "DPS", logo: "/assets/images/partners-logo/partner1.jpg" },
-    { name: "London Kids", logo: "/assets/images/partners-logo/partner2.jpg" },
-    { name: "Drishti IAS", logo: "/assets/images/partners-logo/partner3.jpg" },
-    { name: "Zoom", logo: "/assets/images/partners-logo/partner4.jpg" },
-    { name: "Cognizavest", logo: "/assets/images/partners-logo/partner5.jpg" },
-    { name: "Cambridge School", logo: "/assets/images/partners-logo/partner6.jpg" },
-    { name: "Byjus", logo: "/assets/images/partners-logo/partner7.jpg" },
-    { name: "Partner 8", logo: "/assets/images/partners-logo/partner8.jpg" },
+    { name: "Accenture", logo: "/course/partner13.jpg" },
+    { name: "Amity University", logo: "/course/partner12.jpg" },
+    { name: "Teach For India", logo: "/course/partner11.jpg" },
+    { name: "Chandigarh University", logo: "/course/partner10.jpg" },
+    { name: "Shivaji Hospital", logo: "/course/partner9.jpg" },
+    { name: "DPS", logo: "/course/partner1.jpg" },
+    { name: "London Kids", logo: "/course/partner2.jpg" },
+    { name: "Drishti IAS", logo: "/course/partner3.jpg" },
+    { name: "Zoom", logo: "/course/partner4.jpg" },
+    { name: "Cognizavest", logo: "/course/partner5.jpg" },
+    { name: "Cambridge School", logo: "/course/partner6.jpg" },
+    { name: "Byjus", logo: "/course/partner7.jpg" },
+    { name: "Partner 8", logo: "/course/partner8.jpg" },
   ];
 
   const listToUse =

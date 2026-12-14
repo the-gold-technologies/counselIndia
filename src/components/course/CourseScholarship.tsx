@@ -99,7 +99,7 @@ export default function CourseScholarship({ scholarship, phone }: Props) {
                 className="scholarship-doodle-wrapper"
               >
                 <img
-                  src="/assets/images/scholarship/scholarship-doodle.png"
+                  src="/course/scholarship-doodle.png"
                   alt="Doodle"
                   style={{
                     width: "98px",
@@ -167,7 +167,7 @@ export default function CourseScholarship({ scholarship, phone }: Props) {
                 className="scholarship-arrow-wrapper"
               >
                 <img
-                  src="/assets/images/scholarship/scholarship-arrow.png"
+                  src="/course/scholarship-arrow.png"
                   alt="Arrow"
                   style={{
                     width: "82px",
@@ -213,7 +213,7 @@ export default function CourseScholarship({ scholarship, phone }: Props) {
             }}
           >
             <img
-              src="/assets/images/scholarship/scholarship-student.png"
+              src="/course/scholarship-student.png"
               alt="Get Upto 30% Scholarship"
               style={{
                 width: "100%",

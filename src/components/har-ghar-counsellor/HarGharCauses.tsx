@@ -6,18 +6,17 @@ export default function HarGharCauses() {
     {
       title: "Free Counselling Centers in Ziro and Beyond",
       desc: "Personalized counselling support in remote areas, starting from the heart of Ziro.",
-      image:
-        "https://prod-s3.counselindia.com/mastergalaxyimages/IMG_20181001_101123%20(1)_1725103458.jpg",
+      image: "/har-ghar-counsellor/img-20181001-101123-1-1725103458.jpg",
     },
     {
       title: "Community Mental Health Awareness Drives",
       desc: "Impactful initiatives in universities and govt. schools to raise mental health awareness and support.",
-      image: "https://prod-s3.counselindia.com/mastergalaxyimages/DSC_1027_1725103580.JPG",
+      image: "/har-ghar-counsellor/dsc-1027-1725103580.jpg",
     },
     {
       title: "Mental Health Conferences and Workshops",
       desc: "Interactive events fostering dialogue and finding personalized solutions to mental health challenges.",
-      image: "https://prod-s3.counselindia.com/mastergalaxyimages/DSC_3284_1725103530.JPG",
+      image: "/har-ghar-counsellor/dsc-3284-1725103530.jpg",
     },
   ];
 

@@ -42,7 +42,7 @@ export default function MembershipVideoCheers() {
               controls
               playsInline
               preload="none"
-              poster="https://prod-s3.counselindia.com/mastergalaxyimages/WhatsApp%20Image%202024-09-11%20at%2015.29.02_1726049092.jpeg"
+              poster="/membership/whatsapp-image-2024-09-11-at-15-29-02-1726049092.jpeg"
               style={{
                 width: "100%",
                 maxWidth: "700px",
@@ -53,7 +53,7 @@ export default function MembershipVideoCheers() {
                 objectFit: "cover",
               }}
             >
-              <source src="/assets/videos/mentestt.mp4" type="video/mp4" />
+              <source src="/membership/mentestt.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>
@@ -63,7 +63,7 @@ export default function MembershipVideoCheers() {
       <style jsx>{`
         .test-women {
           background-color: #e6f0e2;
-          background-image: url("https://prod-s3.counselindia.com/mastergalaxyimages/Green%20Modern%20Digital%20Marketing%20Agency%20Banner%20(1500%20x%20700%20px)-3_1726032239.png");
+          background-image: url("/membership/green-modern-digital-marketing-agency-banner-1500-x-700-px-3-1726032239.png");
           background-size: cover;
           background-position: center;
           background-repeat: no-repeat;

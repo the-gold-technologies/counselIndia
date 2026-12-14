@@ -15,17 +15,17 @@ export default function HarGharImpact() {
     {
       count: "500+",
       label: "Mental Health Ambassadors",
-      icon: "https://prod-s3.counselindia.com/mastergalaxyimages/phargharImage%203_1725105478.png",
+      icon: "/har-ghar-counsellor/phargharimage-3-1725105478.png",
     },
     {
       count: "200000+",
       label: "Lives Impacted",
-      icon: "https://prod-s3.counselindia.com/mastergalaxyimages/hargharImage%201_1725105456.png",
+      icon: "/har-ghar-counsellor/hargharimage-1-1725105456.png",
     },
     {
       count: "10000+",
       label: "Awareness Drives Conducted",
-      icon: "https://prod-s3.counselindia.com/mastergalaxyimages/hargharImage%202_1725105468.png",
+      icon: "/har-ghar-counsellor/hargharimage-2-1725105468.png",
     },
   ];
 
@@ -47,7 +47,7 @@ export default function HarGharImpact() {
         }}
       >
         <img
-          src="https://prod-s3.counselindia.com/images/shape/edumall-shape-grid-dots.png"
+          src="/common/edumall-shape-grid-dots.png"
           alt="Dot Grid Shape"
           width={180}
           height={260}

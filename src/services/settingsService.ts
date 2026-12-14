@@ -5,9 +5,9 @@ export const DEFAULT_SETTINGS: SiteSettingData = {
   title: "Counselindia",
   footer: "Counselindia",
   referWallet: "100",
-  logo: "/assets/images/dark-logo.png",
-  lightLogo: "/assets/images/dark-logo.png",
-  favicon: "/favicon.ico",
+  logo: "/common/dark-logo.png",
+  lightLogo: "/common/dark-logo.png",
+  favicon: "/common/favicon.ico",
 
   supportEmail: "wecare@counselindiaservices.in",
   helplineNumber: "8031320449",

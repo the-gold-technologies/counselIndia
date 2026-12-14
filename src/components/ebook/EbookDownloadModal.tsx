@@ -594,7 +594,7 @@ export default function EbookDownloadModal({ ebook, isOpen, onClose }: ModalProp
               {/* Left Column: Counselor Call Support Illustration */}
               <div className="col-lg-5 col-md-5 text-center">
                 <img
-                  src="/assets/images/thank-you-counselor.png"
+                  src="/common/thank-you-counselor.png"
                   alt="Counselor Support"
                   style={{
                     width: "100%",

@@ -523,8 +523,8 @@ export default function NewsletterHero() {
           mask-repeat: no-repeat;
           -webkit-mask-size: 100% 100%;
           mask-size: 100% 100%;
-          -webkit-mask-image: url(/assets/images/headline-curve-02.svg);
-          mask-image: url(/assets/images/headline-curve-02.svg);
+          -webkit-mask-image: url(/common/headline-curve-02.svg);
+          mask-image: url(/common/headline-curve-02.svg);
         }
 
         .slider-caption__sub-title {

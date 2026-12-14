@@ -14,7 +14,7 @@ export default function CiBusinessHero() {
     <div
       className="tutor-course-top-info section-padding-011 position-relative overflow-hidden w-100"
       style={{
-        backgroundImage: `linear-gradient(to right, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.85) 45%, rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.25) 100%), url('https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/images/live-bg116.jpg')`,
+        backgroundImage: `linear-gradient(to right, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.85) 45%, rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.25) 100%), url('/ci-business/live-bg116.jpg')`,
         backgroundSize: "cover",
         backgroundPosition: "center center",
         width: "100%",
@@ -132,7 +132,7 @@ export default function CiBusinessHero() {
           left: 50%;
           transform: translateX(-50%);
           z-index: -1;
-          background-image: url("/assets/images/headline-curve-02.svg");
+          background-image: url("/common/headline-curve-02.svg");
           background-repeat: no-repeat;
           background-size: contain;
           background-position: center;

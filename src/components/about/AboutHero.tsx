@@ -20,7 +20,7 @@ export default function AboutHero() {
             >
               <div className="about-image__image position-relative z-1">
                 <img
-                  src="https://prod-s3.counselindia.com/mastergalaxyimages/Website%20Collage%20(3)_1726220892.png"
+                  src="/about/website-collage-3-1726220892.png"
                   alt="About Counsel India"
                   width={1171}
                   height={619}
@@ -32,7 +32,7 @@ export default function AboutHero() {
               {/* Decorative Shapes matching counselindia.com/about exact positions */}
               <img
                 className="about-image__shape-01 position-absolute d-none d-lg-block"
-                src="https://prod-s3.counselindia.com/images/shape/edumall-shape-01.png"
+                src="/common/edumall-shape-01.png"
                 alt="Shape"
                 width={179}
                 height={178}
@@ -47,7 +47,7 @@ export default function AboutHero() {
               />
               <img
                 className="about-image__shape-02 position-absolute d-none d-lg-block"
-                src="https://prod-s3.counselindia.com/images/shape/edumall-shape-grid-dots.png"
+                src="/common/edumall-shape-grid-dots.png"
                 alt="Shape"
                 width={417}
                 height={371}

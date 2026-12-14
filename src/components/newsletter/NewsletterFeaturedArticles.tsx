@@ -126,7 +126,7 @@ export default function NewsletterFeaturedArticles({
                             className="newsletter-card-img"
                             onError={(ev) => {
                               ev.currentTarget.onerror = null;
-                              ev.currentTarget.src = "/assets/images/blog/skills.jpg";
+                              ev.currentTarget.src = "/common/skills.jpg";
                             }}
                           />
                         </div>

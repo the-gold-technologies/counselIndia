@@ -9,8 +9,7 @@ export default function HarGharMediaNews() {
       month: "AUG",
       source: "Biz News Desk",
       title: "From Vision to Reality: How Counsel India, Helping Hands....",
-      image:
-        "https://prod-s3.counselindia.com/mastergalaxyimages/counsel%20india%20NEWS%201_1725106712.png",
+      image: "/har-ghar-counsellor/counsel-india-news-1-1725106712.png",
       link: "https://biznewsdesk.com/business/from-vision-to-reality-how-counsel-india-helping-hands/",
       isExternal: true,
     },
@@ -19,8 +18,7 @@ export default function HarGharMediaNews() {
       month: "AUG",
       source: "PNI News",
       title: "Counsel India hosted their convocation ceremony and....",
-      image:
-        "https://prod-s3.counselindia.com/mastergalaxyimages/counsel%20india%20NEWS%202_1725106735.png",
+      image: "/har-ghar-counsellor/counsel-india-news-2-1725106735.png",
       link: "https://pninews.in/Counsel-India-hosted-their-convocation-ceremony-and-joined-hands-with-educational-institutions-corporations-and-NGOs-to-work-together-at-ground-zero-for-the-mental-well-being-of-society",
       isExternal: true,
     },
@@ -29,8 +27,7 @@ export default function HarGharMediaNews() {
       month: "JUN",
       source: "Content Media Solution",
       title: "Counsel India and Medhavi Skill University join.....",
-      image:
-        "https://prod-s3.counselindia.com/mastergalaxyimages/counsel%20india%20NEWS%203_1725106746.png",
+      image: "/har-ghar-counsellor/counsel-india-news-3-1725106746.png",
       link: "https://contentmediasolution.com/business/counsel-india-and-medhavi-skill-university-join-hands-to-foster-skill-development-opportunities-unveils-pragati-2024/",
       isExternal: true,
     },
@@ -39,8 +36,7 @@ export default function HarGharMediaNews() {
       month: "APR",
       source: "CCN",
       title: "Sunny Hinduja Joins Counsel India to Champion.....",
-      image:
-        "https://prod-s3.counselindia.com/mastergalaxyimages/counsel%20india%20NEWS%204_1725106757.png",
+      image: "/har-ghar-counsellor/counsel-india-news-4-1725106757.png",
       link: "https://www.chandigarhcitynews.com/sunny-hinduja-joins-counsel-india-to-champion-mental-wellness-among-youth/",
       isExternal: true,
     },
@@ -49,8 +45,7 @@ export default function HarGharMediaNews() {
       month: "MAY",
       source: "Youtube",
       title: "Pragati 2024 Partnership of MSU & Council India...",
-      image:
-        "https://prod-s3.counselindia.com/mastergalaxyimages/counsel%20india%20NEWS%205_1725106766.png",
+      image: "/har-ghar-counsellor/counsel-india-news-5-1725106766.png",
       link: "https://www.youtube.com/watch?v=7WHm2cpDmjA",
       isExternal: true,
     },
@@ -59,8 +54,7 @@ export default function HarGharMediaNews() {
       month: "",
       source: "Explore more about us",
       title: "Learn more about our core philosophy and our founders.",
-      image:
-        "https://prod-s3.counselindia.com/mastergalaxyimages/Counsel%20India%20News%20Section_1725108691.jpg",
+      image: "/har-ghar-counsellor/counsel-india-news-section-1725108691.jpg",
       link: "/about",
       isExternal: false,
     },

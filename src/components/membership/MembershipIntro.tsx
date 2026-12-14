@@ -209,7 +209,7 @@ export default function MembershipIntro() {
                 <div className="countdown-image__image">
                   <img
                     className="lifeimg"
-                    src="https://prod-s3.counselindia.com/mastergalaxyimages/Website%20collage-4_1726051869.png"
+                    src="/membership/website-collage-4-1726051869.png"
                     alt="resource image"
                     width="400"
                     height="1600"

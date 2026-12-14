@@ -17,8 +17,7 @@ const TESTS: TestData[] = [
   {
     id: "emotional-well-being",
     title: "Emotional Well-Being Test",
-    image:
-      "https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/mastergalaxyimages/second-cover_converted.webp",
+    image: "/mental-health-test/second-cover-converted.webp",
     description:
       "Evaluate your emotional resilience, inner peace, and ability to navigate daily challenges with balance.",
     questions: [
@@ -69,7 +68,7 @@ const TESTS: TestData[] = [
   {
     id: "quality-of-life",
     title: "Quality of Life Test",
-    image: "https://prod-s3.counselindia.com/mastergalaxyimages/cover22_1730113051.png",
+    image: "/common/cover22-1730113051.png",
     description:
       "Assess your satisfaction across key life domains including health, security, relationships, and purpose.",
     questions: [
@@ -116,8 +115,7 @@ const TESTS: TestData[] = [
   {
     id: "general-health",
     title: "General Health Test",
-    image:
-      "https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/mastergalaxyimages/coverr_converted.webp",
+    image: "/mental-health-test/coverr-converted.webp",
     description:
       "A quick psychological assessment to evaluate your concentration, sleep quality, and daily vitality.",
     questions: [

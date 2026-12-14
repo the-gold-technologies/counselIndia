@@ -3,22 +3,22 @@ import React from "react";
 
 const STATS = [
   {
-    icon: "https://prod-s3.counselindia.com/images/2.svg",
+    icon: "/common/2-2.svg",
     count: "96%",
     text: "Say that our psychology programs helped them shape their career",
   },
   {
-    icon: "https://prod-s3.counselindia.com/images/6.svg",
+    icon: "/common/6-2.svg",
     count: "4.6+",
     text: "Google Rating",
   },
   {
-    icon: "https://prod-s3.counselindia.com/images/3.svg",
+    icon: "/common/3-2.svg",
     count: "200+",
     text: "Corporates trust us",
   },
   {
-    icon: "https://prod-s3.counselindia.com/images/7.svg",
+    icon: "/common/7-2.svg",
     count: "5000+",
     text: "Corporates trust us Expert Psychologists & Counsellors",
   },

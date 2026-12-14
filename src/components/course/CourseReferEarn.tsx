@@ -45,7 +45,7 @@ export default function CourseReferEarn({ referEarn }: Props) {
           {/* Left illustration - enlarged to match screenshot */}
           <div style={{ flexShrink: 0 }}>
             <img
-              src="/assets/images/refer.png"
+              src="/common/refer.png"
               alt="Refer and Earn"
               style={{
                 width: "260px",

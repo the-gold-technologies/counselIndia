@@ -5,7 +5,7 @@ export default function NewsletterBenefits() {
   return (
     <div className="newsletter-benefits-wrapper w-100">
       <img
-        src="https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/images/MicrosoftTeams-image+(14).png"
+        src="/newsletter/microsoftteams-image-14.png"
         className="benifits"
         alt="Newsletter Benefits"
         style={{ width: "100%", height: "auto", display: "block" }}

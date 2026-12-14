@@ -21,7 +21,7 @@ export default function SuccessIndiaPresence() {
       >
         <div className="w-100 d-flex justify-content-center" style={{ maxWidth: "1440px" }}>
           <img
-            src="https://counselindiastudymaterial.s3.ap-south-1.amazonaws.com/images/india.svg"
+            src="/success-stories/india.svg"
             alt="Our learning community is truly national, with members from 20+ states across India"
             className="w-100 img-fluid"
             style={{

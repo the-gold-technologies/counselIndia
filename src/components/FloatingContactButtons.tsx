@@ -25,7 +25,7 @@ export default function FloatingContactButtons() {
           }}
         >
           <img
-            src="https://prod-s3.counselindia.com/mastergalaxyimages/call-support_1729317848.png"
+            src="/common/call-support-1729317848.png"
             alt="Support Image"
             style={{
               width: "100%",
@@ -35,7 +35,7 @@ export default function FloatingContactButtons() {
               display: "block",
             }}
             onError={(e) => {
-              e.currentTarget.src = "/assets/images/call-wa3.png";
+              e.currentTarget.src = "/common/call-wa3.png";
             }}
           />
         </a>
@@ -54,7 +54,7 @@ export default function FloatingContactButtons() {
           }}
         >
           <img
-            src="https://prod-s3.counselindia.com/mastergalaxyimages/Customer-Support_1729317867.png"
+            src="/common/customer-support-1729317867.png"
             alt="Support chat"
             style={{
               width: "100%",

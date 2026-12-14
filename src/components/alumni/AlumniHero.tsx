@@ -6,7 +6,7 @@ export default function AlumniHero() {
     <div className="alumni-hero-section w-100 bg-white">
       {/* Desktop Image (Matches live site height 400px without cropping) */}
       <img
-        src="https://prod-s3.counselindia.com/mastergalaxyimages/Bhamathi%20Balasubramaniam_1732694114.png"
+        src="/alumni/bhamathi-balasubramaniam-1732694114.png"
         alt="Counsel India Star Alumni Network"
         className="responsive-image w-100 d-none d-md-block"
         style={{
@@ -18,7 +18,7 @@ export default function AlumniHero() {
 
       {/* Mobile Image */}
       <img
-        src="https://prod-s3.counselindia.com/mastergalaxyimages/Screenshot%202024-11-26%20at%204.17.34%E2%80%AFPM_1732618102.png"
+        src="/alumni/screenshot-2024-11-26-at-4-17-34-pm-1732618102.png"
         alt="Counsel India Star Alumni Network"
         className="responsive-image w-100 d-block d-md-none"
         style={{

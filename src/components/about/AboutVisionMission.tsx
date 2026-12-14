@@ -12,7 +12,7 @@ export default function AboutVisionMission() {
               <a href="javascript:void(0)" className="academics-item__link">
                 <div className="academics-item__image position-relative overflow-hidden">
                   <img
-                    src="https://prod-s3.counselindia.com/images/academics/vision.jpg"
+                    src="/common/vision.jpg"
                     alt="Vision"
                     width={370}
                     height={269}
@@ -34,7 +34,7 @@ export default function AboutVisionMission() {
               <a href="javascript:void(0)" className="academics-item__link">
                 <div className="academics-item__image position-relative overflow-hidden">
                   <img
-                    src="https://prod-s3.counselindia.com/images/academics/mission.jpg"
+                    src="/common/mission.jpg"
                     alt="Mission"
                     width={370}
                     height={269}

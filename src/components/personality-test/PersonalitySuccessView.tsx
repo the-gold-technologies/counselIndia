@@ -464,7 +464,7 @@ export default function PersonalitySuccessView() {
                 <div className="col-lg-5 col-md-5">
                   <div className="countdown-image text-center">
                     <img
-                      src="https://prod-s3.counselindia.com/images/resourse-image.png"
+                      src="/personality-test/resourse-image.png"
                       alt="resourse image"
                       width={346}
                       height={309}

@@ -8,7 +8,7 @@ export default function HarGharHero() {
       {/* Background Hero Image */}
       <img
         className="hero-img"
-        src="https://prod-s3.counselindia.com/mastergalaxyimages/Har-ghar-Councellor-5_1725104115.png"
+        src="/har-ghar-counsellor/har-ghar-councellor-5-1725104115.png"
         alt="Har Ghar Counsellor"
       />
 

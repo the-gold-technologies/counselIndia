@@ -6,31 +6,31 @@ const COUNTERS_DATA = [
     id: 1,
     count: "10000+",
     text: "Certified Counsellors\nProduced",
-    icon: "/assets/images/3.svg",
+    icon: "/common/3.svg",
   },
   {
     id: 2,
     count: "250000+",
     text: "Happy Learners and\ncounting",
-    icon: "/assets/images/7.svg",
+    icon: "/common/7.svg",
   },
   {
     id: 3,
     count: "22+",
     text: "Countries where our\nparticipants come\nfrom",
-    icon: "/assets/images/2.svg",
+    icon: "/common/2.svg",
   },
   {
     id: 4,
     count: "5000+",
     text: "extensive network of\nPsychologists &\nCounsellors",
-    icon: "/assets/images/6.svg",
+    icon: "/common/6.svg",
   },
   {
     id: 5,
     count: "20+",
     text: "Awards &\nAccreditations",
-    icon: "/assets/images/1.svg",
+    icon: "/common/1.svg",
   },
 ];
 

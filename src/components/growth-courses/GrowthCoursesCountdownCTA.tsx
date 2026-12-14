@@ -85,7 +85,7 @@ export default function GrowthCoursesCountdownCTA({ onCtaClick }: Props) {
           <div className="col-md-6 col-12 text-center text-md-end">
             <div className="countdown-image d-inline-block">
               <img
-                src="/assets/images/resourse-image.png"
+                src="/growth-courses/resourse-image.png"
                 alt="Resource Collage"
                 width={480}
                 height={430}

@@ -52,7 +52,7 @@ export default function MentalHealthTestCard({ test, onExplore }: CardProps) {
           }}
           onError={(e) => {
             e.currentTarget.onerror = null;
-            e.currentTarget.src = "/assets/images/author/author-01.jpg";
+            e.currentTarget.src = "/common/author-01.jpg";
           }}
         />
       </div>

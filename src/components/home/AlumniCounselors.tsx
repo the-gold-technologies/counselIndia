@@ -6,42 +6,42 @@ export default function AlumniCounselors() {
     {
       name: "Brinda Chugh",
       designation: "Software Developer",
-      image: "/assets/images/brinda-chugh.jpg",
+      image: "/home/brinda-chugh.jpg",
     },
     {
       name: "Jainendra Prasad",
       designation: "School Teacher-Counsellor",
-      image: "/assets/images/jainendra-prasad.jpg",
+      image: "/home/jainendra-prasad.jpg",
     },
     {
       name: "Pousali Das",
       designation: "Physiotherapist and Yoga Therapist",
-      image: "/assets/images/pousali-das.jpg",
+      image: "/home/pousali-das.jpg",
     },
     {
       name: "Prerna Kundu",
       designation: "Counsellor",
-      image: "/assets/images/prerna-kundu.jpg",
+      image: "/home/prerna-kundu.jpg",
     },
     {
       name: "Shikha Sharma",
       designation: "Life Coach- Counsellor",
-      image: "/assets/images/shikha-sharma.jpg",
+      image: "/home/shikha-sharma.jpg",
     },
     {
       name: "Shivani Pawar",
       designation: "Dietician-Tedex Speaker",
-      image: "/assets/images/shivani-pawar.jpg",
+      image: "/home/shivani-pawar.jpg",
     },
     {
       name: "Arpita Chatterjee",
       designation: "Music Teacher",
-      image: "/assets/images/arpita-chatterjee.jpg",
+      image: "/home/arpita-chatterjee.jpg",
     },
     {
       name: "BC Nigam",
       designation: "Ex IFS Officer",
-      image: "/assets/images/bc-nigam.jpg",
+      image: "/home/bc-nigam.jpg",
     },
   ];
 

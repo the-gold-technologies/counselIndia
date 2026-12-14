@@ -15,7 +15,7 @@ export default function AppDownloadBanner() {
             <div className="col-md-5">
               <div className="download-image text-center text-md-end">
                 <img
-                  src="/assets/images/download-image-02.png"
+                  src="/home/download-image-02.png"
                   alt="Counsel India Mobile App"
                   width="423"
                   height="442"
@@ -30,7 +30,7 @@ export default function AppDownloadBanner() {
                 {/* 3 Green Leaf / Drop Doodles */}
                 <img
                   className="download-content-02__shape d-none d-md-block"
-                  src="/assets/images/shape/home-online-art-shape.png"
+                  src="/home/home-online-art-shape.png"
                   alt="Decorative Shape"
                   width="68"
                   height="80"
@@ -97,7 +97,7 @@ export default function AppDownloadBanner() {
                     className="ios_img_but"
                   >
                     <img
-                      src="/assets/images/ios.png"
+                      src="/home/ios.png"
                       alt="Download on the App Store"
                       width="170"
                       height="52"
@@ -107,7 +107,7 @@ export default function AppDownloadBanner() {
 
                   <a href={settings.googlePlayAppLink} target="_blank" rel="noopener noreferrer">
                     <img
-                      src="/assets/images/android.png"
+                      src="/home/android.png"
                       alt="Get it on Google Play"
                       width="170"
                       height="52"
@@ -151,7 +151,7 @@ export default function AppDownloadBanner() {
                   {/* Green Pointer Arrow */}
                   <img
                     className="download-content-02__arrow d-none d-lg-block"
-                    src="/assets/images/secondary-arrow.png"
+                    src="/common/secondary-arrow.png"
                     alt="Pointer Arrow"
                     style={{
                       position: "absolute",
@@ -212,7 +212,7 @@ export default function AppDownloadBanner() {
                   <div className="col-xxl-5 col-md-5 text-center text-md-end">
                     <div className="banner-image">
                       <img
-                        src="https://prod-s3.counselindia.com/images/banner-1.png"
+                        src="/home/banner-1.png"
                         alt="Psychology Support"
                         width="400"
                         height="210"

@@ -20,7 +20,7 @@ interface DbBlog {
   publishedAt: string;
 }
 
-const DEFAULT_AUTHOR_AVATAR = "/assets/images/author/author-01.jpg";
+const DEFAULT_AUTHOR_AVATAR = "/common/author-01.jpg";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function slugifyCategory(name: string): string {

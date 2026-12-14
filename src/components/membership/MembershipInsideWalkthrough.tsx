@@ -43,7 +43,7 @@ export default function MembershipInsideWalkthrough() {
               display: "block",
             }}
           >
-            <source src="/assets/videos/walkthroughc11.mp4" type="video/mp4" />
+            <source src="/membership/walkthroughc11.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
         </div>
@@ -69,7 +69,7 @@ export default function MembershipInsideWalkthrough() {
                 </h2>
 
                 <img
-                  src="https://prod-s3.counselindia.com/mastergalaxyimages/Professional%205%20Steps%20Women%20Career%20Tips%20Graph%20(1500%20x%20700%20px)-2_1725972064.png"
+                  src="/membership/professional-5-steps-women-career-tips-graph-1500-x-700-px-2-1725972064.png"
                   alt="Inside The Membership 5 Steps"
                   className="img-fluid"
                   loading="lazy"

@@ -21,7 +21,7 @@ export default function AboutFounders() {
                     <div className="speaker-item text-center">
                       <div className="speaker-item__thumbnail" style={{ margin: "5%" }}>
                         <img
-                          src="https://prod-s3.counselindia.com/images/image.jpg"
+                          src="/about/image.jpg"
                           alt="Mr. Bobby Thakur"
                           width={170}
                           height={170}

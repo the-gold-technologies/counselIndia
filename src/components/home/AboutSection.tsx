@@ -84,7 +84,7 @@ export default function AboutSection() {
       <img
         className="about-section__shape-03"
         data-depth="-0.4"
-        src="https://prod-s3.counselindia.com/images/shape/edumall-shape-grid-dots.png"
+        src="/common/edumall-shape-grid-dots.png"
         alt="Psychology background"
       />
       <div className="about-section__shape-04" data-depth="0.4"></div>

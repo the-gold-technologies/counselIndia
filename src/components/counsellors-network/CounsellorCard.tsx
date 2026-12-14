@@ -42,7 +42,7 @@ export default function CounsellorCard({ counselor, onBookSession }: CardProps) 
           style={{
             height: "135px",
             width: "100%",
-            backgroundImage: "url('/assets/images/pc-bg.png')",
+            backgroundImage: "url('/common/pc-bg.png')",
             backgroundSize: "cover",
             backgroundPosition: "center",
             position: "relative",
@@ -140,7 +140,7 @@ export default function CounsellorCard({ counselor, onBookSession }: CardProps) 
             }}
             onError={(e) => {
               e.currentTarget.onerror = null;
-              e.currentTarget.src = "/assets/images/avatar-placeholder.jpg";
+              e.currentTarget.src = "/counsellors-network/avatar-placeholder.jpg";
             }}
           />
         </div>

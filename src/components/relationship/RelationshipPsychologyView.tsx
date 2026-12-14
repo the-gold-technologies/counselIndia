@@ -332,7 +332,7 @@ export default function RelationshipPsychologyView() {
         <img
           className="about-section__shape-03"
           data-depth="-0.4"
-          src="https://prod-s3.counselindia.com/images/shape/edumall-shape-grid-dots.png"
+          src="/common/edumall-shape-grid-dots.png"
           alt="Psychology background"
         />
         <div className="about-section__shape-04" data-depth="0.4"></div>
@@ -354,7 +354,7 @@ export default function RelationshipPsychologyView() {
                     </h2>
                     <p>Get certified upon course completion and supercharge your life. </p>
                     <img
-                      src="https://prod-s3.counselindia.com/mastergalaxyimages/Short%20Course%20Sample%20Certificates%20_1726905700.jpg"
+                      src="/common/short-course-sample-certificates-1726905700.jpg"
                       alt="certificate image"
                     />
                   </div>
@@ -364,7 +364,7 @@ export default function RelationshipPsychologyView() {
                 <div className="event-details__booking-info" style={{ maxWidth: 420 }}>
                   <div className="speaker-item ">
                     <div className="title" style={{ margin: "10%" }}>
-                      <img src="/assets/images/dark-logo.png" alt="Counsel India" />
+                      <img src="/common/dark-logo.png" alt="Counsel India" />
                     </div>
                     {[
                       ["fa fa-bar-chart", "Advance"],
@@ -400,7 +400,7 @@ export default function RelationshipPsychologyView() {
                 <div className="team-item" data-aos="fade-up" data-aos-duration="1000">
                   <div className="team-item__image">
                     <img
-                      src="https://prod-s3.counselindia.com/mastergalaxyimages/1723480065636_1740205672.jpeg"
+                      src="/relationship/1723480065636-1740205672.jpeg"
                       alt="Sohini Dutt"
                       className="mentor-img"
                     />

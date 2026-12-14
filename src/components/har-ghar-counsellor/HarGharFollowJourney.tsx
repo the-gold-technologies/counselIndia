@@ -31,7 +31,7 @@ export default function HarGharFollowJourney() {
             className="d-block text-decoration-none"
           >
             <img
-              src="https://prod-s3.counselindia.com/mastergalaxyimages/WhatsApp%20Image%202024-08-31%20at%2016.32.09_1725108387.jpeg"
+              src="/har-ghar-counsellor/whatsapp-image-2024-08-31-at-16-32-09-1725108387.jpeg"
               alt="Follow Counsel India on Instagram"
               width={540}
               height={600}
@@ -47,7 +47,7 @@ export default function HarGharFollowJourney() {
             className="d-block text-decoration-none"
           >
             <img
-              src="https://prod-s3.counselindia.com/mastergalaxyimages/WhatsApp%20Image%202024-08-31%20at%2016.32.09%20(1)_1725108399.jpeg"
+              src="/har-ghar-counsellor/whatsapp-image-2024-08-31-at-16-32-09-1-1725108399.jpeg"
               alt="Follow Counsel India on Facebook"
               width={540}
               height={600}

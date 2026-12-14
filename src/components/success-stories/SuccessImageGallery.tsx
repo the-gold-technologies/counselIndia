@@ -63,8 +63,8 @@ export default function SuccessImageGallery() {
           mask-repeat: no-repeat;
           -webkit-mask-size: contain;
           mask-size: contain;
-          -webkit-mask-image: url(/assets/images/headline-curve-02.svg);
-          mask-image: url(/assets/images/headline-curve-02.svg);
+          -webkit-mask-image: url(/common/headline-curve-02.svg);
+          mask-image: url(/common/headline-curve-02.svg);
         }
 
         .grid-container {

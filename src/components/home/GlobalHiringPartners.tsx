@@ -7,132 +7,121 @@ export default function GlobalHiringPartners() {
     {
       id: 1,
       href: "/hiring-partner/minds",
-      image:
-        "https://prod-s3.counselindia.com/hiring_partners/Screenshot 2024-07-13 at 11.01.14 AM_1720849487.png",
+      image: "/home/screenshot-2024-07-13-at-11-01-14-am-1720849487.png",
       alt: "Minds",
     },
     {
       id: 2,
       href: "/hiring-partner/iexplain-education-pvt-ltd",
-      image: "https://prod-s3.counselindia.com/hiring_partners/news_explain_1691568875.png",
+      image: "/home/news-explain-1691568875.png",
       alt: "IExplain Education",
     },
     {
       id: 3,
       href: "/hiring-partner/find-hope",
-      image: "https://prod-s3.counselindia.com/hiring_partners/news_hope_1691568818.png",
+      image: "/home/news-hope-1691568818.png",
       alt: "Find Hope",
     },
     {
       id: 4,
       href: "/hiring-partner/manav-foundation",
-      image: "https://prod-s3.counselindia.com/hiring_partners/news_MF Logo JPG (1)_1706359165.jpg",
+      image: "/home/news-mf-logo-jpg-1-1706359165.jpg",
       alt: "Manav Foundation",
     },
     {
       id: 5,
       href: "/hiring-partner/shining-youth-foundation",
-      image: "https://prod-s3.counselindia.com/hiring_partners/news_SYF Logo - Copy_1703745072.JPG",
+      image: "/home/news-syf-logo-copy-1703745072.jpg",
       alt: "Shining Youth Foundation",
     },
     {
       id: 6,
       href: "/hiring-partner/firstvite-e-learning-pvt-ltd",
-      image:
-        "https://prod-s3.counselindia.com/hiring_partners/news_WhatsApp_Image_2023-07-31_at_11.45.32_AM-removebg-preview_1690784289.png",
+      image: "/home/news-whatsapp-image-2023-07-31-at-11-45-32-am-removebg-preview-1690784289.png",
       alt: "Firstvite E-Learning",
     },
     {
       id: 7,
       href: "/hiring-partner/adventure-flight-education-private-limited",
-      image:
-        "https://prod-s3.counselindia.com/hiring_partners/news_news_logo2_1689053141_1708927422_1715323913.png",
+      image: "/home/news-news-logo2-1689053141-1708927422-1715323913.png",
       alt: "Adventure Flight Education",
     },
     {
       id: 8,
       href: "/hiring-partner/my-career-pathshala",
-      image:
-        "https://prod-s3.counselindia.com/hiring_partners/news_my-career-pathshala (1)_1686290177_1715326236.jpg",
+      image: "/home/news-my-career-pathshala-1-1686290177-1715326236.jpg",
       alt: "My Career Pathshala",
     },
     {
       id: 9,
       href: "/hiring-partner/uk-international-beauty-school",
-      image:
-        "https://prod-s3.counselindia.com/hiring_partners/news_UK INTERNATIONAL BEAUTY SCHOOL_1690778864.jpg",
+      image: "/home/news-uk-international-beauty-school-1690778864.jpg",
       alt: "UK International Beauty School",
     },
     {
       id: 10,
       href: "/hiring-partner/saadhak-foundation",
-      image: "https://prod-s3.counselindia.com/hiring_partners/news_black logo_1706359212.png",
+      image: "/home/news-black-logo-1706359212.png",
       alt: "Saadhak Foundation",
     },
     {
       id: 11,
       href: "/hiring-partner/pehchaan",
-      image: "https://prod-s3.counselindia.com/hiring_partners/news_Pehchaan (1)_1707722290.png",
+      image: "/home/news-pehchaan-1-1707722290.png",
       alt: "Pehchaan",
     },
     {
       id: 12,
       href: "/hiring-partner/educlouds",
-      image:
-        "https://prod-s3.counselindia.com/hiring_partners/news_Logo Educlouds (1)_1707722328_1715324005.png",
+      image: "/home/news-logo-educlouds-1-1707722328-1715324005.png",
       alt: "Educlouds",
     },
     {
       id: 13,
       href: "/hiring-partner/the-peace-lab",
-      image: "https://prod-s3.counselindia.com/hiring_partners/news_The Peace Lab_1690778780.webp",
+      image: "/home/news-the-peace-lab-1690778780.webp",
       alt: "The Peace Lab",
     },
     {
       id: 14,
       href: "/hiring-partner/traident-brains-pvt-ltd",
-      image:
-        "https://prod-s3.counselindia.com/hiring_partners/news_cropped-traident-logo-illustration-2-1_1689053556_1715324116.png",
+      image: "/home/news-cropped-traident-logo-illustration-2-1-1689053556-1715324116.png",
       alt: "Traident Brains",
     },
     {
       id: 15,
       href: "/hiring-partner/the-mind-and-wellness-clinic",
-      image:
-        "https://prod-s3.counselindia.com/hiring_partners/news_The Mind and Wellness Clinic_1703744904_1715325965.png",
+      image: "/home/news-the-mind-and-wellness-clinic-1703744904-1715325965.png",
       alt: "The Mind and Wellness Clinic",
     },
     {
       id: 16,
       href: "/hiring-partner/educounsoullers",
-      image:
-        "https://prod-s3.counselindia.com/hiring_partners/news_Educounsellors_1690780582_1715322524.jpg",
+      image: "/home/news-educounsellors-1690780582-1715322524.jpg",
       alt: "Educounsellors",
     },
     {
       id: 17,
       href: "/hiring-partner/jan-elaaj",
-      image: "https://prod-s3.counselindia.com/hiring_partners/news_jain_1702555646_1715326139.png",
+      image: "/home/news-jain-1702555646-1715326139.png",
       alt: "Jan Elaaj",
     },
     {
       id: 18,
       href: "/hiring-partner/safal-teaching-training",
-      image: "https://prod-s3.counselindia.com/hiring_partners/news_safal_1691568529.png",
+      image: "/home/news-safal-1691568529.png",
       alt: "Safal Teaching Training",
     },
     {
       id: 19,
       href: "/hiring-partner/unique-consulting-services",
-      image:
-        "https://prod-s3.counselindia.com/hiring_partners/news_WhatsApp_Image_2023-07-31_at_11.37.18_AM-removebg-preview_1690783719.png",
+      image: "/home/news-whatsapp-image-2023-07-31-at-11-37-18-am-removebg-preview-1690783719.png",
       alt: "Unique Consulting Services",
     },
     {
       id: 20,
       href: "/hiring-partner/jagatmitra-foundation",
-      image:
-        "https://prod-s3.counselindia.com/hiring_partners/news_Jagatmitra Foundation _1702555785.png",
+      image: "/home/news-jagatmitra-foundation-1702555785.png",
       alt: "Jagatmitra Foundation",
     },
   ];

@@ -140,7 +140,7 @@ export default function LoginModal({ isOpen, onClose, onSuccess }: LoginModalPro
           {/* Logo (Anchored to Left) */}
           <div>
             <img
-              src="/assets/images/dark-logo.png"
+              src="/common/dark-logo.png"
               alt="Counsel India"
               style={{
                 width: "200px",
@@ -149,7 +149,7 @@ export default function LoginModal({ isOpen, onClose, onSuccess }: LoginModalPro
                 display: "block",
               }}
               onError={(e) => {
-                e.currentTarget.src = "/assets/images/index/logo_img.png";
+                e.currentTarget.src = "/common/logo-img.png";
               }}
             />
           </div>

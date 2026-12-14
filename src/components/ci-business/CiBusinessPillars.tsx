@@ -125,7 +125,7 @@ export default function CiBusinessPillars() {
                 }}
               >
                 <img
-                  src="https://prod-s3.counselindia.com/images/home-university-image-campus-life.jpg"
+                  src="/common/home-university-image-campus-life.jpg"
                   alt="Campus Life"
                   className="w-100 h-100"
                   style={{
@@ -163,7 +163,7 @@ export default function CiBusinessPillars() {
           left: 50%;
           transform: translateX(-50%);
           z-index: -1;
-          background-image: url("/assets/images/headline-curve-02.svg");
+          background-image: url("/common/headline-curve-02.svg");
           background-repeat: no-repeat;
           background-size: contain;
           background-position: center;

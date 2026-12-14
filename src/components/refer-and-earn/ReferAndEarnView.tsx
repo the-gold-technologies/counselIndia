@@ -339,7 +339,7 @@ export default function ReferAndEarnView() {
                 #FriendshipGoals
               </p>
               <img
-                src="/assets/images/refer.png"
+                src="/common/refer.png"
                 alt="Refer and Earn"
                 style={{ maxWidth: "100%", height: "auto" }}
               />
@@ -394,7 +394,7 @@ export default function ReferAndEarnView() {
                 data-aos-duration="1000"
               >
                 <div className="edumall-box-item__icon">
-                  <img src="/assets/images/export.png" alt="Icon" width="60" height="60" />
+                  <img src="/refer-and-earn/export.png" alt="Icon" width="60" height="60" />
                 </div>
                 <div className="edumall-box-item__content">
                   <h4 className="edumall-box-item__title">Fill the form to get Benefits</h4>
@@ -411,7 +411,7 @@ export default function ReferAndEarnView() {
                 data-aos-duration="1000"
               >
                 <div className="edumall-box-item__icon">
-                  <img src="/assets/images/coins.png" alt="Icon" width="60" height="60" />
+                  <img src="/refer-and-earn/coins.png" alt="Icon" width="60" height="60" />
                 </div>
                 <div className="edumall-box-item__content">
                   <h4 className="edumall-box-item__title">Earn Bonus Points</h4>
@@ -432,7 +432,7 @@ export default function ReferAndEarnView() {
                 data-aos-duration="1000"
               >
                 <div className="edumall-box-item__icon">
-                  <img src="/assets/images/rupee.png" alt="Icon" width="60" height="60" />
+                  <img src="/refer-and-earn/rupee.png" alt="Icon" width="60" height="60" />
                 </div>
                 <div className="edumall-box-item__content">
                   <h4 className="edumall-box-item__title">Earn Flat Cash Back</h4>
@@ -464,7 +464,7 @@ export default function ReferAndEarnView() {
               {/* FAQ Image Start */}
               <div className="faq-image">
                 <div className="faq-image__image" data-aos="fade-up" data-aos-duration="1000">
-                  <img src="/assets/images/faq.png" alt="FAQ" />
+                  <img src="/refer-and-earn/faq.png" alt="FAQ" />
                 </div>
               </div>
               {/* FAQ Image End */}

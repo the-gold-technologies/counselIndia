@@ -67,7 +67,7 @@ export default function HarGharMissionVision() {
               style={{ borderRadius: "10px", width: "100%", maxWidth: "560px" }}
             >
               <img
-                src="https://prod-s3.counselindia.com/mastergalaxyimages/WhatsApp%20Image%202024-08-31%20at%2018.12.15_1725108892.jpeg"
+                src="/har-ghar-counsellor/whatsapp-image-2024-08-31-at-18-12-15-1725108892.jpeg"
                 alt="Mission"
                 width={570}
                 height={380}
@@ -91,7 +91,7 @@ export default function HarGharMissionVision() {
               style={{ borderRadius: "10px", width: "100%", maxWidth: "560px" }}
             >
               <img
-                src="https://prod-s3.counselindia.com/mastergalaxyimages/Har-ghar-Councellor-1_1725103310.png"
+                src="/har-ghar-counsellor/har-ghar-councellor-1-1725103310.png"
                 alt="Vision"
                 width={570}
                 height={380}

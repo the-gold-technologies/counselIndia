@@ -51,7 +51,7 @@ export default function MembershipManifesto() {
       </div>
       <style>{`
         .custom-background {
-          background-image: url('https://prod-s3.counselindia.com/mastergalaxyimages/Green+Watercolour+Opening+(2).png');
+          background-image: url('/membership/green-watercolour-opening-2.png');
           background-size: cover;
           background-position: center;
         }
