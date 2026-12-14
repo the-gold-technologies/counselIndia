@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
+import { loadPdf, pdfResponse, readLocalPdf } from "@/lib/pdfDownload";
+
+// Used only when no PDF link is given at all: the four original e-books, chosen by name.
+const FALLBACK_PDFS = {
+  skills: "/ebook/news-counselling-skills-1679029895.pdf",
+  career: "/ebook/news-career-in-psychology-by-apa-1679030007.pdf",
+  research: "/ebook/news-how-to-write-a-research-paper-in-psychology-docx-1679029620.pdf",
+  guide: "/ebook/news-counselor-learning-guide-1679030113.pdf",
+};
 
 export async function GET(request: Request) {
   try {
@@ -13,83 +20,33 @@ export async function GET(request: Request) {
       .trim()
       .replace(/\s+/g, "_");
 
-    // If an external PDF file URL is explicitly provided and is actually a PDF (not an image)
-    if (fileUrl && (fileUrl.startsWith("http://") || fileUrl.startsWith("https://"))) {
-      const lowerUrl = fileUrl.toLowerCase();
-      // Ensure we never serve JPG/PNG cover images as PDFs
-      const isImage =
-        lowerUrl.endsWith(".jpg") ||
-        lowerUrl.endsWith(".jpeg") ||
-        lowerUrl.endsWith(".png") ||
-        lowerUrl.endsWith(".webp");
-      if (!isImage) {
-        try {
-          const safeUrl = encodeURI(decodeURI(fileUrl));
-          const upstream = await fetch(safeUrl);
-          const upstreamContentType = upstream.headers.get("content-type") || "";
-          if (upstream.ok && (upstreamContentType.includes("pdf") || lowerUrl.endsWith(".pdf"))) {
-            const arrayBuffer = await upstream.arrayBuffer();
-            return new NextResponse(arrayBuffer, {
-              headers: {
-                "Content-Type": "application/pdf",
-                "Content-Disposition": `attachment; filename="${cleanFilename}.pdf"`,
-              },
-            });
-          }
-        } catch (err) {
-          console.error("Failed to fetch upstream PDF file, falling back to local PDF:", err);
-        }
-      }
+    // The e-book's own PDF: a site path (/ebook/...) or an uploaded file (Admin → Ebooks)
+    if (fileUrl) {
+      const pdf = await loadPdf(fileUrl);
+      if (pdf) return pdfResponse(pdf, `${cleanFilename}.pdf`);
+      return NextResponse.json({ error: "E-book file not found" }, { status: 404 });
     }
 
-    // Map ebook to local authentic Counsel India PDFs in public/ebookpdf
+    // No link given: pick one of the original e-books by name
     const lowerName = name.toLowerCase();
-    const ebookPdfDir = path.join(process.cwd(), "public", "ebookpdf");
-
-    let targetFile = "Counselor Learning Guide.pdf";
-
+    let fallback = FALLBACK_PDFS.guide;
     if (lowerName.includes("counselling skill") || lowerName.includes("skills")) {
-      targetFile = "COUNSELLING SKILLS.pdf";
+      fallback = FALLBACK_PDFS.skills;
     } else if (
-      lowerName.includes("career") ||
-      lowerName.includes("apa") ||
-      lowerName.includes("option") ||
-      lowerName.includes("success") ||
-      lowerName.includes("personality") ||
-      lowerName.includes("selling") ||
-      lowerName.includes("mindset")
+      ["career", "apa", "option", "success", "personality", "selling", "mindset"].some((w) =>
+        lowerName.includes(w)
+      )
     ) {
-      targetFile = "Career in Psychology by APA.pdf";
-    } else if (
-      lowerName.includes("research") ||
-      lowerName.includes("paper") ||
-      lowerName.includes("study")
-    ) {
-      targetFile = "How to write a research paper in Psychology.docx.pdf";
-    } else {
-      // Flagship Counsel India comprehensive learning guide PDF
-      targetFile = "Counselor Learning Guide.pdf";
+      fallback = FALLBACK_PDFS.career;
+    } else if (["research", "paper", "study"].some((w) => lowerName.includes(w))) {
+      fallback = FALLBACK_PDFS.research;
     }
-
-    const filePath = path.join(ebookPdfDir, targetFile);
-
-    if (fs.existsSync(filePath)) {
-      const fileBuffer = fs.readFileSync(filePath);
-      return new NextResponse(fileBuffer, {
-        headers: {
-          "Content-Type": "application/pdf",
-          "Content-Disposition": `attachment; filename="${cleanFilename}.pdf"`,
-          "Content-Length": String(fileBuffer.length),
-        },
-      });
-    }
+    const pdf = readLocalPdf(fallback);
+    if (pdf) return pdfResponse(pdf, `${cleanFilename}.pdf`);
 
     return NextResponse.json({ error: "E-book file not found" }, { status: 404 });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Ebook download error:", error);
-    return NextResponse.json(
-      { error: error.message || "Failed to download e-book" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Failed to download e-book" }, { status: 500 });
   }
 }

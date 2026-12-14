@@ -114,6 +114,7 @@ export default function CourseBrochureModal({
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [brochureMissing, setBrochureMissing] = useState(false);
 
   if (!isOpen) return null;
 
@@ -126,6 +127,7 @@ export default function CourseBrochureModal({
     setSubmitted(false);
     setIsSubmitting(false);
     setErrorMsg(null);
+    setBrochureMissing(false);
     onClose();
   };
 
@@ -211,12 +213,22 @@ export default function CourseBrochureModal({
         brochureUrl ? `&url=${encodeURIComponent(brochureUrl)}` : ""
       }`;
 
-      const dlLink = document.createElement("a");
-      dlLink.href = downloadEndpoint;
-      dlLink.download = `${cleanFilename}_Brochure.pdf`;
-      document.body.appendChild(dlLink);
-      dlLink.click();
-      document.body.removeChild(dlLink);
+      // Download only a real PDF: when the brochure is not available, say so on the
+      // thank-you screen instead of saving an error page as "Brochure.pdf".
+      const pdfRes = await fetch(downloadEndpoint).catch(() => null);
+      if (pdfRes?.ok) {
+        const blobUrl = URL.createObjectURL(await pdfRes.blob());
+        const dlLink = document.createElement("a");
+        dlLink.href = blobUrl;
+        dlLink.download = `${cleanFilename}_Brochure.pdf`;
+        document.body.appendChild(dlLink);
+        dlLink.click();
+        document.body.removeChild(dlLink);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000);
+        setBrochureMissing(false);
+      } else {
+        setBrochureMissing(true);
+      }
 
       setSubmitted(true);
     } catch (err: any) {
@@ -332,6 +344,23 @@ export default function CourseBrochureModal({
                 >
                   Thank You!
                 </h2>
+
+                {brochureMissing && (
+                  <p
+                    style={{
+                      fontSize: "14.5px",
+                      color: "#92400e",
+                      backgroundColor: "#fef3c7",
+                      borderRadius: "8px",
+                      padding: "10px 14px",
+                      lineHeight: "1.6",
+                      marginBottom: "14px",
+                    }}
+                  >
+                    The brochure for this course is being updated. Our counselor will share it with
+                    you on the call.
+                  </p>
+                )}
 
                 <p
                   style={{
