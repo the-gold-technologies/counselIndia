@@ -1,15 +1,15 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-import { EVENTS_DATA, EventItem } from "./data/eventsData";
+import type { EventSummary } from "@/types/event";
 
-export default function EventsGrid() {
+export default function EventsGrid({ events }: { events: EventSummary[] }) {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
-  const totalPages = Math.ceil(EVENTS_DATA.length / itemsPerPage);
+  const totalPages = Math.ceil(events.length / itemsPerPage);
 
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const displayedEvents = EVENTS_DATA.slice(startIndex, startIndex + itemsPerPage);
+  const displayedEvents = events.slice(startIndex, startIndex + itemsPerPage);
 
   const handlePageChange = (page: number) => {
     if (page >= 1 && page <= totalPages) {
@@ -33,16 +33,15 @@ export default function EventsGrid() {
                 fontFamily: "Poppins, sans-serif",
               }}
             >
-              We found{" "}
-              <span style={{ color: "#252525", fontWeight: 700 }}>{EVENTS_DATA.length}</span> events
-              available for you
+              We found <span style={{ color: "#252525", fontWeight: 700 }}>{events.length}</span>{" "}
+              events available for you
             </p>
           </div>
         </div>
 
         {/* 3-Column Responsive Grid */}
         <div className="row gy-4 gx-4">
-          {displayedEvents.map((event: EventItem) => (
+          {displayedEvents.map((event: EventSummary) => (
             <div className="col-xl-4 col-lg-4 col-sm-6 col-12 grid-item" key={event.id}>
               <div
                 className="event-card-item h-100 d-flex flex-column overflow-hidden"
@@ -63,7 +62,7 @@ export default function EventsGrid() {
                   <Link href={`/events/${event.slug}`} className="d-block w-100 h-100">
                     <img
                       src={event.image}
-                      alt={event.title}
+                      alt={event.name}
                       className="w-100 h-100"
                       style={{
                         objectFit: "cover",
@@ -121,7 +120,7 @@ export default function EventsGrid() {
                       href={`/events/${event.slug}`}
                       className="text-decoration-none text-dark event-title-link"
                     >
-                      {event.title}
+                      {event.name}
                     </Link>
                   </h3>
 

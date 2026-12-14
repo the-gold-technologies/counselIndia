@@ -1,91 +1,18 @@
 "use client";
 import React, { useEffect } from "react";
 import Link from "next/link";
+import type { EventSummary } from "@/types/event";
 
-export default function EventsSpotlight() {
-  const events = [
-    {
-      id: 1,
-      badge: "START YOUR CAREER IN PSYCHOLOGY & 5X YOUR GROWTH",
-      date: "19th September, 2023",
-      location: "Noida",
-      image: "/common/start-your-career-in-psychology-5x-your-growthcoverimage-1694686111.png",
-      link: "/events/skills-required-to-become-a-counsellor",
-    },
-    {
-      id: 2,
-      badge: "3-DAY LIVE & ONLINE BOOTCAMP ON SELF-HEALING & LIVE A HAPPY LIFE!",
-      date: "Oct 26th - 28th, 2024",
-      location: "D-7, Fourth Floor , Sector-3, Noida",
-      image: "/common/boot-camp-instagram-post-min-2-1728624901.jpg",
-      link: "/events/3-day-live-online-bootcamp-on-self-healing-live-a-happy-life",
-    },
-    {
-      id: 3,
-      badge: "SKILLS REQUIRED TO BECOME A COUNSELLOR",
-      date: "September 18th & 19th, 2024",
-      location: "D-7, Fourth Floor , Sector-3, Noida",
-      image: "/common/whatsapp-image-2024-09-10-at-20-30-23-bf5620ad-1-1726142638.jpg",
-      link: "/events/skills-required-to-become-a-counsellor",
-    },
-    {
-      id: 4,
-      badge: "EMOTIONAL WELL-BEING AND HAPPINESS",
-      date: "October, 15th & 16th, 2024",
-      location: "1st Floor, C, 10, Block C, Noida Sector 3",
-      image: "/common/boot-camp-instagram-post-1-1731048278.jpg",
-      link: "/events/emotional-well-being-and-happiness",
-    },
-    {
-      id: 5,
-      badge: "MASTERCLASS ON RELATIONSHIP PSYCHOLOGY",
-      date: "16th January, 2024",
-      location: "C 10, Noida sector 3, 1st floor",
-      image: "/common/whatsapp-image-2024-12-26-at-16-31-37-1735211013.jpg",
-      link: "/events/masterclass-on-relationship-psychology",
-    },
-    {
-      id: 6,
-      badge: "HOW TO GROW AS A COUNSELLOR AND EARN 7LPA",
-      date: "12th September, 2023",
-      location: "Counsel India",
-      image: "/common/30022589coverimage-1694148534.webp",
-      link: "/events/how-to-grow-as-a-counsellor-and-earn-7lpa",
-    },
-    {
-      id: 7,
-      badge: "MEGA OFFLINE EVENT - ROADMAP TO BECOME A SUCCESSFUL COUNSELOR",
-      date: "7th October, 2023",
-      location: "Noida",
-      image: "/common/1517186301coverimage-1695818225.jpg",
-      link: "/event",
-    },
-    {
-      id: 8,
-      badge: "STEP BY STEP PROCESS TO BECOME COUNSELLOR & EARN 7 LPA",
-      date: "23th - 24th Feb 2023",
-      location: "Delhi",
-      image:
-        "/common/master-workshop-on-step-by-step-process-to-become-counsellor-and-earn-at-least-7-lpacoverimage-1675841298.jpeg",
-      link: "/event",
-    },
-    {
-      id: 9,
-      badge: "COUNSELLOR SE CHARCHA - EPISODE 2",
-      date: "26th March 2023",
-      location: "C-106, Sector 2, Noida (UP)",
-      image: "/common/counselor-se-charcha-episode-2coverimage-1678526494.jpeg",
-      link: "/event",
-    },
-    {
-      id: 10,
-      badge: "EMOTIONAL WELLBEING AND HAPPINESS",
-      date: "21th and 22th October",
-      location: "Online",
-      image: "/common/1819390319coverimage-1697020639.jpg",
-      link: "/events/emotional-well-being-and-happiness",
-    },
-  ];
+export default function EventsSpotlight({ events: items }: { events: EventSummary[] }) {
+  // Events marked "Show in home page slider" in Admin → Events, in slider order
+  const events = items.map((e) => ({
+    id: e.id,
+    badge: e.name,
+    date: e.date,
+    location: e.address,
+    image: e.image,
+    link: `/events/${e.slug}`,
+  }));
 
   useEffect(() => {
     let swiperInstance: any = null;
@@ -122,6 +49,8 @@ export default function EventsSpotlight() {
       if (swiperInstance?.destroy) swiperInstance.destroy(true, true);
     };
   }, []);
+
+  if (!events.length) return null;
 
   return (
     <div className="event-section section-padding-01 bg-white">

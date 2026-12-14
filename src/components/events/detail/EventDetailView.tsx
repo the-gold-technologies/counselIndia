@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { EventDetail } from "../data/eventDetailData";
+import { EventDetail } from "@/types/event";
 import EventDetailHero from "./EventDetailHero";
 import EventDetailHeader from "./EventDetailHeader";
 import EventDetailOverview from "./EventDetailOverview";

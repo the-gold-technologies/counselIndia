@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Speaker } from "../data/eventDetailData";
+import { Speaker } from "@/types/event";
 
 interface EventSpeakersProps {
   speakers: Speaker[];
@@ -45,21 +45,37 @@ export default function EventSpeakers({ speakers }: EventSpeakersProps) {
                     backgroundColor: "#f1f5f9",
                   }}
                 >
-                  <img
-                    src={speaker.image}
-                    alt={speaker.name}
-                    className="w-100 h-100"
-                    style={{
-                      width: "170px",
-                      height: "170px",
-                      borderRadius: "50%",
-                      objectFit: "cover",
-                      display: "block",
-                    }}
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = "/events/3irs8nk3zz.jpg";
-                    }}
-                  />
+                  {/* Initials show when there is no photo (or it fails to load) */}
+                  <span
+                    aria-hidden="true"
+                    className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+                    style={{ fontSize: "48px", fontWeight: 700, color: "#07a64b" }}
+                  >
+                    {speaker.name
+                      .replace(/^(dr|mr|mrs|ms|prof)\.?\s+/i, "")
+                      .split(/\s+/)
+                      .slice(0, 2)
+                      .map((w) => w[0])
+                      .join("")
+                      .toUpperCase()}
+                  </span>
+                  {speaker.image && (
+                    <img
+                      src={speaker.image}
+                      alt={speaker.name}
+                      className="w-100 h-100 position-relative"
+                      style={{
+                        width: "170px",
+                        height: "170px",
+                        borderRadius: "50%",
+                        objectFit: "cover",
+                        display: "block",
+                      }}
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).style.display = "none";
+                      }}
+                    />
+                  )}
                 </div>
                 <div className="speaker-item__content mt-3">
                   <h6

@@ -1,10 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { EVENTS_DATA } from "@/components/events/data/eventsData";
-import { getEventDetail } from "@/components/events/data/eventDetailData";
 import EventDetailView from "@/components/events/detail/EventDetailView";
 import { pageMetadata } from "@/services/pageSeoService";
+import { getEventBySlug, getEvents } from "@/services/eventService";
 
 interface PageProps {
   params: Promise<{
@@ -12,15 +11,18 @@ interface PageProps {
   }>;
 }
 
+// Events come from Admin → Events. Pages are rebuilt within a minute of a change there;
+// an event added later is built the first time someone opens it.
+export const revalidate = 60;
+
 export async function generateStaticParams() {
-  return EVENTS_DATA.map((item) => ({
-    slug: item.slug,
-  }));
+  const events = await getEvents();
+  return events.map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const event = getEventDetail(slug);
+  const event = await getEventBySlug(slug);
 
   if (!event) {
     return {
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   // SEO from Admin → Page SEO, else the event details
-  return pageMetadata(`/events/${slug}`, {
+  return pageMetadata(`/events/${event.slug}`, {
     title: `${event.name} | Counsel India Events`,
     description: event.about[0] || "Psychology workshop and bootcamp by Counsel India.",
   });
@@ -37,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function EventDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const event = getEventDetail(slug);
+  const event = await getEventBySlug(slug);
 
   if (!event) {
     notFound();

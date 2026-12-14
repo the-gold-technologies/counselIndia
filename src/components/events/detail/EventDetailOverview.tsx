@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { EventDetail } from "../data/eventDetailData";
+import { EventDetail } from "@/types/event";
 
 interface EventDetailOverviewProps {
   event: EventDetail;

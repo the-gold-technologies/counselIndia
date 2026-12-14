@@ -21,8 +21,9 @@ import LatestNewsAndUpdates from "@/components/home/LatestNewsAndUpdates";
 import AppDownloadBanner from "@/components/home/AppDownloadBanner";
 import AccreditationsSection from "@/components/home/AccreditationsSection";
 import PodcastsSection from "@/components/home/PodcastsSection";
+import type { EventSummary } from "@/types/event";
 
-export default function Home() {
+export default function Home({ events }: { events: EventSummary[] }) {
   return (
     <main>
       {/* 1. Hero & Video Section */}
@@ -80,7 +81,7 @@ export default function Home() {
       <NewsInFocus />
 
       {/* 18. Events Spotlight - Live Webinars & Workshops */}
-      <EventsSpotlight />
+      <EventsSpotlight events={events} />
 
       {/* 19. Latest News and Updates */}
       <LatestNewsAndUpdates />

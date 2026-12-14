@@ -23,8 +23,8 @@ export default function EventDetailHero({ banner, name }: EventDetailHeroProps) 
             display: "block",
           }}
           onError={(e) => {
-            (e.target as HTMLImageElement).src =
-              "/events/boot-camp-post-4375-x-1563-px-1735211360.jpg";
+            // No other event's banner as a stand-in: just leave the banner out
+            (e.target as HTMLImageElement).style.display = "none";
           }}
         />
       </div>
