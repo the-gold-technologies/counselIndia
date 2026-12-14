@@ -226,7 +226,7 @@ export default function PodcastsSection() {
                           podcast.thumbnail ||
                           (videoId
                             ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
-                            : "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=800")
+                            : "/home/podcast-default-thumbnail.jpg")
                         }
                         alt={podcast.title}
                         className="w-100 h-100 object-fit-cover podcast-thumb-img"
@@ -722,10 +722,10 @@ export default function PodcastsSection() {
           background-color: #07a64b;
           mask-repeat: no-repeat;
           mask-size: contain;
-          mask-image: url("https://www.counselindia.com/assets/images/headline-curve-02.svg");
+          mask-image: url("/common/headline-curve-02.svg");
           -webkit-mask-repeat: no-repeat;
           -webkit-mask-size: contain;
-          -webkit-mask-image: url("https://www.counselindia.com/assets/images/headline-curve-02.svg");
+          -webkit-mask-image: url("/common/headline-curve-02.svg");
         }
       `}</style>
     </div>

@@ -199,8 +199,8 @@ export default function NewsletterHero() {
         </div>
 
         {/* Background Canvas & Illustration from PHP */}
-        <img src="https://i.ibb.co/z25bjyn/bg.png" alt="bg-image" className="bg-image" />
-        <img src="https://i.ibb.co/gdkRKbh/Illus.png" alt="illus-image" className="illus-image" />
+        <img src="/newsletter/bg.png" alt="bg-image" className="bg-image" />
+        <img src="/newsletter/illus.png" alt="illus-image" className="illus-image" />
 
         {/* Text Container from PHP */}
         <div className="text-container">
@@ -385,7 +385,7 @@ export default function NewsletterHero() {
 
         .section {
           display: flex;
-          background-image: url("https://i.ibb.co/xhDq9kR/Frame-716.png");
+          background-image: url("/newsletter/frame-716.png");
           background-size: cover;
           background-position: center;
           height: 250px;

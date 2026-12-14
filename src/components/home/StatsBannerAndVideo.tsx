@@ -199,11 +199,7 @@ export default function StatsBannerAndVideo() {
                   <div className="videowrp" onClick={() => setActiveVideo(item.videoUrl)}>
                     <img loading="lazy" alt="Psychology Success Stories" src={item.image} />
                     <div className="video_icon">
-                      <img
-                        loading="lazy"
-                        src="https://lawsikho.com/uploads/media-library/play2-1701142192.png"
-                        alt="Play Video"
-                      />
+                      <img loading="lazy" src="/home/play2-1701142192.png" alt="Play Video" />
                     </div>
                   </div>
                 </div>

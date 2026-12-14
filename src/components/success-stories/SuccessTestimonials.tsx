@@ -114,8 +114,7 @@ function TestimonialCard({ item }: { item: SuccessStoryItem }) {
         height={80}
         className="avatar-img"
         onError={(e) => {
-          e.currentTarget.src =
-            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80";
+          e.currentTarget.src = "/success-stories/avatar-fallback.jpg";
         }}
       />
 

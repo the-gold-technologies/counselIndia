@@ -270,7 +270,7 @@ export default function AutoCampaignPopup() {
                 }}
               >
                 <img
-                  src="https://www.counselindia.com/assets/images/dark-logo.png"
+                  src="/common/dark-logo.png"
                   alt="Counsel India"
                   style={{
                     width: "175px",

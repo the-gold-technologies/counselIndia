@@ -36,22 +36,22 @@ export default function NewsletterBottomCTA({ onSubscribeClick }: Props) {
             <div className="subscriber-images">
               <img
                 className="subscriber-image"
-                src="https://i.ibb.co/s5wXg5m/Rectangle-1978.png"
+                src="/newsletter/rectangle-1978.png"
                 alt="Subscriber Image 1"
               />
               <img
                 className="subscriber-image"
-                src="https://i.ibb.co/5rPBSs1/Rectangle-1979.png"
+                src="/newsletter/rectangle-1979.png"
                 alt="Subscriber Image 2"
               />
               <img
                 className="subscriber-image"
-                src="https://i.ibb.co/CMxjxdR/Rectangle-1976.png"
+                src="/newsletter/rectangle-1976.png"
                 alt="Subscriber Image 3"
               />
               <img
                 className="subscriber-image"
-                src="https://i.ibb.co/jbj1mCc/Rectangle-1977.png"
+                src="/newsletter/rectangle-1977.png"
                 alt="Subscriber Image 4"
               />
             </div>
@@ -64,7 +64,7 @@ export default function NewsletterBottomCTA({ onSubscribeClick }: Props) {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          background-image: url("https://i.ibb.co/xhDq9kR/Frame-716.png");
+          background-image: url("/newsletter/frame-716.png");
           background-size: cover;
           background-position: center;
           height: 250px;

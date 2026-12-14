@@ -34,10 +34,10 @@ export interface NavCategory {
 // main category (CI Programs / IPA / AIU / MIT) -> sub-category -> courses.
 const MAIN_CATEGORY_ORDER = ["CI Programs", "IPA", "AIU", "MIT"];
 const MAIN_CATEGORY_ICONS: Record<string, string> = {
-  "CI Programs": "https://www.counselindia.com/assets/images/icon/ci_icon.png",
-  IPA: "https://www.counselindia.com/assets/images/icon/VGU.png",
+  "CI Programs": "/common/ci-icon.png",
+  IPA: "/common/vgu.png",
 };
-const DEFAULT_CATEGORY_ICON = "https://www.counselindia.com/assets/images/icon/ci_icon.png";
+const DEFAULT_CATEGORY_ICON = "/common/ci-icon.png";
 
 const toSlug = (v: string) =>
   v

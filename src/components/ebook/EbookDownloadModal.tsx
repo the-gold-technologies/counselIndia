@@ -540,7 +540,7 @@ export default function EbookDownloadModal({ ebook, isOpen, onClose }: ModalProp
 
               <div style={{ textAlign: "center" }}>
                 <img
-                  src="https://www.gstatic.com/recaptcha/api2/logo_48.png"
+                  src="/ebook/recaptcha-logo.png"
                   alt="reCAPTCHA"
                   style={{
                     width: "26px",

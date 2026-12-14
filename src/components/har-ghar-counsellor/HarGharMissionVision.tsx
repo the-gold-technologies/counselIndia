@@ -6,7 +6,7 @@ export default function HarGharMissionVision() {
     <div
       className="campus-wrapper scene campus-background position-relative py-5"
       style={{
-        backgroundImage: "url('https://wallpapercave.com/wp/wp2080505.jpg')",
+        backgroundImage: "url('/har-ghar-counsellor/wp2080505.jpg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

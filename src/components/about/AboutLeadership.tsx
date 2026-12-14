@@ -103,10 +103,10 @@ export default function AboutLeadership() {
           background-color: #07a64b;
           mask-repeat: no-repeat;
           mask-size: contain;
-          mask-image: url("https://www.counselindia.com/assets/images/headline-curve-02.svg");
+          mask-image: url("/common/headline-curve-02.svg");
           -webkit-mask-repeat: no-repeat;
           -webkit-mask-size: contain;
-          -webkit-mask-image: url("https://www.counselindia.com/assets/images/headline-curve-02.svg");
+          -webkit-mask-image: url("/common/headline-curve-02.svg");
         }
 
         .team-item {

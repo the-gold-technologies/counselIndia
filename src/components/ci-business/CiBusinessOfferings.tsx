@@ -15,8 +15,7 @@ const OFFERINGS = [
   {
     title: "1 on 1 Counselling Session",
     desc: "Personalized support for employees needing individual attention",
-    image:
-      "https://sandbox-counselindiastudymaterial.s3.ap-south-1.amazonaws.com/common/1v1business.jpg",
+    image: "/ci-business/1v1business.jpg",
   },
   {
     title: "Psychometric Assessment",

@@ -85,55 +85,53 @@ const MODULES: { title: string; topics: string[]; col: string }[] = [
   },
 ];
 
-const TESTIMONIALS: { text: string; img: string; name: string }[] = [
+const TESTIMONIALS: { text: string; img?: string; name: string }[] = [
   {
     text: "This course completely changed my perspective on relationships. I’ve become more self-aware, communicate better, and understand my partner’s emotions in a way I never did before. It was truly eye-opening",
-    img: "https://p0.piqsels.com/preview/653/913/169/india-kolkata-indian-portrait.jpg",
+    img: "/relationship/india-kolkata-indian-portrait.jpg",
     name: "Aditi Sharma",
   },
   {
     text: "Before this course, I struggled to maintain healthy relationships. I kept making the same mistakes without realizing it. Now, I’ve learned how to set boundaries, express my needs, and create meaningful connections. It was worth every minute!",
-    img: "https://images.unsplash.com/photo-1572957946666-2e386e1e913d?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGluZGlhJTIwbWFufGVufDB8fDB8fHww",
+    img: "/relationship/rahul-mehta.jpg",
     name: "Rahul Mehta ",
   },
   {
     text: "I always thought love was enough to sustain a relationship, but this course made me realize how important emotional intelligence and understanding are. I feel more confident in handling my relationships now.",
-    img: "https://c1.wallpaperflare.com/preview/746/88/898/india-linda-forest-acre.jpg",
+    img: "/relationship/india-linda-forest-acre.jpg",
     name: "Sanya Kapoor",
   },
   {
     text: "I never really understood why my relationships failed until I took this course. The insights I gained helped me reflect on my past patterns and make better choices. I now feel ready for a healthier and happier future!",
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8MxZTKsUBL0rS0y-3IVMzB6NJzEhpsNTDfw&s",
+    img: "/relationship/aakash-verma.jpg",
     name: "Aakash Verma",
   },
   {
     text: "This course helped me not just in my romantic relationship but also in my friendships and family dynamics. I now understand how to handle conflicts maturely and communicate effectively. Highly recommended!",
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfGtDrAySd9A3m88IW0iujkQNpjO6fIPgnHQ&s",
     name: "Megha Dutta",
   },
   {
     text: "I used to avoid deep conversations and bottle up my emotions, which led to misunderstandings. After this course, I feel more confident in expressing myself and truly listening to others. It has made a huge difference in my life!",
-    img: "https://media.licdn.com/dms/image/v2/C5603AQFzYjmuQXXlMg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1595855454070?e=2147483647&v=beta&t=bc4H7MrkhBfGPmBLiRzl7CwYxZBwn73_vFAcLEGiKT0",
+    img: "/relationship/neha-sethi.jpg",
     name: "Neha Sethi",
   },
   {
     text: "I’ve always been afraid of commitment, but this course helped me understand my fears and work through them. Now, I feel more secure in my relationships and know what I truly want. Life-changing experience!",
-    img: "https://media.licdn.com/dms/image/v2/C4D03AQELv_H_bh5nnQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1663681275130?e=2147483647&v=beta&t=ZFc-8klXdaEj9EFeW-wN_4LMraNyB_OVJH4Jjluxnlo",
     name: "Kajal Malhotra",
   },
   {
     text: "Taking this course was one of the best decisions I’ve made. It taught me how to recognize red flags, build strong connections, and prioritize my emotional well-being. I wish I had done it sooner!",
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpassTvRQC_67PcGELECs-D762v6VSPUltkBhtPtOQ3DOJVyG-sB4d2S-_Mp2zlI-SR00&usqp=CAU",
+    img: "/relationship/priya-narang.jpg",
     name: "Priya Narang",
   },
   {
     text: "I never realized how much my past experiences affected my present relationships. This course helped me heal, grow, and build stronger connections. If you’re struggling in relationships, you need this!",
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpIXwhrwYZzIUZWnEjrQB_lgSWepSXYkP41Q&s",
+    img: "/relationship/rohan-gupta.jpg",
     name: "Rohan Gupta",
   },
   {
     text: "I came into this course thinking I’d learn about relationships, but I ended up learning so much about myself. It has truly transformed the way I connect with people and navigate emotions. A must-do for everyone!",
-    img: "https://media.licdn.com/dms/image/v2/C5103AQFcR5_fXuAcUQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1547201994748?e=2147483647&v=beta&t=-gKzxeIdI0vrBjn7PfH-Nd1amANsAJ5bY0sJKjGgAn8",
+    img: "/relationship/tanya-bansal.jpg",
     name: "Tanya Bansal",
   },
 ];
@@ -514,9 +512,11 @@ export default function RelationshipPsychologyView() {
                           <p>{t.text}</p>
                         </div>
                         <div className="testimonial-info">
-                          <div className="testimonial-info__image">
-                            <img src={t.img} alt="Avatar" width={60} height={60} />
-                          </div>
+                          {t.img && (
+                            <div className="testimonial-info__image">
+                              <img src={t.img} alt="Avatar" width={60} height={60} />
+                            </div>
+                          )}
                           <div className="testimonial-info__caption">
                             <h5 className="testimonial-info__name">{t.name}</h5>
                             <p></p>
