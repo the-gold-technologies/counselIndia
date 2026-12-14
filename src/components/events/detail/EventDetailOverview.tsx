@@ -31,6 +31,7 @@ export default function EventDetailOverview({ event }: EventDetailOverviewProps)
                   fontSize: "15px",
                   lineHeight: "1.8",
                   color: "#4a5568",
+                  whiteSpace: "pre-line",
                 }}
               >
                 {p}
@@ -143,115 +144,117 @@ export default function EventDetailOverview({ event }: EventDetailOverviewProps)
           )}
         </div>
 
-        {/* Right Column: Floating Booking Card matching screenshot */}
-        <div className="col-lg-4">
-          <div
-            className="event-details__booking-info bg-white"
-            style={{
-              padding: "30px 24px",
-              boxShadow: "0 4px 30px rgba(0, 0, 0, 0.08)",
-              borderRadius: "8px",
-              border: "1px solid #f1f5f9",
-              width: "100%",
-              maxWidth: "380px",
-              marginLeft: "auto",
-            }}
-          >
-            <ul
-              className="event-details__info-meta list-unstyled p-0 mb-4"
-              style={{ fontFamily: "Poppins, 'Plus Jakarta Sans', sans-serif" }}
+        {/* Right Column: Floating Booking Card — only while registration is open (has a link) */}
+        {event.paymentLink && (
+          <div className="col-lg-4">
+            <div
+              className="event-details__booking-info bg-white"
+              style={{
+                padding: "30px 24px",
+                boxShadow: "0 4px 30px rgba(0, 0, 0, 0.08)",
+                borderRadius: "8px",
+                border: "1px solid #f1f5f9",
+                width: "100%",
+                maxWidth: "380px",
+                marginLeft: "auto",
+              }}
             >
-              {/* Event Mode */}
-              <li
-                className="meta-info d-flex justify-content-between align-items-center py-3"
-                style={{ borderBottom: "1px solid #edf2f7" }}
+              <ul
+                className="event-details__info-meta list-unstyled p-0 mb-4"
+                style={{ fontFamily: "Poppins, 'Plus Jakarta Sans', sans-serif" }}
               >
-                <span className="meta-label fw-bold d-flex align-items-center gap-2 text-dark font-size-15">
-                  <svg
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#475569"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
-                    <line x1="16" x2="16" y1="2" y2="6" />
-                    <line x1="8" x2="8" y1="2" y2="6" />
-                    <line x1="3" x2="21" y1="10" y2="10" />
-                  </svg>
-                  Event Mode
-                </span>
-                <span className="meta-value fw-bold text-dark font-size-15">
-                  {event.type.includes("Online") ? "Online" : "Offline"}
-                </span>
-              </li>
+                {/* Event Mode */}
+                <li
+                  className="meta-info d-flex justify-content-between align-items-center py-3"
+                  style={{ borderBottom: "1px solid #edf2f7" }}
+                >
+                  <span className="meta-label fw-bold d-flex align-items-center gap-2 text-dark font-size-15">
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#475569"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                      <line x1="16" x2="16" y1="2" y2="6" />
+                      <line x1="8" x2="8" y1="2" y2="6" />
+                      <line x1="3" x2="21" y1="10" y2="10" />
+                    </svg>
+                    Event Mode
+                  </span>
+                  <span className="meta-value fw-bold text-dark font-size-15">
+                    {event.type.includes("Online") ? "Online" : "Offline"}
+                  </span>
+                </li>
 
-              {/* Price */}
-              <li
-                className="meta-info d-flex justify-content-between align-items-center py-3"
-                style={{ borderBottom: "1px solid #edf2f7" }}
-              >
-                <span className="meta-label fw-bold d-flex align-items-center gap-2 text-dark font-size-15">
-                  <span style={{ fontSize: "16px", color: "#475569" }}>₹</span>
-                  Price
-                </span>
-                <span className="meta-value fw-bold font-size-16" style={{ color: "#07a64b" }}>
-                  Rs {event.price}
-                </span>
-              </li>
+                {/* Price */}
+                <li
+                  className="meta-info d-flex justify-content-between align-items-center py-3"
+                  style={{ borderBottom: "1px solid #edf2f7" }}
+                >
+                  <span className="meta-label fw-bold d-flex align-items-center gap-2 text-dark font-size-15">
+                    <span style={{ fontSize: "16px", color: "#475569" }}>₹</span>
+                    Price
+                  </span>
+                  <span className="meta-value fw-bold font-size-16" style={{ color: "#07a64b" }}>
+                    Rs {event.price}
+                  </span>
+                </li>
 
-              {/* Seats */}
-              <li className="meta-info d-flex justify-content-between align-items-center py-3">
-                <span className="meta-label fw-bold d-flex align-items-center gap-2 text-dark font-size-15">
-                  <svg
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#475569"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-                    <line x1="9" x2="15" y1="9" y2="15" />
-                    <line x1="15" x2="9" y1="9" y2="15" />
-                  </svg>
-                  Seats
-                </span>
-                <span className="meta-value fw-bold text-dark font-size-15">
-                  {event.seats.replace(/\D/g, "") || "50"}
-                </span>
-              </li>
-            </ul>
+                {/* Seats */}
+                <li className="meta-info d-flex justify-content-between align-items-center py-3">
+                  <span className="meta-label fw-bold d-flex align-items-center gap-2 text-dark font-size-15">
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#475569"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                      <line x1="9" x2="15" y1="9" y2="15" />
+                      <line x1="15" x2="9" y1="9" y2="15" />
+                    </svg>
+                    Seats
+                  </span>
+                  <span className="meta-value fw-bold text-dark font-size-15">
+                    {event.seats.replace(/\D/g, "") || "Limited"}
+                  </span>
+                </li>
+              </ul>
 
-            {/* Centered Green CTA Button */}
-            <div className="text-center pt-2">
-              <a
-                href={event.paymentLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn event-register-btn d-inline-flex align-items-center justify-content-center"
-                style={{
-                  backgroundColor: "#07a64b",
-                  border: "none",
-                  color: "#ffffff",
-                  fontWeight: 500,
-                  fontSize: "15px",
-                  fontFamily: "Poppins, sans-serif",
-                  padding: "10px 32px",
-                  borderRadius: "6px",
-                  transition: "all 0.25s ease",
-                }}
-              >
-                Register now
-              </a>
+              {/* Centered Green CTA Button */}
+              <div className="text-center pt-2">
+                <a
+                  href={event.paymentLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn event-register-btn d-inline-flex align-items-center justify-content-center"
+                  style={{
+                    backgroundColor: "#07a64b",
+                    border: "none",
+                    color: "#ffffff",
+                    fontWeight: 500,
+                    fontSize: "15px",
+                    fontFamily: "Poppins, sans-serif",
+                    padding: "10px 32px",
+                    borderRadius: "6px",
+                    transition: "all 0.25s ease",
+                  }}
+                >
+                  Register now
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
 
       <style jsx>{`

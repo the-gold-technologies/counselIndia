@@ -22,11 +22,13 @@ export default function EventDetailView({ event }: EventDetailViewProps) {
       </div>
       <EventSpeakers speakers={event.speakers} />
       <EventBenefitsAndFaq keyBenefits={event.keyBenefits} faqs={event.faqs} />
-      <EventLimitedSeatsCTA
-        speakerCount={event.speakers?.length || 2}
-        price={event.price}
-        paymentLink={event.paymentLink}
-      />
+      {event.paymentLink && (
+        <EventLimitedSeatsCTA
+          speakerCount={event.speakers?.length || 2}
+          price={event.price}
+          paymentLink={event.paymentLink}
+        />
+      )}
     </div>
   );
 }

@@ -154,6 +154,7 @@ export default function EventBenefitsAndFaq({ keyBenefits, faqs }: EventBenefits
                                 lineHeight: "1.7",
                                 fontFamily: "Poppins, sans-serif",
                                 borderTop: "1px solid #f1f5f9",
+                                whiteSpace: "pre-line",
                               }}
                             >
                               {faq.answer}
