@@ -1,6 +1,63 @@
 "use client";
 import React, { useEffect } from "react";
-import { JobOpening } from "./data/careerData";
+import type { JobOpening } from "@/types/career";
+
+/**
+ * The description is plain text written in Admin → Job Openings:
+ * "### " starts a heading, "- " a bullet point, other lines are paragraphs.
+ */
+function JobDescription({ text }: { text: string }) {
+  const blocks: React.ReactNode[] = [];
+  let bullets: string[] = [];
+
+  const flushBullets = () => {
+    if (!bullets.length) return;
+    blocks.push(
+      <ul key={`ul-${blocks.length}`} style={{ margin: "0 0 14px", paddingLeft: "20px" }}>
+        {bullets.map((b, i) => (
+          <li key={i} style={{ marginBottom: "4px", listStyle: "disc" }}>
+            {b}
+          </li>
+        ))}
+      </ul>
+    );
+    bullets = [];
+  };
+
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) {
+      flushBullets();
+    } else if (line.startsWith("#")) {
+      flushBullets();
+      blocks.push(
+        <h3
+          key={`h-${blocks.length}`}
+          style={{
+            fontSize: "18px",
+            fontWeight: 700,
+            color: "#232937",
+            margin: blocks.length ? "20px 0 8px" : "0 0 8px",
+            fontFamily: "'Playfair Display', serif",
+          }}
+        >
+          {line.replace(/^#+\s*/, "")}
+        </h3>
+      );
+    } else if (/^[-*•]\s+/.test(line)) {
+      bullets.push(line.replace(/^[-*•]\s+/, ""));
+    } else {
+      flushBullets();
+      blocks.push(
+        <p key={`p-${blocks.length}`} style={{ margin: "0 0 12px" }}>
+          {line}
+        </p>
+      );
+    }
+  }
+  flushBullets();
+  return <>{blocks}</>;
+}
 
 interface Props {
   job: JobOpening | null;
@@ -105,7 +162,7 @@ export default function JobDetailModal({ job, isOpen, onClose }: Props) {
                 fontWeight: 400,
               }}
             >
-              {job.description}
+              <JobDescription text={job.description} />
             </div>
           </div>
         </div>

@@ -1,6 +1,10 @@
 import { Metadata } from "next";
 import CareerView from "@/components/career/CareerView";
 import { pageMetadata } from "@/services/pageSeoService";
+import { getJobOpenings } from "@/services/careerService";
+
+// Openings come from Admin → Job Openings; changes show here within a minute.
+export const revalidate = 60;
 
 const fallbackMetadata: Metadata = {
   title: "Careers | Current Openings at Counsel India",
@@ -20,6 +24,7 @@ export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/career", fallbackMetadata);
 }
 
-export default function CareerPage() {
-  return <CareerView />;
+export default async function CareerPage() {
+  const jobs = await getJobOpenings();
+  return <CareerView jobs={jobs} />;
 }

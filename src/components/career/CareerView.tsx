@@ -1,9 +1,10 @@
 "use client";
 import React, { useState } from "react";
-import { JOB_OPENINGS, PARTNER_LOGOS, JobOpening } from "./data/careerData";
+import { PARTNER_LOGOS } from "./data/careerData";
+import type { JobOpening } from "@/types/career";
 import JobDetailModal from "./JobDetailModal";
 
-export default function CareerView() {
+export default function CareerView({ jobs }: { jobs: JobOpening[] }) {
   const [selectedJob, setSelectedJob] = useState<JobOpening | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -128,7 +129,20 @@ export default function CareerView() {
           className="container custom-container"
           style={{ maxWidth: "1170px", margin: "0 auto", padding: "0 16px" }}
         >
-          {JOB_OPENINGS.map((job) => (
+          {jobs.length === 0 && (
+            <p
+              style={{
+                textAlign: "center",
+                fontSize: "15px",
+                color: "#52565b",
+                fontFamily: "'Poppins', sans-serif",
+                margin: "20px 0",
+              }}
+            >
+              There are no openings right now. Please check back soon.
+            </p>
+          )}
+          {jobs.map((job) => (
             <div
               key={job.id}
               className="call-to-action__wrapper-04"
