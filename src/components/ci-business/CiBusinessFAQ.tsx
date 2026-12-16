@@ -20,7 +20,7 @@ const FAQS = [
   {
     question: "How much does an employee wellbeing program cost?",
     answer:
-      "The cost of our corporate wellness programs varies depending on your organization’s size, selected modules, and customization requirements. Please get in touch with us via the demo form to receive a tailored quotation.",
+      "The price varies from organization to organization based on the type of session and what best meets the organization’s specific needs.",
   },
 ];
 

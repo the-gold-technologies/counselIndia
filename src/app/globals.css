@@ -374,3 +374,21 @@ mark::after,
   color: #334155;
   border-radius: 0 6px 6px 0;
 }
+
+/* Counsellor cards (/counsellors-network): user.min.css's generic .card rule (padding,
+   centring, dark border) is not loaded on the old site's list, so undo it here. */
+.card.personal-card {
+  padding: 0;
+  justify-content: flex-start;
+  align-items: stretch;
+  border: 0;
+  border-radius: 8px;
+  text-align: left;
+}
+
+/* About page: Bootstrap paragraph spacing, which the site's Tailwind base styles reset
+   (kept here, not in a <style> tag: the old parallax script shows .scene children). */
+.about-work-culture .testimonial-caption p,
+.about-why .campus-widget-item__content p {
+  margin-bottom: 1rem;
+}

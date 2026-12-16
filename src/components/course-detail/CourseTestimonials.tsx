@@ -1,54 +1,85 @@
 "use client";
 import React from "react";
 
+// Same testimonials, in the same order, as the old site's /course-detail pages
 const TESTIMONIALS = [
-  {
-    role: "Entrepreneur",
-    name: "Vishal Reddy",
-    content:
-      "Counsel India's business courses helped me gain practical knowledge that was crucial in starting my own company. The guidance I received allowed me to scale my business efficiently and create a stable income for my family. I can't thank them enough!",
-  },
-  {
-    role: "Fashion Designer",
-    name: "Shreya Kapoor",
-    content:
-      "I was struggling to get my designs noticed, but Counsel India's courses on marketing and design helped me expand my reach. The knowledge I gained helped me create a unique brand that resonated with clients, enabling me to start my own fashion label and create a better future for my family.",
-  },
   {
     role: "Aspiring Lawyer",
     name: "Sarah T.",
     content:
-      "Taking Counsel India's self-paced course was like finding a treasure of knowledge! The interactive lessons kept me interested, and I could learn at my own speed. I felt like I had a personal guide. I'm more confident now!",
+      '"Taking Counsel India\'s self-paced course was like finding a treasure of knowledge! The interactive lessons kept me interested, and I could learn at my own speed. I felt like I had a personal guide. I’m more confident now!"',
   },
   {
     role: "Legal Professional",
     name: "Raj P.",
     content:
-      "As a busy professional, I worried about fitting in more study. These self-paced courses made it easy! I could learn during my lunch breaks or at night, and the short lessons were perfect for my schedule. I gained useful insights for my work!",
+      '"As a busy professional, I worried about fitting in more study. These self-paced courses made it easy! I could learn during my lunch breaks or at night, and the short lessons were perfect for my schedule. I gained useful insights for my work!"',
   },
   {
-    role: "Civil Engineer",
-    name: "Ravi Kumar",
+    role: "Law Student",
+    name: "Aisha K.",
     content:
-      "Counsel India's courses were a game-changer for me. I was able to learn new engineering techniques while working, which helped me take on more challenging projects. These projects have not only advanced my career but also given me the financial freedom to support my family better.",
+      '"Wow! Counsel India changed how I understand tough topics. The materials were fun and easy to follow. I loved the quizzes—they made testing my knowledge enjoyable! Each module felt like a new adventure. Highly recommend!"',
   },
   {
-    role: "Teacher",
-    name: "Neelam Singh",
+    role: "Paralegal",
+    name: "Vikram S.",
     content:
-      "Being a teacher, I was always looking for ways to expand my knowledge and improve my teaching methods. Counsel India's courses offered practical insights and up-to-date knowledge that helped me become more effective in the classroom and increase my earning potential.",
+      '"I took Counsel India\'s self-paced course on psychology research, and it was fantastic! The resources were excellent, and I loved learning whenever I wanted. I’ve already started using what I learned at my job, and my colleagues noticed!"',
   },
   {
-    role: "Doctor",
-    name: "Dr. Suresh Patel",
+    role: "Recent Graduate",
+    name: "Priya L.",
     content:
-      "As a healthcare professional, I needed to stay updated with the latest medical advancements. Counsel India helped me enhance my medical knowledge and patient care practices. The training also helped me secure a better position that benefited my career and my family.",
+      '"Counsel India’s self-paced courses are amazing! The mix of videos, readings, and activities made learning fun. I could explore topics that excited me without any pressure. It felt like a personal journey into the world of psychology—loved it!"',
+  },
+  {
+    role: "Software Engineer",
+    name: "Amit Sharma",
+    content:
+      '"I was unsure whether a course would fit into my hectic work schedule, but Counsel India made it so easy. The flexible, self-paced courses allowed me to study at my own convenience. The knowledge I gained helped me improve my skills and secure a better job that has not only boosted my career but also helped my family financially."',
   },
   {
     role: "Marketing Manager",
     name: "Priya Verma",
     content:
-      "I enrolled in Counsel India's marketing courses and they truly transformed my career. The insights I gained have helped me become more strategic in my approach. I landed a job that not only brought stability to my family but also opened new avenues for me to help other businesses grow.",
+      '"I enrolled in Counsel India\'s marketing courses and they truly transformed my career. The insights I gained have helped me become more strategic in my approach. I landed a job that not only brought stability to my family but also opened new avenues for me to help other businesses grow."',
+  },
+  {
+    role: "Civil Engineer",
+    name: "Ravi Kumar",
+    content:
+      '"Counsel India\'s courses were a game-changer for me. I was able to learn new engineering techniques while working, which helped me take on more challenging projects. These projects have not only advanced my career but also given me the financial freedom to support my family better."',
+  },
+  {
+    role: "Teacher",
+    name: "Neelam Singh",
+    content:
+      '"Being a teacher, I was always looking for ways to expand my knowledge and improve my teaching methods. Counsel India’s courses offered practical insights and up-to-date knowledge that helped me become more effective in the classroom and increase my earning potential."',
+  },
+  {
+    role: "Doctor",
+    name: "Dr. Suresh Patel",
+    content:
+      '"As a healthcare professional, I needed to stay updated with the latest medical advancements. Counsel India helped me enhance my medical knowledge and patient care practices. The training also helped me secure a better position that benefited my career and my family."',
+  },
+  {
+    role: "Entrepreneur",
+    name: "Vishal Reddy",
+    content:
+      '"Counsel India’s business courses helped me gain practical knowledge that was crucial in starting my own company. The guidance I received allowed me to scale my business efficiently and create a stable income for my family. I can\'t thank them enough!"',
+  },
+  {
+    role: "Accountant",
+    name: "Neeraj Joshi",
+    content:
+      '"I wanted to upgrade my financial skills and Counsel India helped me do just that! Their specialized accounting courses helped me increase my job prospects and land a higher-paying role. This not only enhanced my career but also allowed me to support my family more effectively."',
+  },
+  {
+    role: "Fashion Designer",
+    name: "Shreya Kapoor",
+    content:
+      '"I was struggling to get my designs noticed, but Counsel India’s courses on marketing and design helped me expand my reach. The knowledge I gained helped me create a unique brand that resonated with clients, enabling me to start my own fashion label and create a better future for my family."',
   },
 ];
 

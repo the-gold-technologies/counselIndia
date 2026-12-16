@@ -527,17 +527,10 @@ export default function MentorRegistrationForm() {
                       <option value="" style={{ color: "#6c757d" }}>
                         Select Higher Qualification
                       </option>
-                      <option value="Higher Qualification">Higher Qualification</option>
-                      <option value="10th">10th</option>
-                      <option value="Graduate">Graduate</option>
+                      <option value="PhD (Completed)">PhD (Completed)</option>
+                      <option value="PhD (Pursuing)">PhD (Pursuing)</option>
                       <option value="Post Graduate">Post Graduate</option>
-                      <option value="Master's in Clinical Psychology">
-                        Master&apos;s in Clinical Psychology
-                      </option>
-                      <option value="Master's in Counselling Psychology">
-                        Master&apos;s in Counselling Psychology
-                      </option>
-                      <option value="Ph.D. in Psychology">Ph.D. in Psychology</option>
+                      <option value="Undergraduate">Undergraduate</option>
                     </select>
                   </div>
 

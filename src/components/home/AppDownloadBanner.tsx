@@ -188,7 +188,7 @@ export default function AppDownloadBanner() {
                         Get in Touch
                       </h3>
                       <p className="text-white mb-2 font-size-15">
-                        Inquiry Number :{" "}
+                        Talk to our team :{" "}
                         <a
                           href={`tel:${settings.inquiryNumber || settings.helplineNumber}`}
                           className="text-white fw-bold text-decoration-underline"

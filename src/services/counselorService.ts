@@ -92,7 +92,18 @@ export async function getVerifiedCounselors(search?: string): Promise<CounselorI
       return [];
     }
 
-    return res.data.map((c, idx) => mapDbCounselorToItem(c, idx));
+    // Same order as the old site's counsellor list: the Admin "position" field
+    // (lowest first), then the Admin API order.
+    const sorted = res.data
+      .map((c, idx) => ({ c, idx }))
+      .sort(
+        (a, b) =>
+          (a.c.position || Number.MAX_SAFE_INTEGER) - (b.c.position || Number.MAX_SAFE_INTEGER) ||
+          a.idx - b.idx
+      )
+      .map(({ c }) => c);
+
+    return sorted.map((c, idx) => mapDbCounselorToItem(c, idx));
   } catch (error) {
     console.error("Failed to fetch verified counsellors from Admin API:", error);
     return [];

@@ -201,14 +201,6 @@ export const ACCREDITATIONS: AccreditationItem[] = [
 
 export const WORK_CULTURE_TESTIMONIALS: WorkCultureTestimonial[] = [
   {
-    id: 1,
-    title: "Exponential Growth",
-    description:
-      "Best Edtech working culture due to fixed working hours, female health care policies, monthly team building activities, and exponential growth plan for all its employees.",
-    name: "Megha Sood",
-    image: "/about/megha-sood.jpg",
-  },
-  {
     id: 2,
     title: "Very Natural",
     description:
@@ -239,6 +231,22 @@ export const WORK_CULTURE_TESTIMONIALS: WorkCultureTestimonial[] = [
       "I started my journey in counsel India as an Academic counsellor. And I can proudly say that it is the best platform for growth and practical exposure as within 6 months, it given great positional and financial growth. All credit goes to the management and environment of counsel India.",
     name: "Aparna",
     image: "/about/464286759-1688711821.jpg",
+  },
+  {
+    id: 6,
+    title: "Great Opportunities",
+    description:
+      "Counsel India is a great place with great opportunities, I found a peaceful environment and life-transforming learning",
+    name: "Manish Kumar",
+    image: "/about/manish-kumar.jpg",
+  },
+  {
+    id: 1,
+    title: "Exponential Growth",
+    description:
+      "Best Edtech working culture due to fixed working hours, female health care policies, monthly team building activities, and exponential growth plan for all its employees.",
+    name: "Megha Sood",
+    image: "/about/megha-sood.jpg",
   },
 ];
 

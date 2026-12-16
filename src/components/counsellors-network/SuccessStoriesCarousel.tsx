@@ -9,7 +9,24 @@ interface StoryItem {
   image: string;
 }
 
+// Same reviews, in the same order, as the old site's counsellor profile pages
 const SUCCESS_STORIES: StoryItem[] = [
+  {
+    title: "Great quality!",
+    review:
+      "The trainers were very supportive and helping. They helped me solve all my queries and questions. Now I am able to practice on my own and am confident that I will become a successful psychologist one day.",
+    name: "Prachi",
+    location: "Ghaziabad",
+    image: "https://prod-s3.counselindia.com/success_stories/prachi.jpg",
+  },
+  {
+    title: "Great quality!",
+    review:
+      "The moment I joined the course, I felt the positive vibe. The level of details that this course offered was tremendous. Overall the experience was excellent and up to the mark. Love to know more about such courses.",
+    name: "Megha Singh",
+    location: "Ahmedabad",
+    image: "https://prod-s3.counselindia.com/success_stories/megha.jpg",
+  },
   {
     title: "Great quality!",
     review:
@@ -21,7 +38,7 @@ const SUCCESS_STORIES: StoryItem[] = [
   {
     title: "Great quality!",
     review:
-      "I attended counsel India's CLEP, it was worth every penny. Very informative and quick workable solutions provided for budding entrepreneurs. Thank you Counsel India.",
+      "I attended counsel India's CLEP., it was worth every penny. Very informative and quick workable solutions provided for budding entrepreneurs. Thank you Counsel India.",
     name: "Hitesh Rawat",
     location: "Dehradun",
     image: "/counsellors-network/hitesh.jpg",
@@ -37,7 +54,15 @@ const SUCCESS_STORIES: StoryItem[] = [
   {
     title: "Great quality!",
     review:
-      "Counsel India is one of the finest organizations of India for the field of psychology. I specifically recommend it the the newbies of psychology field who want a promising career in psychology. Not only Counsel India helps with the mastery of psychology it also opens the door for further opportunities involving jobs. I specifically loved the study material that was provided to me after each class that is very helpful till date. In future I'd again prefer to Counsel India to accelerate my knowledge for the subject I dearly love.",
+      "Opted CLEP from Counsel India. Overall the program was very informative with practical exposure and learnings.",
+    name: "Amrita",
+    location: "Delhi",
+    image: "https://prod-s3.counselindia.com/success_stories/amrita.jpg",
+  },
+  {
+    title: "Great quality!",
+    review:
+      "Counsel India is one of the finest organizations of India for the field of psychology. I specifically recommend it the the newbies of psychology field who want a promising career in psychology. Not only Counsel India helps with the mastery of psychology it also opens the door for further opportunities involving jobs. I specifically loved the study material that was provided to me after each class that is very helpful till date. In future I’d again prefer to Counsel India to accelerate my knowledge for the subject I dearly love.",
     name: "Sujata",
     location: "Delhi",
     image: "/counsellors-network/sujata.jpg",
@@ -45,7 +70,7 @@ const SUCCESS_STORIES: StoryItem[] = [
   {
     title: "Great quality!",
     review:
-      "Counselling psychology is one such course that requires more of practical knowledge. Inspite of COVID situation, the team managed well through online platform , coming from a psychology background got my basics even more stronger from this internship experience .Mentor services is truly exceptional , Thank you Sonali. Training from Himanshi Ma'am was very great. Had a wonderful experience overall, Thank you team .Along with this it would be beneficial if technical services such as assignment updates and sessions briefings are provided conveniently.",
+      "Counselling psychology is one such course that requires more of practical knowledge. Inspite of COVID situation, the team managed well through online platform , coming from a psychology background got my basics even more stronger from this internship experience .Mentor services is truly exceptional , Thank you Sonali. Training from Himanshi Ma’am was very great. Had a wonderful experience overall, Thank you team .Along with this it would be beneficial if technical services such as assignment updates and sessions briefings are provided conveniently.",
     name: "Shivani saha",
     location: "Jammu",
     image: "/counsellors-network/shivaniii.jpg",
@@ -53,10 +78,18 @@ const SUCCESS_STORIES: StoryItem[] = [
   {
     title: "Great quality!",
     review:
-      "I used to get always confused about how to start career in counselling and here counselling india taught me the best thing in it. The trainers at Counsel India are very knowledgeable, professional and helpful. They shape the course according to the trainee.",
+      "I used to get always confused about how to start career in counselling and here counselling india taught me the best thing in it",
     name: "Jidnyasa",
     location: "South Africa",
     image: "/counsellors-network/jidnyasa.jpg",
+  },
+  {
+    title: "Great quality!",
+    review:
+      "I had been having trouble choosing on a major that could fully utilize my potential. But the extremely trained career counselling expert at Counsel India, Suveen sir, helped me find a clear direction for my academic life. I returned confident about what I had to become. Would definitely recommend students, especially freshmen, to attend it at least once!!",
+    name: "Jojoba",
+    location: "Canada",
+    image: "https://prod-s3.counselindia.com/success_stories/jojoba.jpg",
   },
 ];
 

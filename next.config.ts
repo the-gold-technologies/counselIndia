@@ -38,7 +38,7 @@ const LEGACY_REDIRECTS: [string, string][] = [
   ["/membership.html", "/membership"],
   ["/event.html", "/event"],
   ["/ci-business.html", "/ci-business"],
-  ["/bootcamp", "/event"],
+  ["/personality-test.html", "/eligibility-test"],
   ["/counselor-se-charcha", "/events/counsellor-se-charcha"],
   ["/supportfaq", "/faq"],
   ["/counselindia-web", "/"],
@@ -202,34 +202,6 @@ const LEGACY_REDIRECTS: [string, string][] = [
       ],
     ] as const
   ).map(([from, to]): [string, string] => [`${BLOG}/${from}`, `${BLOG}/${to}`]),
-
-  // Counsellor profiles no longer in the Admin database (or whose old ID now belongs to
-  // someone else) go to the counsellor list.
-  ...[
-    "amit-sharma-counsellor-523",
-    "amrita-sikdar-counseling-psychologist-457",
-    "aruba-hasan-counseling-psychologist-518",
-    "dr-nandini-biswas-assistant-professor-organizational-psychology-krmu-175",
-    "dr-suruchi-singh-assistant-professor-psychology-krmu-174",
-    "drradhika-goyal-psychologist-173",
-    "jyoshita-chauhan-580",
-    "masarrat-ahmad-shah-counsellor-499",
-    "ms-afreen-fatima-assistant-professor-psychology-krmu-176",
-    "muskaan-bajaj-counsellor-522",
-    "prachi-tiwari-583",
-    "priti-saurabh-535",
-    "prrieti-kohli-counsellor-548",
-    "s-usha-rani-counseling-psychologist-515",
-    "sarika-narula-counsellor-536",
-    "shalini-srivastava-counsellor-543",
-    "shibani-bhargava-psychotherapist-and-mental-health-coach-533",
-    "shivam-dixit2-ceo-co-founder-559",
-    "shreosi-mondal-counsellor-33",
-    "snigdha-maitra-counsellor-28",
-    "sonie-sidhu-psychotherapist-and-counselling-psychologist-525",
-    "suman-sinha-counsellor-555",
-    "tejas-joshi-counseling-psychologist-526",
-  ].map((slug): [string, string] => [`/counsellors-details/${slug}`, COUNSELLORS]),
 ];
 
 const nextConfig: NextConfig = {

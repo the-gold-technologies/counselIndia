@@ -9,7 +9,7 @@ export default function AlumniCounselors() {
       image: "/home/brinda-chugh.jpg",
     },
     {
-      name: "Jainendra Prasad",
+      name: "Jainendra Pratap",
       designation: "School Teacher-Counsellor",
       image: "/home/jainendra-prasad.jpg",
     },
@@ -32,6 +32,16 @@ export default function AlumniCounselors() {
       name: "Shivani Pawar",
       designation: "Dietician-Tedex Speaker",
       image: "/home/shivani-pawar.jpg",
+    },
+    {
+      name: "Tasneem Boxwala",
+      designation: "Homemaker",
+      image: "/home/com-logo.png",
+    },
+    {
+      name: "Usha Rani",
+      designation: "School Principal",
+      image: "/home/com-logo.png",
     },
     {
       name: "Arpita Chatterjee",

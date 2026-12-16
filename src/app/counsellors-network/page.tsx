@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import NetworkAnimatedBackground from "@/components/counsellors-network/NetworkAnimatedBackground";
 import NetworkBanner from "@/components/counsellors-network/NetworkBanner";
 import CounsellorCard from "@/components/counsellors-network/CounsellorCard";
@@ -7,19 +7,13 @@ import BookSessionModal from "@/components/counsellors-network/BookSessionModal"
 import { CounselorItem } from "@/types/counselor";
 import { getVerifiedCounselors } from "@/services/counselorService";
 
-const BATCH_SIZE = 12;
-
 export default function CounsellorsNetworkPage() {
   const [counselors, setCounselors] = useState<CounselorItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
 
   // Booking Modal State
   const [selectedCounselor, setSelectedCounselor] = useState<CounselorItem | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  // Infinite Scroll Sentinel
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   // Dynamic fetch directly from Admin API
   useEffect(() => {
@@ -45,33 +39,6 @@ export default function CounsellorsNetworkPage() {
       isMounted = false;
     };
   }, []);
-
-  // Infinite Scroll Observer
-  useEffect(() => {
-    const target = sentinelRef.current;
-    if (!target) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && visibleCount < counselors.length) {
-          setVisibleCount((prev) => Math.min(prev + BATCH_SIZE, counselors.length));
-        }
-      },
-      {
-        root: null,
-        rootMargin: "300px",
-        threshold: 0.1,
-      }
-    );
-
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [visibleCount, counselors.length]);
-
-  // Displayed slice for infinite scroll
-  const displayedCounselors = useMemo(() => {
-    return counselors.slice(0, visibleCount);
-  }, [counselors, visibleCount]);
 
   const handleOpenBooking = (counselor: CounselorItem) => {
     setSelectedCounselor(counselor);
@@ -138,35 +105,13 @@ export default function CounsellorsNetworkPage() {
 
               {/* Counsellor Cards Grid (3 Columns) */}
               <div className="row">
-                {displayedCounselors.map((counselor) => (
+                {counselors.map((counselor) => (
                   <CounsellorCard
                     key={counselor.id}
                     counselor={counselor}
                     onBookSession={handleOpenBooking}
                   />
                 ))}
-              </div>
-
-              {/* Infinite Scroll Bottom Sentinel */}
-              <div
-                ref={sentinelRef}
-                style={{
-                  height: "60px",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  marginTop: "20px",
-                }}
-              >
-                {visibleCount < counselors.length && !isLoading && (
-                  <div
-                    className="spinner-border text-success"
-                    role="status"
-                    style={{ width: "2rem", height: "2rem" }}
-                  >
-                    <span className="visually-hidden">Loading more...</span>
-                  </div>
-                )}
               </div>
             </div>
           </div>

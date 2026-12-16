@@ -8,7 +8,7 @@ export default function AboutSection() {
     { title: "Sports Psychology", href: "/course/sports-psychology" },
     { title: "Educational Psychology", href: "/course/educational-psychology" },
     {
-      title: "Addictions & Relationships",
+      title: "Addictions and Relationships",
       href: "/course/counselling-psychology",
     },
     { title: "Child Psychology", href: "/course/child-psychology" },

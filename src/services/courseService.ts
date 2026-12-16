@@ -173,8 +173,13 @@ export function mapDbToCourseDetail(c: any): CourseDetailData {
         .filter((ch: any) => ch.count || ch.text)
     : [];
 
-  let totalSessions = c.lessons || "";
-  let totalHours = "";
+  // As on the old site: "<lessons> Sessions" and the course duration (e.g. "2160 hr")
+  let totalSessions = c.lessons
+    ? /^\d+$/.test(String(c.lessons).trim())
+      ? `${String(c.lessons).trim()} Sessions`
+      : String(c.lessons)
+    : "";
+  let totalHours = c.duration ? String(c.duration) : "";
 
   if (Array.isArray(c.cheadings)) {
     for (const ch of c.cheadings) {
@@ -242,6 +247,17 @@ export function mapDbToCourseDetail(c: any): CourseDetailData {
     },
     programBenefit,
     whoCanJoin,
+    // Sections stored per course in the Admin (Course.scholarship, faculty, …)
+    scholarship:
+      c.scholarship && Array.isArray(c.scholarship.points) && c.scholarship.points.length > 0
+        ? c.scholarship
+        : undefined,
+    faculty: Array.isArray(c.faculty) && c.faculty.length > 0 ? c.faculty : undefined,
+    referEarn: c.referEarn && c.referEarn.title ? c.referEarn : undefined,
+    reviews: Array.isArray(c.reviews) && c.reviews.length > 0 ? c.reviews : undefined,
+    learnersWorkAt:
+      Array.isArray(c.learnersWorkAt) && c.learnersWorkAt.length > 0 ? c.learnersWorkAt : undefined,
+    faqs: Array.isArray(c.faqs) && c.faqs.length > 0 ? c.faqs : undefined,
   };
 }
 

@@ -6,7 +6,12 @@ export default function AboutFounders() {
     <div className="founders-block">
       <div className="container custom-container">
         {/* Section Title */}
-        <div className="section-title" data-aos="fade-up" data-aos-duration="1000">
+        <div
+          className="section-title"
+          data-aos="fade-up"
+          data-aos-duration="1000"
+          style={{ marginTop: "5%" }}
+        >
           <h2 className="section-title__title">
             <mark>Our Founders</mark>
           </h2>
@@ -15,7 +20,7 @@ export default function AboutFounders() {
         <div className="event-details">
           <div className="event-details__summary">
             <div className="event-details__content">
-              <div className="row gy-6 align-items-center">
+              <div className="row gy-6">
                 <div className="col-lg-4">
                   <div className="event-details__booking-info">
                     <div className="speaker-item text-center">
@@ -106,7 +111,6 @@ export default function AboutFounders() {
         }
 
         .section-title {
-          margin-top: 25px;
           margin-bottom: 30px;
         }
 
