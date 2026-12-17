@@ -181,7 +181,7 @@ export default function CourseBrochureModal({
         category: "courses-enquiry",
         name: trimmedName,
         email: trimmedEmail,
-        mobile: `${formData.country ? `(${formData.country}) ` : ""}${trimmedMobile}`.trim(),
+        mobile: trimmedMobile,
         countryCode: formData.country,
         state: formData.state,
         city: formData.city,
