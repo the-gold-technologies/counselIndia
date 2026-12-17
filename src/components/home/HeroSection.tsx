@@ -151,7 +151,9 @@ export default function HeroSection() {
                 style={{
                   position: "relative",
                   maxWidth: "100%",
-                  height: "auto",
+                  // Fixed 16:9 frame (the video is 640x360) so its size doesn't change
+                  // while the cover image or the video is still loading
+                  aspectRatio: "16 / 9",
                   margin: "5% auto",
                   overflow: "hidden",
                   border: "5px solid rgba(255, 255, 255, 0.8)",
@@ -169,8 +171,11 @@ export default function HeroSection() {
                       alt="Psychology mentor Image"
                       className="cover-image"
                       style={{
+                        position: "absolute",
+                        inset: 0,
                         width: "100%",
-                        height: "auto",
+                        height: "100%",
+                        objectFit: "cover",
                         display: "block",
                         borderRadius: "15px",
                       }}
@@ -261,9 +266,14 @@ export default function HeroSection() {
                     }
                   }}
                   onPlay={() => setIsPlaying(true)}
+                  width={640}
+                  height={360}
                   style={{
+                    position: "absolute",
+                    inset: 0,
                     width: "100%",
                     height: "100%",
+                    objectFit: "cover",
                     display: isPlaying ? "block" : "none",
                     borderRadius: "15px",
                   }}
