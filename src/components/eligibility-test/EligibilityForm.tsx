@@ -203,15 +203,19 @@ export default function EligibilityForm({ onSuccess }: EligibilityFormProps) {
       return;
     }
 
+    const selectedCountry = countries.find((c) => String(c.id) === String(formData.country));
+    const selectedState = states.find((s) => String(s.id) === String(formData.state));
+    const selectedCity = cities.find((c) => String(c.id) === String(formData.city));
+
     setIsSubmitting(true);
     const res = await submitLead({
       category: "personality-test",
       name: formData.name.trim(),
       email: formData.email.trim(),
       mobile: formData.mobile.trim(),
-      countryCode: formData.country,
-      state: formData.state,
-      city: formData.city,
+      countryCode: selectedCountry?.phonecode || formData.country,
+      state: selectedState?.name || formData.state,
+      city: selectedCity?.name || formData.city,
       hearFrom: formData.hearabout,
       content: `Background: ${formData.proBackground || "N/A"} | Purpose: ${formData.purposeGiveTest || "N/A"} | Age: ${formData.age || "N/A"} | Gender: ${formData.gender || "N/A"}`,
       medium: "Website Eligibility Test Form",
