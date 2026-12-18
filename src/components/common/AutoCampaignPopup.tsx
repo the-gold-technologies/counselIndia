@@ -251,20 +251,22 @@ export default function AutoCampaignPopup() {
 
             {/* Right Column Form */}
             <div
+              className="ps-0 ps-md-3"
               style={{
                 flex: 1,
+                width: "100%",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
-                paddingLeft: "15px",
                 boxSizing: "border-box",
               }}
             >
               {/* Logo */}
               <div
                 style={{
-                  width: "280px",
+                  width: "100%",
+                  maxWidth: "280px",
                   textAlign: "center",
                   marginBottom: "10px",
                 }}
@@ -284,7 +286,8 @@ export default function AutoCampaignPopup() {
               {/* Full-width Divider Line */}
               <div
                 style={{
-                  width: "280px",
+                  width: "100%",
+                  maxWidth: "280px",
                   borderBottom: "1px solid #d5d5d5",
                   marginBottom: "20px",
                 }}
@@ -293,7 +296,8 @@ export default function AutoCampaignPopup() {
               {isSubmitted ? (
                 <div
                   style={{
-                    width: "280px",
+                    width: "100%",
+                    maxWidth: "280px",
                     color: "green",
                     fontWeight: "bold",
                     textAlign: "center",
@@ -307,7 +311,8 @@ export default function AutoCampaignPopup() {
                 <form
                   onSubmit={handleSubmit}
                   style={{
-                    width: "280px",
+                    width: "100%",
+                    maxWidth: "280px",
                     margin: "0 auto",
                   }}
                 >
@@ -334,7 +339,7 @@ export default function AutoCampaignPopup() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       style={{
-                        width: "280px",
+                        width: "100%",
                         height: "48px",
                         borderRadius: "6px",
                         boxShadow: "0 0 4px rgba(0, 0, 0, 0.22)",
@@ -361,7 +366,7 @@ export default function AutoCampaignPopup() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       style={{
-                        width: "280px",
+                        width: "100%",
                         height: "48px",
                         borderRadius: "6px",
                         boxShadow: "0 0 4px rgba(0, 0, 0, 0.22)",
@@ -395,7 +400,7 @@ export default function AutoCampaignPopup() {
                         if (errorMessage) setErrorMessage("");
                       }}
                       style={{
-                        width: "280px",
+                        width: "100%",
                         height: "48px",
                         borderRadius: "6px",
                         boxShadow: "0 0 4px rgba(0, 0, 0, 0.22)",
@@ -418,7 +423,7 @@ export default function AutoCampaignPopup() {
                       type="submit"
                       disabled={isSubmitting}
                       style={{
-                        width: "280px",
+                        width: "100%",
                         height: "48px",
                         color: "#ffffff",
                         border: "none",

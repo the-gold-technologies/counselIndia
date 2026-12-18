@@ -1,43 +1,22 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 export default function FloatingContactButtons() {
-  const { settings } = useSiteSettings();
-  const rawWa = settings.whatsNumber || "8031320449";
-  const cleanDigits = rawWa.replace(/[^\d]/g, "");
-  const whatsappTarget = cleanDigits.length === 10 ? `91${cleanDigits}` : cleanDigits;
+  const whatsappTarget = "918448519298";
 
   return (
     <>
-      {/* Left Floating Call Support Button */}
+      {/* Left Floating WhatsApp Support Button */}
       <div className="dropup">
         <a
           href={`https://api.whatsapp.com/send?phone=${whatsappTarget}&text=Hi.`}
           target="_blank"
           rel="noreferrer"
           className="dropup-btn"
-          aria-label="Call or WhatsApp Support"
-          style={{
-            borderRadius: "50%",
-            overflow: "hidden",
-          }}
+          aria-label="WhatsApp Support (+91 84485 19298)"
         >
-          <img
-            src="/common/call-support-1729317848.png"
-            alt="Support Image"
-            style={{
-              width: "100%",
-              height: "100%",
-              borderRadius: "50%",
-              objectFit: "cover",
-              display: "block",
-            }}
-            onError={(e) => {
-              e.currentTarget.src = "/common/call-wa3.png";
-            }}
-          />
+          <i className="fab fa-whatsapp" aria-hidden="true" style={{ fontSize: "30px", lineHeight: 1 }} />
         </a>
       </div>
 
@@ -45,13 +24,8 @@ export default function FloatingContactButtons() {
       <div className="support-wrapper">
         <Link
           href="/support"
-          className="support"
+          className="support-btn"
           aria-label="Customer Support"
-          style={{
-            borderRadius: "50%",
-            overflow: "hidden",
-            display: "inline-block",
-          }}
         >
           <img
             src="/common/customer-support-1729317867.png"
@@ -76,7 +50,16 @@ export default function FloatingContactButtons() {
           z-index: 1000;
         }
 
-        .dropup-btn {
+        .support-wrapper {
+          position: fixed;
+          bottom: 29px;
+          right: 40px;
+          display: inline-block;
+          z-index: 1000;
+        }
+
+        .dropup-btn,
+        .support-wrapper :global(.support-btn) {
           width: 60px;
           height: 60px;
           background-color: #25d366;
@@ -96,41 +79,10 @@ export default function FloatingContactButtons() {
         }
 
         .dropup-btn:hover,
-        .support:hover {
+        .support-wrapper :global(.support-btn):hover {
           transform: scale(1.08);
           box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-        }
-
-        .dropup-btn img {
-          width: 100%;
-          height: 100%;
-          border-radius: 50%;
-          object-fit: cover;
-          display: block;
-        }
-
-        .support {
-          position: fixed;
-          bottom: 29px;
-          right: 40px;
-          display: inline-block;
-          z-index: 1000;
-          width: 60px;
-          height: 60px;
-          border-radius: 50%;
-          overflow: hidden;
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-          transition:
-            transform 0.25s ease,
-            box-shadow 0.25s ease;
-        }
-
-        .support img {
-          width: 100%;
-          height: 100%;
-          border-radius: 50%;
-          object-fit: cover;
-          display: block;
+          color: #fff;
         }
 
         @media (max-width: 768px) {
@@ -139,15 +91,19 @@ export default function FloatingContactButtons() {
             left: 15px;
           }
 
-          .support {
+          .support-wrapper {
             bottom: 85px;
             right: 15px;
           }
 
           .dropup-btn,
-          .support {
+          .support-wrapper :global(.support-btn) {
             width: 48px;
             height: 48px;
+          }
+
+          .dropup-btn i {
+            font-size: 24px !important;
           }
         }
       `}</style>
