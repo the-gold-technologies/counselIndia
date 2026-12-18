@@ -1,7 +1,8 @@
 "use client";
 import React from "react";
 
-export default function EventsBanner() {
+/** Page banner used on /event; other pages reuse it with their own `title`. */
+export default function EventsBanner({ title = "Events" }: { title?: string }) {
   return (
     <div
       className="page-banner bg-color-04 position-relative overflow-hidden w-100"
@@ -77,7 +78,7 @@ export default function EventsBanner() {
                 lineHeight: "1.2",
               }}
             >
-              Events
+              {title}
             </h1>
           </div>
         </div>
