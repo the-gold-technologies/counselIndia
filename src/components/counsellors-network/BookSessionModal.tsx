@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { CounselorItem } from "@/types/counselor";
 import { submitLead } from "@/services/leadService";
+import { getCities, getCountries, getStates } from "@/services/locationService";
 
 interface ModalProps {
   counselor: CounselorItem | null;
@@ -30,53 +31,39 @@ const DEFAULT_STATES: StateOption[] = [
   { id: 4017, name: "Andhra Pradesh" },
   { id: 4024, name: "Arunachal Pradesh" },
   { id: 4027, name: "Assam" },
-  { id: 4030, name: "Bihar" },
+  { id: 4037, name: "Bihar" },
   { id: 4031, name: "Chandigarh" },
   { id: 4040, name: "Chhattisgarh" },
-  { id: 4008, name: "Delhi" },
+  { id: 4021, name: "Delhi" },
   { id: 4009, name: "Goa" },
-  { id: 4010, name: "Gujarat" },
-  { id: 4011, name: "Haryana" },
-  { id: 4012, name: "Himachal Pradesh" },
-  { id: 4013, name: "Jammu and Kashmir" },
-  { id: 4014, name: "Jharkhand" },
-  { id: 4015, name: "Karnataka" },
-  { id: 4016, name: "Kerala" },
-  { id: 4018, name: "Madhya Pradesh" },
-  { id: 4019, name: "Maharashtra" },
-  { id: 4020, name: "Manipur" },
-  { id: 4021, name: "Meghalaya" },
-  { id: 4022, name: "Mizoram" },
-  { id: 4025, name: "Nagaland" },
-  { id: 4026, name: "Odisha" },
-  { id: 4028, name: "Puducherry" },
-  { id: 4029, name: "Punjab" },
-  { id: 4032, name: "Rajasthan" },
-  { id: 4033, name: "Sikkim" },
-  { id: 4034, name: "Tamil Nadu" },
-  { id: 4035, name: "Telangana" },
-  { id: 4036, name: "Tripura" },
-  { id: 4037, name: "Uttar Pradesh" },
-  { id: 4038, name: "Uttarakhand" },
-  { id: 4039, name: "West Bengal" },
+  { id: 4030, name: "Gujarat" },
+  { id: 4007, name: "Haryana" },
+  { id: 4020, name: "Himachal Pradesh" },
+  { id: 4029, name: "Jammu and Kashmir" },
+  { id: 4025, name: "Jharkhand" },
+  { id: 4026, name: "Karnataka" },
+  { id: 4028, name: "Kerala" },
+  { id: 4039, name: "Madhya Pradesh" },
+  { id: 4008, name: "Maharashtra" },
+  { id: 4010, name: "Manipur" },
+  { id: 4006, name: "Meghalaya" },
+  { id: 4036, name: "Mizoram" },
+  { id: 4018, name: "Nagaland" },
+  { id: 4013, name: "Odisha" },
+  { id: 4011, name: "Puducherry" },
+  { id: 4015, name: "Punjab" },
+  { id: 4014, name: "Rajasthan" },
+  { id: 4034, name: "Sikkim" },
+  { id: 4035, name: "Tamil Nadu" },
+  { id: 4012, name: "Telangana" },
+  { id: 4038, name: "Tripura" },
+  { id: 4022, name: "Uttar Pradesh" },
+  { id: 4016, name: "Uttarakhand" },
+  { id: 4853, name: "West Bengal" },
   { id: "other", name: "Other" },
 ];
 
-const DEFAULT_COUNTRIES: CountryOption[] = [
-  { id: 101, name: "India", phonecode: "+91" },
-  { id: 231, name: "United States", phonecode: "+1" },
-  { id: 232, name: "United Kingdom", phonecode: "+44" },
-  { id: 233, name: "United Arab Emirates", phonecode: "+971" },
-  { id: 234, name: "Canada", phonecode: "+1" },
-  { id: 235, name: "Australia", phonecode: "+61" },
-  { id: 236, name: "Germany", phonecode: "+49" },
-  { id: 237, name: "Singapore", phonecode: "+65" },
-  { id: 238, name: "Saudi Arabia", phonecode: "+966" },
-  { id: 239, name: "Qatar", phonecode: "+974" },
-  { id: 240, name: "Oman", phonecode: "+968" },
-  { id: 241, name: "Kuwait", phonecode: "+965" },
-  { id: 242, name: "New Zealand", phonecode: "+64" },
-];
+const DEFAULT_COUNTRIES: CountryOption[] = [{ id: 101, name: "India", phonecode: "+91" }];
 
 export default function BookSessionModal({ counselor, isOpen, onClose }: ModalProps) {
   const [formData, setFormData] = useState({
@@ -102,22 +89,9 @@ export default function BookSessionModal({ counselor, isOpen, onClose }: ModalPr
   useEffect(() => {
     async function fetchCountries() {
       try {
-        const res = await fetch("https://counselindia.com/api/countries");
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            setCountries(
-              data.map((c: any) => ({
-                id: c.id,
-                name: c.name,
-                phonecode: c.phonecode
-                  ? c.phonecode.startsWith("+")
-                    ? c.phonecode
-                    : `+${c.phonecode}`
-                  : "",
-              }))
-            );
-          }
+        const data = await getCountries();
+        if (data.length > 0) {
+          setCountries(data);
         }
       } catch (err) {
         // Use default fallback
@@ -137,21 +111,11 @@ export default function BookSessionModal({ counselor, isOpen, onClose }: ModalPr
     async function fetchStates() {
       setIsLoadingStates(true);
       try {
-        const res = await fetch(
-          `https://counselindia.com/api/countries/${formData.country}/states`
-        );
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            const fetchedStates = data.map((s: any) => ({
-              id: s.id,
-              name: s.name,
-            }));
-            fetchedStates.push({ id: "other", name: "Other" });
-            setStates(fetchedStates);
-          } else {
-            setStates(DEFAULT_STATES);
-          }
+        const data = await getStates(formData.country);
+        if (data.length > 0) {
+          const fetchedStates: StateOption[] = data.map((s) => ({ id: s.id, name: s.name }));
+          fetchedStates.push({ id: "other", name: "Other" });
+          setStates(fetchedStates);
         } else {
           setStates(DEFAULT_STATES);
         }
@@ -175,22 +139,10 @@ export default function BookSessionModal({ counselor, isOpen, onClose }: ModalPr
     async function fetchCities() {
       setIsLoadingCities(true);
       try {
-        const res = await fetch(`https://counselindia.com/api/states/${formData.state}/city`);
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            const fetchedCities = data.map((c: any) => ({
-              id: c.id,
-              name: c.name,
-            }));
-            fetchedCities.push({ id: "other", name: "Other" });
-            setCities(fetchedCities);
-          } else {
-            setCities([{ id: "other", name: "Other" }]);
-          }
-        } else {
-          setCities([{ id: "other", name: "Other" }]);
-        }
+        const data = await getCities(formData.state);
+        const fetchedCities: CityOption[] = data.map((c) => ({ id: c.id, name: c.name }));
+        fetchedCities.push({ id: "other", name: "Other" });
+        setCities(fetchedCities);
       } catch (err) {
         setCities([{ id: "other", name: "Other" }]);
       } finally {

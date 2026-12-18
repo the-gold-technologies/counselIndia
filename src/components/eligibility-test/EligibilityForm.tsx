@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { submitLead } from "@/services/leadService";
+import { getCities, getCountries, getStates } from "@/services/locationService";
 
 interface Country {
   id: string | number;
@@ -19,27 +20,19 @@ interface CityItem {
   name: string;
 }
 
-const DEFAULT_COUNTRIES: Country[] = [
-  { id: "101", name: "India", phonecode: "+91" },
-  { id: "231", name: "United States", phonecode: "+1" },
-  { id: "230", name: "United Kingdom", phonecode: "+44" },
-  { id: "13", name: "Australia", phonecode: "+61" },
-  { id: "38", name: "Canada", phonecode: "+1" },
-  { id: "229", name: "United Arab Emirates", phonecode: "+971" },
-  { id: "196", name: "Singapore", phonecode: "+65" },
-];
+const DEFAULT_COUNTRIES: Country[] = [{ id: "101", name: "India", phonecode: "+91" }];
 
 const DEFAULT_STATES: StateItem[] = [
-  { id: "1", name: "Delhi" },
-  { id: "2", name: "Maharashtra" },
-  { id: "3", name: "Karnataka" },
-  { id: "4", name: "Uttar Pradesh" },
-  { id: "5", name: "Tamil Nadu" },
-  { id: "6", name: "Haryana" },
-  { id: "7", name: "West Bengal" },
-  { id: "8", name: "Gujarat" },
-  { id: "9", name: "Telangana" },
-  { id: "10", name: "Kerala" },
+  { id: "4021", name: "Delhi" },
+  { id: "4008", name: "Maharashtra" },
+  { id: "4026", name: "Karnataka" },
+  { id: "4022", name: "Uttar Pradesh" },
+  { id: "4035", name: "Tamil Nadu" },
+  { id: "4007", name: "Haryana" },
+  { id: "4853", name: "West Bengal" },
+  { id: "4030", name: "Gujarat" },
+  { id: "4012", name: "Telangana" },
+  { id: "4028", name: "Kerala" },
   { id: "other", name: "Other" },
 ];
 
@@ -89,22 +82,9 @@ export default function EligibilityForm({ onSuccess }: EligibilityFormProps) {
   useEffect(() => {
     async function fetchCountries() {
       try {
-        const res = await fetch("https://counselindia.com/api/countries");
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            setCountries(
-              data.map((c: any) => ({
-                id: String(c.id),
-                name: c.name,
-                phonecode: c.phonecode
-                  ? c.phonecode.startsWith("+")
-                    ? c.phonecode
-                    : `+${c.phonecode}`
-                  : "",
-              }))
-            );
-          }
+        const data = await getCountries();
+        if (data.length > 0) {
+          setCountries(data.map((c) => ({ ...c, id: String(c.id) })));
         }
       } catch (err) {
         // Fallback
@@ -122,21 +102,11 @@ export default function EligibilityForm({ onSuccess }: EligibilityFormProps) {
 
     async function fetchStates() {
       try {
-        const res = await fetch(
-          `https://counselindia.com/api/countries/${formData.country}/states`
-        );
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            const list = data.map((s: any) => ({
-              id: String(s.id),
-              name: s.name,
-            }));
-            list.push({ id: "other", name: "Other" });
-            setStates(list);
-          } else {
-            setStates(DEFAULT_STATES);
-          }
+        const data = await getStates(formData.country);
+        if (data.length > 0) {
+          const list: StateItem[] = data.map((s) => ({ id: String(s.id), name: s.name }));
+          list.push({ id: "other", name: "Other" });
+          setStates(list);
         } else {
           setStates(DEFAULT_STATES);
         }
@@ -156,19 +126,11 @@ export default function EligibilityForm({ onSuccess }: EligibilityFormProps) {
 
     async function fetchCities() {
       try {
-        const res = await fetch(`https://counselindia.com/api/states/${formData.state}/cities`);
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            const list = data.map((c: any) => ({
-              id: String(c.id),
-              name: c.name,
-            }));
-            list.push({ id: "other", name: "Other" });
-            setCities(list);
-          } else {
-            setCities(DEFAULT_CITIES);
-          }
+        const data = await getCities(formData.state);
+        if (data.length > 0) {
+          const list: CityItem[] = data.map((c) => ({ id: String(c.id), name: c.name }));
+          list.push({ id: "other", name: "Other" });
+          setCities(list);
         } else {
           setCities(DEFAULT_CITIES);
         }
@@ -213,7 +175,8 @@ export default function EligibilityForm({ onSuccess }: EligibilityFormProps) {
       name: formData.name.trim(),
       email: formData.email.trim(),
       mobile: formData.mobile.trim(),
-      countryCode: selectedCountry?.phonecode || formData.country,
+      // Never store the country id: old-site ids and current ids name different countries
+      countryCode: selectedCountry?.phonecode || "",
       state: selectedState?.name || formData.state,
       city: selectedCity?.name || formData.city,
       hearFrom: formData.hearabout,

@@ -16,17 +16,17 @@ export default function FloatingContactButtons() {
           className="dropup-btn"
           aria-label="WhatsApp Support (+91 84485 19298)"
         >
-          <i className="fab fa-whatsapp" aria-hidden="true" style={{ fontSize: "30px", lineHeight: 1 }} />
+          <i
+            className="fab fa-whatsapp"
+            aria-hidden="true"
+            style={{ fontSize: "30px", lineHeight: 1 }}
+          />
         </a>
       </div>
 
       {/* Right Floating Customer Support Button */}
       <div className="support-wrapper">
-        <Link
-          href="/support"
-          className="support-btn"
-          aria-label="Customer Support"
-        >
+        <Link href="/support" className="support-btn" aria-label="Customer Support">
           <img
             src="/common/customer-support-1729317867.png"
             alt="Support chat"
