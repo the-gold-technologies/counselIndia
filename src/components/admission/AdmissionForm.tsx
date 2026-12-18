@@ -198,7 +198,7 @@ export default function AdmissionForm({ courses }: { courses: [string, string][]
       );
       const json = await res.json().catch(() => null);
       if (res.ok && json?.success) {
-        router.push("/thank-you-course");
+        router.push("/thank-you-for-addmission");
         return;
       }
       setError(

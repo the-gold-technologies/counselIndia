@@ -65,13 +65,15 @@ export function ThankYouSubmitted({ title, bannerTitle }: { title: string; banne
 
 /**
  * Old /thank-you-course and /index.php/thank-you-for-refer: image on the left, the call-back
- * message and two buttons on the right.
+ * message and two buttons on the right. Pass `message` to replace the call-back message.
  */
 export function ThankYouCallback({
   title,
+  message,
   buttons,
 }: {
   title?: string;
+  message?: React.ReactNode;
   buttons: { label: string; href: string }[];
 }) {
   return (
@@ -95,13 +97,18 @@ export function ThankYouCallback({
               <div className="section-title" data-aos="fade-up" data-aos-duration="1000">
                 {title && <h2 className="thankyou">{title}</h2>}
                 <p className="interest mt-3">
-                  Our counselor will contact you between 11:00 AM and 7:00 PM during working hours.
-                  <br />
-                  These are life-transforming conversations designed to support your personal growth
-                  and development. We highly encourage you to attend the call.
-                  <br />
-                  If you are unavailable at the time of the call, kindly answer within 30 seconds
-                  and inform the counselor of your preferred time for rescheduling.{" "}
+                  {message ?? (
+                    <>
+                      Our counselor will contact you between 11:00 AM and 7:00 PM during working
+                      hours.
+                      <br />
+                      These are life-transforming conversations designed to support your personal
+                      growth and development. We highly encourage you to attend the call.
+                      <br />
+                      If you are unavailable at the time of the call, kindly answer within 30
+                      seconds and inform the counselor of your preferred time for rescheduling.{" "}
+                    </>
+                  )}
                 </p>
                 {buttons.map((b) => (
                   <span key={b.href}>
