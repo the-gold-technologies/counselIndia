@@ -11,62 +11,9 @@ export interface AccreditationCard {
   category?: string;
 }
 
-const DEFAULT_CARDS: AccreditationCard[] = [
-  {
-    id: 1,
-    image: "/home/mit-university.jpg",
-    link: "https://www.mituniversitysikkim.com/",
-    title: "MIT University Sikkim",
-    alt: "MIT University Sikkim - Psychology Accreditation (UGC Approved)",
-    category: "ugc_university",
-  },
-  {
-    id: 7,
-    image: "",
-    link: "https://aiu.edu.in/",
-    title: "Asian International University",
-    alt: "Asian International University (AIU) - Psychology Accreditation (UGC Approved)",
-    category: "ugc_university",
-  },
-  {
-    id: 2,
-    image: "/home/iaoth.webp",
-    link: "https://iaoth.com/author/counsel-india/",
-    alt: "IAOTH Accredited Training Provider",
-    category: "international",
-  },
-  {
-    id: 3,
-    image: "/home/vgu.png",
-    link: "https://vgu.ac.in",
-    alt: "Vivekananda Global University - Psychology Accreditation (UGC Approved)",
-    category: "ugc_university",
-  },
-  {
-    id: 4,
-    image: "/home/jgu.png",
-    link: "https://jgu.edu.in/",
-    alt: "O.P. Jindal Global University - Psychology Accreditation (UGC Approved)",
-    category: "ugc_university",
-  },
-  {
-    id: 5,
-    image: "/home/eimt.png",
-    link: "https://www.eimt.ch/",
-    alt: "EIMT Switzerland - Psychology Accreditation",
-    category: "international",
-  },
-  {
-    id: 6,
-    image: "/home/apa.png",
-    link: "https://www.apa.org/",
-    alt: "American Psychological Association - Psychology Accreditation",
-    category: "international",
-  },
-];
-
+// Cards come only from the admin panel (Accreditations page); there is no hardcoded fallback.
 export default function Accreditations() {
-  const [accreditationCards, setAccreditationCards] = useState<AccreditationCard[]>(DEFAULT_CARDS);
+  const [accreditationCards, setAccreditationCards] = useState<AccreditationCard[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef<any>(null);
 
@@ -84,7 +31,7 @@ export default function Accreditations() {
         const mapped: AccreditationCard[] = json.data.map((item: any) => ({
           id: item.id,
           image: item.logo || "",
-          link: item.link || "https://www.counselindia.com",
+          link: item.link || undefined,
           title: item.title,
           alt: `${item.title} - ${item.subtitle || "Psychology Accreditation"}`,
           category: item.category,
@@ -92,7 +39,7 @@ export default function Accreditations() {
         setAccreditationCards(mapped);
       })
       .catch((err) => {
-        console.warn("Could not fetch accreditations from admin, using defaults:", err);
+        console.warn("Could not fetch accreditations from admin:", err);
       });
 
     return () => {
@@ -103,6 +50,7 @@ export default function Accreditations() {
   const slides = [...accreditationCards, ...accreditationCards];
 
   useEffect(() => {
+    if (accreditationCards.length === 0) return;
     let pollTimer: any = null;
 
     const initSwiper = () => {
@@ -186,6 +134,9 @@ export default function Accreditations() {
       }
     }
   };
+
+  // Nothing to show until the admin panel returns at least one active card.
+  if (accreditationCards.length === 0) return null;
 
   return (
     <div className="blog-section section-padding-02 bg-white">
