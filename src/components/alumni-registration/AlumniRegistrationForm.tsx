@@ -38,11 +38,81 @@ const inputStyle: React.CSSProperties = {
 
 const Req = () => <span style={{ color: "red" }}>*</span>;
 
+type Errors = Record<string, string>;
+
+// Top to bottom as shown on the page: the first one with an error gets the focus
+const FIELD_ORDER = [
+  "name",
+  "email",
+  "mobile",
+  "programName",
+  "profession",
+  "skills",
+  "certificate",
+  "image",
+  "terms",
+];
+
+// One message per field, keyed by the input's name
+function validate(fd: FormData): Errors {
+  const errors: Errors = {};
+  const text = (k: string) => String(fd.get(k) ?? "").trim();
+  const file = (k: string) => {
+    const v = fd.get(k);
+    return v instanceof File && v.size > 0 ? v : null;
+  };
+  const tooBig = (f: File) => f.size > MAX_FILE_MB * 1024 * 1024;
+
+  if (!text("name")) errors.name = "Please enter your full name.";
+  else if (!/^[A-Za-z .'-]{2,150}$/.test(text("name")))
+    errors.name = "Use letters and spaces only (at least 2 letters).";
+
+  if (!text("email")) errors.email = "Please enter your email address.";
+  else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(text("email")))
+    errors.email = "Please enter a valid email address.";
+
+  if (!text("mobile")) errors.mobile = "Please enter your mobile number.";
+  else if (!/^[6-9]\d{9}$/.test(text("mobile")))
+    errors.mobile = "Enter a 10-digit number starting with 6, 7, 8 or 9.";
+
+  if (!text("programName")) errors.programName = "Please enter the program you completed.";
+  if (!text("profession")) errors.profession = "Please enter your current profession.";
+  if (!text("skills")) errors.skills = "Please enter the skills you learned.";
+
+  const certificate = file("certificate");
+  if (!certificate) errors.certificate = "Please upload your program certificate.";
+  else if (!(certificate.type.startsWith("image/") || certificate.type === "application/pdf"))
+    errors.certificate = "The certificate must be an image or a PDF.";
+  else if (tooBig(certificate))
+    errors.certificate = `This file is too large. The limit is ${MAX_FILE_MB} MB.`;
+
+  const photo = file("image");
+  if (!photo) errors.image = "Please upload your photo.";
+  else if (!photo.type.startsWith("image/"))
+    errors.image = "Your photo must be an image (JPG, PNG or WebP).";
+  else if (tooBig(photo)) errors.image = `This file is too large. The limit is ${MAX_FILE_MB} MB.`;
+
+  if (fd.get("terms") !== "on")
+    errors.terms = "Please agree to the Terms & Conditions and Privacy Policy.";
+
+  return errors;
+}
+
+function FieldError({ name, errors }: { name: string; errors: Errors }) {
+  if (!errors[name]) return null;
+  return (
+    <p id={`alumni-error-${name}`} className="alumni-field-error">
+      {errors[name]}
+    </p>
+  );
+}
+
 export default function AlumniRegistrationForm() {
   const [programs, setPrograms] = useState<string[]>([]);
   const [mobile, setMobile] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Errors>({});
   const [isSuccess, setIsSuccess] = useState(false);
 
   // Program names from the course list, offered as suggestions (the field stays free text)
@@ -61,40 +131,15 @@ export default function AlumniRegistrationForm() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
-    const fd = new FormData(e.currentTarget);
-    const text = (k: string) => String(fd.get(k) ?? "").trim();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
 
-    if (!/^[A-Za-z .'-]{2,150}$/.test(text("name"))) {
-      return setError("Please enter your full name (letters and spaces only).");
-    }
-    if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(text("email"))) {
-      return setError("Please enter a valid email address.");
-    }
-    if (!/^[6-9]\d{9}$/.test(text("mobile"))) {
-      return setError("Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.");
-    }
-    for (const k of ["programName", "profession", "skills"]) {
-      if (!text(k)) return setError("Please fill in all the required fields.");
-    }
-    const photo = fd.get("image");
-    const certificate = fd.get("certificate");
-    if (!(photo instanceof File) || photo.size === 0) return setError("Please upload your photo.");
-    if (!(certificate instanceof File) || certificate.size === 0) {
-      return setError("Please upload your program certificate.");
-    }
-    if (!photo.type.startsWith("image/")) {
-      return setError("Your photo must be an image (JPG, PNG or WebP).");
-    }
-    if (!(certificate.type.startsWith("image/") || certificate.type === "application/pdf")) {
-      return setError("Your program certificate must be an image or a PDF.");
-    }
-    for (const f of [photo, certificate]) {
-      if (f.size > MAX_FILE_MB * 1024 * 1024) {
-        return setError(`Each file must be under ${MAX_FILE_MB} MB.`);
-      }
-    }
-    if (fd.get("terms") !== "on") {
-      return setError("You must agree to Terms & Conditions and Privacy Policy.");
+    const errors = validate(fd);
+    setFieldErrors(errors);
+    const firstInvalid = FIELD_ORDER.find((k) => errors[k]);
+    if (firstInvalid) {
+      form.querySelector<HTMLInputElement>(`[name="${firstInvalid}"]`)?.focus();
+      return;
     }
 
     setBusy(true);
@@ -125,6 +170,17 @@ export default function AlumniRegistrationForm() {
       setBusy(false);
     }
   }
+
+  // The message goes away as soon as the visitor changes that field
+  function clearFieldError(e: React.FormEvent<HTMLFormElement>) {
+    const { name } = e.target as HTMLInputElement;
+    setFieldErrors((prev) => (prev[name] ? { ...prev, [name]: "" } : prev));
+  }
+
+  const invalid = (name: string) => ({
+    "aria-invalid": Boolean(fieldErrors[name]),
+    "aria-describedby": fieldErrors[name] ? `alumni-error-${name}` : undefined,
+  });
 
   return (
     <div className="contact-section" style={{ padding: "35px 0 70px", backgroundColor: "#ffffff" }}>
@@ -157,6 +213,14 @@ export default function AlumniRegistrationForm() {
           background-color: #eaedf1; border: none; border-right: 0.8px solid black; height: 100%;
           padding: 0 16px; margin-right: 14px; font-family: 'Poppins', sans-serif; font-size: 14px;
           color: #212529; cursor: pointer;
+        }
+        .alumni-reg-card input[aria-invalid="true"] {
+          border-color: #dc2626 !important;
+          box-shadow: 0 0 5px rgba(220, 38, 38, 0.35) !important;
+        }
+        .alumni-field-error {
+          color: #dc2626; font-size: 13px; line-height: 1.4; margin: 6px 0 0;
+          font-family: 'Poppins', sans-serif; text-align: left;
         }
       `}</style>
 
@@ -262,7 +326,7 @@ export default function AlumniRegistrationForm() {
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} noValidate>
+              <form onSubmit={handleSubmit} onChange={clearFieldError} noValidate>
                 <div className="alumni-grid-3">
                   <div>
                     <label style={labelStyle} htmlFor="alumni-name">
@@ -272,6 +336,7 @@ export default function AlumniRegistrationForm() {
                     <input
                       id="alumni-name"
                       name="name"
+                      {...invalid("name")}
                       type="text"
                       placeholder="Full Name"
                       required
@@ -279,6 +344,7 @@ export default function AlumniRegistrationForm() {
                       autoComplete="name"
                       style={inputStyle}
                     />
+                    <FieldError name="name" errors={fieldErrors} />
                   </div>
                   <div>
                     <label style={labelStyle} htmlFor="alumni-email">
@@ -288,6 +354,7 @@ export default function AlumniRegistrationForm() {
                     <input
                       id="alumni-email"
                       name="email"
+                      {...invalid("email")}
                       type="email"
                       placeholder="Email"
                       required
@@ -295,6 +362,7 @@ export default function AlumniRegistrationForm() {
                       autoComplete="email"
                       style={inputStyle}
                     />
+                    <FieldError name="email" errors={fieldErrors} />
                   </div>
                   <div>
                     <label style={labelStyle} htmlFor="alumni-mobile">
@@ -304,6 +372,7 @@ export default function AlumniRegistrationForm() {
                     <input
                       id="alumni-mobile"
                       name="mobile"
+                      {...invalid("mobile")}
                       type="tel"
                       inputMode="numeric"
                       placeholder="Phone Number (10 digits)"
@@ -314,6 +383,7 @@ export default function AlumniRegistrationForm() {
                       autoComplete="tel-national"
                       style={inputStyle}
                     />
+                    <FieldError name="mobile" errors={fieldErrors} />
                   </div>
                 </div>
 
@@ -326,6 +396,7 @@ export default function AlumniRegistrationForm() {
                     <input
                       id="alumni-program"
                       name="programName"
+                      {...invalid("programName")}
                       type="text"
                       list="alumni-program-list"
                       placeholder="Program you completed"
@@ -333,6 +404,7 @@ export default function AlumniRegistrationForm() {
                       maxLength={200}
                       style={inputStyle}
                     />
+                    <FieldError name="programName" errors={fieldErrors} />
                     <datalist id="alumni-program-list">
                       {programs.map((p) => (
                         <option key={p} value={p} />
@@ -347,12 +419,14 @@ export default function AlumniRegistrationForm() {
                     <input
                       id="alumni-profession"
                       name="profession"
+                      {...invalid("profession")}
                       type="text"
                       placeholder="Enter your current profession"
                       required
                       maxLength={150}
                       style={inputStyle}
                     />
+                    <FieldError name="profession" errors={fieldErrors} />
                   </div>
                   <div>
                     <label style={labelStyle} htmlFor="alumni-cert-id">
@@ -377,12 +451,14 @@ export default function AlumniRegistrationForm() {
                   <input
                     id="alumni-skills"
                     name="skills"
+                    {...invalid("skills")}
                     type="text"
                     placeholder="e.g. Counselling Psychology, CBT, Child Assessment"
                     required
                     maxLength={500}
                     style={inputStyle}
                   />
+                  <FieldError name="skills" errors={fieldErrors} />
                 </div>
 
                 <div className="alumni-grid-2">
@@ -394,11 +470,13 @@ export default function AlumniRegistrationForm() {
                     <input
                       id="alumni-certificate"
                       name="certificate"
+                      {...invalid("certificate")}
                       type="file"
                       accept="image/jpeg,image/png,image/webp,application/pdf"
                       required
                       className="alumni-file-input"
                     />
+                    <FieldError name="certificate" errors={fieldErrors} />
                   </div>
                   <div>
                     <label style={labelStyle} htmlFor="alumni-photo">
@@ -408,11 +486,13 @@ export default function AlumniRegistrationForm() {
                     <input
                       id="alumni-photo"
                       name="image"
+                      {...invalid("image")}
                       type="file"
                       accept="image/jpeg,image/png,image/webp"
                       required
                       className="alumni-file-input"
                     />
+                    <FieldError name="image" errors={fieldErrors} />
                   </div>
                 </div>
 
@@ -427,7 +507,13 @@ export default function AlumniRegistrationForm() {
                     marginTop: "6px",
                   }}
                 >
-                  <input type="checkbox" name="terms" required style={{ marginTop: "3px" }} />
+                  <input
+                    type="checkbox"
+                    name="terms"
+                    required
+                    {...invalid("terms")}
+                    style={{ marginTop: "3px" }}
+                  />
                   <span>
                     I agree to the{" "}
                     <Link href="/terms-condition" target="_blank" style={{ color: "#07a64b" }}>
@@ -439,8 +525,10 @@ export default function AlumniRegistrationForm() {
                     </Link>
                     , and to Counsel India listing my name, photo, program and skills in its alumni
                     directory once approved.
+                    <Req />
                   </span>
                 </label>
+                <FieldError name="terms" errors={fieldErrors} />
 
                 <div style={{ textAlign: "center", marginTop: "24px" }}>
                   <button
