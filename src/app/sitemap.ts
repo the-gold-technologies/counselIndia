@@ -48,6 +48,7 @@ const STATIC_PAGES: [path: string, priority: number, freq: Freq][] = [
   ["/refer-and-earn", 0.5, "monthly"],
   ["/counsellor-registration", 0.5, "monthly"],
   ["/mentor-registration", 0.5, "monthly"],
+  ["/alumni-registration", 0.5, "monthly"],
   ["/ask-question", 0.4, "monthly"],
   ["/newsLetter", 0.4, "monthly"],
   ["/contact-us", 0.5, "yearly"],
